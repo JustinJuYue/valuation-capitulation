@@ -5,6 +5,7 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(46%20Pages)-b31b1b.svg)](paper/Valuation_Capitulation_2026.pdf)
 [![Live Interactive Dashboard](https://img.shields.io/badge/Interactive%20Dashboard-GitHub%20Pages-0b5394.svg)](https://justinjuyue.github.io/valuation-capitulation/)
+[![Daily Dashboard Refresh](https://github.com/JustinJuYue/valuation-capitulation/actions/workflows/daily_dashboard_refresh.yml/badge.svg)](https://github.com/JustinJuYue/valuation-capitulation/actions/workflows/daily_dashboard_refresh.yml)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-green.svg)](#license)
 
 ---
@@ -24,9 +25,10 @@ Does the capitulation of bearish market strategists during sustained equity rall
 ## Interactive Live Air-Pocket & $g^*$ Monitoring Terminal
 
 Open the 100% self-contained, zero-CDN interactive dashboard locally or via GitHub Pages:
-- **Live Web App:** [https://justinjuyue.github.io/valuation-capitulation/](https://justinjuyue.github.io/valuation-capitulation/)
+- **Live Web App (Auto-Updated Daily):** [https://justinjuyue.github.io/valuation-capitulation/](https://justinjuyue.github.io/valuation-capitulation/)
+- **Automated Daily Refresh (GitHub Actions):** Runs automatically **Monday–Friday after US market close** (`22:30 UTC` + `02:00 UTC` FRED/CFTC catch-up via [`.github/workflows/daily_dashboard_refresh.yml`](.github/workflows/daily_dashboard_refresh.yml)) pulling live Yahoo Finance, FRED, CFTC TFF, and Shiller updates while keeping the academic manuscript PDF frozen at the verified **November 27, 2026** benchmark. Latest machine-readable snapshot: [`dashboard/live_status.json`](dashboard/live_status.json).
 - **Local File:** [`dashboard/air_pocket_dashboard.html`](dashboard/air_pocket_dashboard.html)
-- **Editable 2027 Wall Street Targets:** Update [`config/ws_strategist_live_2027.json`](config/ws_strategist_live_2027.json) as December 2026 / 2027 bank targets publish, then run:
+- **Editable 2027 Wall Street Targets:** Update [`config/ws_strategist_live_2027.json`](config/ws_strategist_live_2027.json) (even directly in the GitHub web UI — pushing triggers an automatic dashboard rebuild!), or run locally:
   ```bash
   python3 code/13_build_live_dashboard.py --refresh
   ```

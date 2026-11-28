@@ -53,7 +53,7 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/Users/JustinJu/Downloads/Market_behaviour_Essay")
+ROOT = Path(__file__).resolve().parent.parent
 DATA_PROC = ROOT / "data" / "processed"
 OUT_ROOT = ROOT / "output"
 OUT_TABLES = OUT_ROOT / "tables"
