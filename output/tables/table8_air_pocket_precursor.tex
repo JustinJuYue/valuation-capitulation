@@ -1,0 +1,51 @@
+\begin{table}[t!]
+\centering
+\caption{Strictly Causal Air-Pocket Index ($API_t$) and Dry-Powder Reserve ($DPR_t = 100 - API_t$): Historical Crisis-Precursor Validation (1955--2026) and Nov 27, 2026 Scorecard}
+\label{tab:air_pocket_precursor}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{\textit{Panel A: Zero-Parameter Strictly Causal Air-Pocket Regimes — Abundant Dry Powder vs.\ Exhausted Dry Powder ($API \ge 80$)}}\\ 
+\midrule
+Sample / Causal Air-Pocket Band & Mos & Mean $DPR$ & Mean 12M & $\mathrm{MaR}_{0.05}$ & Mean MDD & $\mathrm{MDD}_{0.05}$ & $\Pr(\text{DD}\!\ge\!20\%)$ & Skew / AUC \\
+\midrule
+\multicolumn{9}{l}{\textit{A1. Full 70-Year Structural Core ($API_{\mathrm{Core}}$: CAPE, $-\mathrm{ECY}$, Livingston $-LTS_{\mathrm{adj}}$, 1955-06 to 2025-10, Unconditional)}}\\ 
+Abundant Dry Powder ($API < 40$) & 128 & 71.7 & $+16.3$\% & $-10.1$\% & $-13.5$\% & $-33.1$\% & 9.4\% & $-0.45$ \\
+Comfortable ($40 \le API < 55$) & 167 & 53.0 & $+10.8$\% & $-11.7$\% & $-14.1$\% & $-33.5$\% & 18.0\% & $-0.86$ \\
+Neutral ($55 \le API < 70$) & 134 & 35.2 & $+12.8$\% & $-10.8$\% & $-12.5$\% & $-23.6$\% & 9.7\% & $-0.50$ \\
+Tight Dry Powder ($70 \le API < 80$) & 217 & 24.8 & $+8.5$\% & $-17.9$\% & $-14.6$\% & $-33.9$\% & 20.7\% & $-1.49$ \\
+\textbf{Exhausted Dry Powder ($API \ge 80$)} & 199 & 14.2 & $+5.4$\% & $-22.6$\% & $-14.5$\% & $-32.6$\% & 21.1\% & $-0.86$ \\
+\textbf{Exhausted minus Abundant} & 845 & & $-10.9$$^{***}$ & $-12.5$$^{**}$ & $-1.0$ & $+0.5$ & $+11.7$ & AUC 0.592 \\
+\textit{(Hodrick $p$ / Block-Boot $p_N$; CAPE AUC)} & & & (0.008 / 0.018) & (0.037) & (0.680) & (0.943) & (0.263) & (0.598) \\
+\midrule
+\multicolumn{9}{l}{\textit{A2. Institutional CFTC Era ($API_{\mathrm{PreShock}}$: Val/Cons + CFTC AM \%OI + Breadth/Conc., 2007-06 to 2025-10, Unconditional)}}\\ 
+Ample / Normal Dry Powder ($API < 70$) & 118 & 39.7 & $+15.4$\% & $+0.9$\% & $-11.6$\% & $-22.0$\% & 5.9\% & $-0.06$ \\
+Tight Dry Powder ($70 \le API < 80$) & 53 & 25.3 & $+4.5$\% & $-23.1$\% & $-18.4$\% & $-47.3$\% & 30.2\% & $-0.70$ \\
+\textbf{Exhausted Dry Powder ($API \ge 80$)} & 50 & 14.0 & $+5.8$\% & $-46.8$\% & $-22.8$\% & $-51.2$\% & 36.0\% & $-1.51$ \\
+\textbf{Exhausted minus Ample (CFTC Era)} & 221 & & $-9.6$ & $-47.7$$^{**}$ & $-11.2$$^{**}$ & $-29.2$$^{***}$ & $+30.1$$^{*}$ & \textbf{AUC 0.746} \\
+\textit{(Hodrick $p$ / Boot $p_N$; CAPE / VIX AUC)} & & & (0.190 / 0.240) & (0.022) & (0.018) & (0.001) & (0.088) & (0.56 / 0.64) \\
+\midrule
+\textit{A3. Modern Bull-State (Within 10\% ATH, 1990--2025):} $API_{\mathrm{Pre}}\ge 80$ vs $<70$ & 270 & 14.3 & $-1.2$ & $-12.9$ & $-6.4$$^{**}$ & $-14.1$$^{*}$ & $+13.5$ & 0.62 / 0.64 \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: Iconic Crisis Peak Precursor Scorecard \& Live Late-November 2026 Comparison}}\\ 
+\midrule
+Historical Episode / Live Date & CAPE & 10Y & $API_{\mathrm{Pre}}$ & $DPR_{\mathrm{Pre}}$ & $API_{\mathrm{Live}}$ & $g^*_t$ & $g_t - g^*_t$ & Fwd 12M MDD \\
+\midrule
+1973-01 Nifty Fifty Peak & 18.7 & 6.46\% & 74.6 & 25.4 & 74.6 & $-21.2$\% & $+34.4$ pp & $-21.1$\% \\
+1987-08 Pre-Black Monday & 18.3 & 8.76\% & 49.2 & 50.8 & 49.2 & $-17.7$\% & $+21.5$ pp & $-32.1$\% \\
+2000-03 Dot-Com Peak & 46.4 & 6.17\% & 88.2 & 11.8 & 81.7 & $+30.9$\% & $-3.8$ pp & $-26.8$\% \\
+2007-10 Pre-GFC Peak & 27.9 & 4.65\% & 88.6 & 11.4 & 80.6 & $-8.1$\% & $+8.2$ pp & $-37.1$\% \\
+2018-09 Fed QT Peak & 33.2 & 3.08\% & 73.2 & 26.8 & 67.4 & $-5.5$\% & $+24.1$ pp & $-19.8$\% \\
+2020-02 Pre-COVID Peak & 32.0 & 1.57\% & 89.0 & 11.0 & 83.9 & $-12.9$\% & $+12.0$ pp & $-33.9$\% \\
+2021-06 Benign Boom (Placebo) & 37.2 & 1.50\% & 68.8 & 31.2 & 61.6 & $-5.3$\% & $+40.1$ pp & $-22.1$\% \\
+2021-12 Pre-2022 Rate Bear & 39.1 & 1.51\% & 77.9 & 22.1 & 75.9 & $-1.1$\% & $+75.4$ pp & $-25.4$\% \\
+2025-02 Pre-Tariff Peak & 38.2 & 4.53\% & 91.0 & 9.0 & 77.3 & $+11.5$\% & $-1.5$ pp & $-18.9$\% \\
+\textbf{2026-10-06 ATH (7,819) [Harm. WS]} & 41.1 & 5.27\% & 94.5 & 5.5 & 78.6 & $+19.8$\% & $+3.0$ pp & $-11.6$\%* \\
+\textbf{2026-11-27 Today (7,297) [Native Liv]} & 37.7 & 4.94\% & 69.0 & 31.0 & 68.9 & $+9.7$\% & $+13.1$ pp & \textit{Live} \\
+\textbf{2026-11-27 Today (7,297) [Harm. WS]} & 37.7 & 4.94\% & 76.0 & 24.0 & 73.6 & $+10.6$\% & $+12.2$ pp & \textit{Live} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Zero-parameter strictly causal construction: every component is an expanding/rolling percentile ($\le t$ only) with uniform-frequency reference histories (monthly Shiller 1881--$t$, semiannual Livingston 1952--$t$, weekly CFTC lagged +3d) and equal-weight pillar aggregation (zero weight tuning). Because $API_t$ has zero fitted parameters, raw $API_t$ is a strictly causal out-of-sample crash score; AUC columns report ROC-AUC predicting 12M $\mathrm{DD}\ge 20\%$ vs.\ CAPE-only and VIX-only. In the CFTC Institutional Era (Panel A2, $N=221$), $API_{\mathrm{PreShock}}$ achieves $\mathrm{AUC}=0.746$ (block-boot $p_{1s}=0.007$ vs.\ $0.50$; beating CAPE $0.557$ by $+0.189$, $p_{1s}=0.121$, and VIX $0.641$ by $+0.105$), while in Panel A3 (1990--2025 Bull-State, pre-CFTC dominant), CAPE-only AUC ($0.760$) exceeds $API_{\mathrm{Pre}}$ ($0.617$) / $API_{\mathrm{Live}}$ ($0.639$) even as $API_{\mathrm{Pre}}\ge 80$ drives extreme negative skewness ($-2.09$ vs.\ $-0.41$). Mean 12M return stars use Hodrick (1992) 1B SEs; tail/drawdown stars use stationary block-bootstrap ($B=2{,}000, L=12$m). False-alarm caveat: $API_{\mathrm{Pre}}$ exceeded 80 across 1997--1999 ($+20.3\%$ avg 12M return), confirming that $API_t$ identifies conditional left-tail fragility rather than short-timing. *2026-10-06 shows in-progress drawdown through Nov 20, 2026. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{minipage}
+\end{table}

@@ -1,0 +1,35 @@
+\begin{table}[t!]
+\centering
+\caption{Strictly Causal Conditional Quantile Local Projections (Hodrick 1B OLS \& Block-Bootstrap Inference, 1955--2025)}
+\label{tab:qlp_main}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{\textit{Panel A: Main Strictly Causal Specifications ($LTC_t^{\mathrm{rt}}$, Zero Full-Sample Constants, $B=2{,}000$, $L=4$)}}\\ 
+\midrule
+Specification \& Focus Regressor & $N$ & OLS (Hodrick/Boot) & $\tau=0.05$ ($p_N / p_E$) & $\tau=0.10$ ($p_N$) & $\tau=0.50$ & $\tau=0.90$ & $q_{05}-q_{50}$ ($p_N$) & Total HC $q_{05}$ \\
+\midrule
+12M Return: $LTC^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $-3.38$ (0.357) & $-14.78$$^{**}$ (0.024/0.080) & $-13.79$$^{**}$ (0.017) & $-0.20$ & $-1.71$ & $-14.59$ (0.034) & $-12.58$$^{***}$ (0.008) \\
+12M MaxDD: $LTC^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $-1.72$ (0.247) & $-8.17$$^{*}$ (0.071/0.150) & $-5.61$ (0.124) & $+0.19$ & $+0.35$ & $-8.37$ (0.054) & $-5.58$ (0.120) \\
+12M Return: Small-$N$ Debiased $LTC_{\mathrm{adj}}^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $-3.40$ (0.350) & $-14.81$$^{**}$ (0.019/0.073) & $-13.85$$^{**}$ (0.012) & $-0.66$ & $-1.79$ & $-14.15$ (0.033) & $-13.86$$^{***}$ (0.003) \\
+12M MaxDD: Small-$N$ Debiased $LTC_{\mathrm{adj}}^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $-1.70$ (0.251) & $-8.52$$^{**}$ (0.048/0.128) & $-5.74$ (0.110) & $+0.19$ & $+0.30$ & $-8.71$ (0.038) & $-5.89$$^{*}$ (0.093) \\
+12M Return: $LTC^{\mathrm{rt}} \times \mathrm{HC}_{75}$ ($+N, 1/\sqrt{N}$) & 142 & $-4.53$ (0.260) & $-15.19$$^{**}$ (0.011/0.039) & $-14.50$$^{***}$ (0.006) & $-2.36$ & $-1.00$ & $-12.83$ (0.047) & $-13.94$$^{***}$ (0.003) \\
+\midrule
+12M Return: Continuous $LTC^{\mathrm{rt}} \times z(\mathrm{CAPE})$ & 142 & $-1.25$ (0.311) & $-1.27$ (0.743/0.458) & $-6.27$$^{**}$ (0.041) & $-0.43$ & $-1.38$ & $-0.83$ (0.839) & --- \\
+12M Return: Rolling 30Y $\mathrm{CAPE}\ge P_{75}$ & 142 & $+0.39$ (0.910) & $-2.09$ (0.794/0.750) & $+0.66$ (0.929) & $-0.01$ & $-1.03$ & $-2.08$ (0.790) & $-4.78$ (0.243) \\
+\midrule
+Placebo: Right-Tail $-RTS^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $+5.03$ (0.129) & $+14.91$$^{**}$ (0.043/0.189) & $+13.51$$^{**}$ (0.029) & $+2.23$ & $+1.24$ & $+12.68$ (0.090) & $+0.19$ (0.974) \\
+Placebo: Symmetric $-IQR^{\mathrm{rt}} \times \mathrm{HC}_{75}$ & 142 & $+3.24$ (0.353) & $+0.24$ (0.978/0.929) & $+1.79$ (0.824) & $+3.45$ & $+1.47$ & $-3.22$ (0.695) & $-3.71$ (0.572) \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: Overlapping-Horizon Stambaugh (1999) Size Audit Under Strict Unpredictable Null (Nominal $\alpha = 5\%$)}}\\ 
+\midrule
+DGP Calibration ($N=147$, $k=10$, $\phi_{\mathrm{CAPE}}=0.971$, $\rho_{\mathrm{Stamb}}=0.967$) & Trials & OLS HAC ($L=4$) & OLS Hodrick 1B & QLP $q_{05}$ ($p_N$) & QLP $q_{10}$ ($p_N$) & Asym ($p_N$) & QLP $q_{05}$ ($p_E$) & Verdict \\
+\midrule
+Gaussian + Stambaugh Endogeneity & 1,050 & \textbf{10.67\%} & 3.24\% & 4.29\% & 2.95\% & 2.38\% & 0.48\% & HAC 2.1$\times$; $p_N$ valid \\
+GARCH(1,1)-$t(5)$ + Stambaugh Endogeneity & 560 & \textbf{11.61\%} & 3.57\% & 4.29\% & 3.39\% & 3.75\% & 1.07\% & HAC 2.3$\times$; $p_N$ valid \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} All regressions include full real-time macro controls (trailing 12M return, 63d realized vol, 10Y yield, 10Y--3M spread, BAA--AAA spread, 1Q-lagged NIPA profit growth) and strictly causal expanding $LTC^{\mathrm{rt}}$ (zero full-sample constants; $N=142$ waves, 1955--2025). OLS uses properly sized Hodrick (1992) 1B SEs for additive returns and stationary block-bootstrap SEs for non-additive MaxDD; Panel B proves Newey-West HAC inflates 5\% Type-I error to 10.7\%--11.6\%, whereas Hodrick 1B (3.2\%--3.6\%) and stationary block-bootstrap $p_N$ (4.29\%) are properly sized while empirical percentile $p_E$ is over-conservative (0.48\%--1.07\%) due to finite-sample LP bootstrap skew. Total HC $q_{05}$ reports the total marginal slope inside High-CAPE ($\hat{\beta}_1 + \hat{\beta}_3$). $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{minipage}
+\end{table}

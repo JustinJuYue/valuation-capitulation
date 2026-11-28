@@ -1,0 +1,500 @@
+% ==============================================================================
+% Formal Theoretical Model & Appendix Proofs (Round-2 Upgraded)
+% Paper: "Valuation Capitulation: Forecast Revisions, Consensus Compression,
+%         and Equity Market Fragility"
+% Required packages in parent document:
+%   amsmath, amssymb, amsthm, booktabs, graphicx, natbib
+% Theorem environments assumed:
+%   \newtheorem{proposition}{Proposition}
+%   \newtheorem{corollary}{Corollary}
+%   \newtheorem{remark}{Remark}
+%   \newtheorem{definition}{Definition}
+% ==============================================================================
+
+\section{Theoretical Framework: Valuation Capitulation and Market Fragility}
+\label{sec:theory}
+
+We develop a parsimonious three-period ($t \in \{0, 1, 2\}$) equilibrium asset-pricing model that integrates four mechanisms central to institutional equity markets: (i) persistent belief heterogeneity regarding whether elevated valuation multiples mean-revert or persist \citep{dahlquist2026,delao2021}; (ii) asymmetric career concerns among institutional sell-side strategists facing tight accounting discipline on near-term earnings but wide ambiguity on valuation multiples \citep{scharfstein1990,hong2000}; (iii) a two-clientele buy-side market in which benchmark-tracking allocators interact with short-sales-constrained countercyclical institutional asset managers under limits to arbitrage \citep{miller1977,shleifer1997,hong2003}; and (iv) a micro-founded margin/redemption de-leveraging cascade governed by a fundamental cash-flow buffer that determines whether a post-capitulation air pocket stabilizes into a mid-cycle correction or amplifies into a secular crash.
+
+\subsection{Environment, Assets, and Timing}
+\label{sec:theory_env}
+
+Time is discrete across three dates $t \in \{0, 1, 2\}$. Two assets trade: a risk-free bond in perfectly elastic supply offering a continuously compounded per-period rate $r_f > 0$, and an aggregate risky equity index (the S\&P 500) in fixed net unit supply $Q = 1$. The equity index generates cumulative log earnings $e_t \equiv \ln E_t$ evolving according to
+\begin{equation}
+  E_t = E_0 \exp\!\left(\sum_{s=1}^{t} g_s\right), \qquad e_t = e_{t-1} + g_t, \qquad t \in \{1, 2\},
+  \label{eq:earnings_process}
+\end{equation}
+where $g_t = \Delta \ln E_t$ denotes realized log earnings growth in period $t$, with multi-year cash-flow persistence $\rho_g \in [0, 1)$ implying a present-value cash-flow duration multiplier $\phi_g \equiv (1 - \rho_g)^{-1} \ge 1$ \citep{delao2021}. Letting $p_t \equiv \ln P_t$ denote the log index price and $m_t \equiv \ln M_t = \ln(P_t / E_t)$ the log valuation (price-to-earnings) multiple, prices satisfy the exact logarithmic identity
+\begin{equation}
+  p_t \equiv e_t + m_t, \qquad \ln T_{i,t} \equiv \hat{e}_{i,t} + \hat{m}_{i,t}, \qquad \Delta \ln T_{i,t} = \Delta \ln \hat{E}_{i,t} + \Delta \ln \hat{M}_{i,t},
+  \label{eq:log_identity}
+\end{equation}
+for every institution $i$'s published price target $T_{i,t} = \hat{E}_{i,t}\hat{M}_{i,t}$ and target revision $\Delta \ln T_{i,t} = \ln(T_{i,t}/T_{i,t-1})$.
+
+Following Campbell--Shiller log-linearization, the long-run fundamental equilibrium log valuation multiple is decreasing in the risk-free rate:
+\begin{equation}
+  \bar{m}(r_f) \equiv \bar{m}_0 - \psi_0 r_f, \qquad \psi_0 > 0,
+  \label{eq:fundamental_anchor}
+\end{equation}
+where $\overline{\mathrm{CAPE}}(r_f) \equiv \exp(\bar{m}(r_f))$ denotes the cyclically adjusted long-run valuation anchor. We define the aggregate \emph{valuation stretch} at date $t$ as
+\begin{equation}
+  z_t \equiv m_t - \bar{m}(r_f) = m_t - \bar{m}_0 + \psi_0 r_f.
+  \label{eq:val_stretch}
+\end{equation}
+Consistent with Campbell--Shiller convexity—where higher valuation multiples imply longer equity cash-flow duration—the local discount-rate semi-elasticity of equity multiples is weakly increasing in valuation stretch:
+\begin{equation}
+  \psi(z_t) \equiv \psi_0\big(1 + \alpha_\psi \max(0, z_t)\big), \qquad \alpha_\psi \ge 0.
+  \label{eq:cs_duration}
+\end{equation}
+
+The economy features a unit continuum of sell-side institutional strategists $i \in [0, 1]$ and a unit continuum of buy-side capital split into two clienteles: a fraction $\omega \in (0, 1)$ of \emph{career-constrained / benchmark-tracking allocators} (short-horizon active funds, retail-advised platforms, and systematic beta allocators) who condition portfolio valuation anchors on sell-side strategist reports, and a complementary fraction $1 - \omega$ of \emph{countercyclical long-horizon institutional asset managers} (mirroring \citealp{dahlquist2026}) who adhere strictly to fundamental mean-reverting valuation anchors ($\lambda_{\mathrm{buy}} = 0$) subject to long-only / short-sales constraints. Timing unfolds as follows:
+\begin{itemize}
+  \item \textbf{Date $t=0$ (Baseline Equilibrium):} Earnings $e_0$ are observed and the market trades at initial valuation stretch $z_0 \ge 0$ (below the capitulation onset threshold). Strategists publish initial targets $T_{i,0}$ reflecting their structural priors.
+  \item \textbf{Date $t=1$ (Sustained Rally, Valuation Capitulation, and Two-Clientele Positioning):} Three sequential sub-stages occur cleanly without circularity:
+    \begin{enumerate}
+      \item[(1a)] At $t = 1^-$, earnings grow by $g_1$ (public guidance anchors expected period-2 growth at $\bar{g}_1 \equiv \mathbb{E}_1[g_2]$) and non-fundamental bullish inflows (e.g., extrapolative retail demand as in \citealp{greenwood2014,barberis2018}) drive the spot valuation multiple up by $\Delta m_1 = m_{1^-} - m_0$, producing valuation stretch $z_1 \equiv m_{1^-} - \bar{m}(r_f) > z_0$ and spot-multiple benchmark target $p_1^{\mathrm{bench}} \equiv e_1 + \bar{g}_1 + m_{1^-}$.
+      \item[(1b)] At $t = 1$, strategists observe $(e_1, \bar{g}_1, z_1)$ and issue revised targets $\hat{p}_{i,1}^* = \hat{e}_{i,1}^* + \hat{m}_{i,1}^*$ under asymmetric career concerns (Proposition~\ref{prop:capitulation}).
+      \item[(1c)] At $t = 1^+$, both buy-side clienteles rebalance subject to short-sales constraints and exposure caps, clearing the equity market at equilibrium log price $p_1(\lambda, \omega)$ (Proposition~\ref{prop:fragility}).\footnote{Remark~\ref{rem:fixed_point} in Appendix~\ref{app:proofs} proves that replacing sequential sub-stages $1^- \to 1 \to 1^+$ with a simultaneous fixed point $z_1 = p_1(\lambda, \omega; z_1) - e_1 - \bar{m}(r_f) + d_1$ defines a strict Banach contraction with a unique equilibrium that amplifies all comparative statics identically.}
+    \end{enumerate}
+  \item \textbf{Date $t=2$ (Macro Shock, Earnings Realization, and Redemption Cascade):} A symmetric macro/discount-rate shock $\Delta r \sim \mathcal{N}(0, \sigma_r^2)$ and realized period-2 earnings growth $g_2 = g + \varepsilon_g$ (expected trend $g$, independent surprise $\varepsilon_g \sim \mathcal{N}(0, \sigma_{g,2}^2)$) arrive. The long-run anchor shifts by $-\psi(z_1)\Delta r$, investors re-optimize demand alongside endogenous risk-budget redemptions, and market clearing generates equilibrium log return $R_2 = p_2 - p_1(\lambda, \omega)$ (Propositions~\ref{prop:fragility}--\ref{prop:buffer}).
+\end{itemize}
+
+\subsection{Heterogeneous Valuation Beliefs, Galtonian Bias, and Attrition Bounds}
+\label{sec:theory_beliefs}
+
+Consistent with \citet{dahlquist2026} and \citet{delao2021}, all institutions share public consensus guidance $\bar{g}_t$ for audited near-term earnings growth, subject to modest estimation uncertainty $\sigma_g^2$. By contrast, institutions hold persistent heterogeneous priors $\theta_i \in [\underline{\theta}, \overline{\theta}] \subset [0, 1)$ governing the persistence of valuation-multiple deviations:
+\begin{equation}
+  m_{t+1} - \bar{m}(r_f) \;\big|_{i}\; = \theta_i \big(m_t - \bar{m}(r_f)\big) + \eta_{t+1}, \qquad \eta_{t+1} \sim \mathcal{N}(0, \sigma_m^2),
+  \label{eq:multiple_belief}
+\end{equation}
+where $\theta_i$ has continuous CDF $F(\theta)$ and strictly positive smooth density $f(\theta) > 0$ on $[\underline{\theta}, \overline{\theta}]$. Because $\overline{\theta} < 1$, even institutional bulls retain modest long-run countercyclical caution, whereas valuation bears ($\theta_i \to \underline{\theta}$) model elevated multiples as rapidly mean-reverting. Under strategist $i$'s true subjective model, her unconstrained target multiple and log price target at $t$ are
+\begin{equation}
+  m_{i,t}^{\mathrm{true}} = \bar{m}(r_f) + \theta_i z_t = m_t - (1 - \theta_i) z_t, \qquad \hat{p}_{i,t}^{\mathrm{true}} = e_t + \bar{g}_t + m_{i,t}^{\mathrm{true}},
+  \label{eq:true_target}
+\end{equation}
+with audited accounting discipline ensuring strictly lower earnings than multiple ambiguity: $0 < \sigma_g < \sigma_m$.
+
+To establish econometric identification in finite strategist panels (Hypothesis H1), let observed log targets across survey waves $s \in \{t-2, t-1, t\}$ of size $N$ follow
+\begin{equation}
+  \ln T_{i,t-1} = c_{t-1} + \mu_i + \varepsilon_{i,t-1}, \qquad \ln T_{i,t} = c_t + (1 - \kappa_{\mathrm{conv}})\mu_i + \varepsilon_{i,t},
+  \label{eq:galton_dgp}
+\end{equation}
+where $c_s$ is a common market shift, $\mu_i \sim \mathcal{N}(0, \sigma_\mu^2)$ is institution $i$'s persistent valuation stance (generated structurally by $(\theta_i - \bar{\theta})z_0$), $\kappa_{\mathrm{conv}} \in [0, 1]$ captures genuine convergence, and $\varepsilon_{i,s} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_\varepsilon^2)$ is independent wave-specific survey noise. Define $y_{i,s} \equiv \ln T_{i,s} - c_s$, $\tilde{y}_{i,s} \equiv \ln T_{i,s} - \overline{\ln T}_s$, $\sigma_y \equiv \sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}$, and $\rho \equiv \sigma_\mu^2 / (\sigma_\mu^2 + \sigma_\varepsilon^2) \in (0, 1)$. Sorting the $N$ forecasters into the $k = \lfloor qN \rfloor$ lowest and highest order statistics ($q \in (0, 1/2)$, $q = 1/4$ for quartiles) based on wave $t-1$ yields $Q_1(t-1)$ and $Q_4(t-1)$ and the naive log bear-capitulation spread
+\begin{equation}
+  BC_{\ln,t}^{\mathrm{naive}} \equiv \frac{1}{k}\sum_{i \in Q_1(t-1)} \Delta \ln T_{i,t} - \frac{1}{k}\sum_{i \in Q_4(t-1)} \Delta \ln T_{i,t}.
+  \label{eq:bc_naive}
+\end{equation}
+Define the $t-2$ lagged-instrument estimator $BC_{\ln,t}^{\mathrm{IV}}$ by sorting instead on $y_{i,t-2} = \mu_i + \varepsilon_{i,t-2}$ ($\varepsilon_{i,t-2} \perp (\varepsilon_{i,t-1}, \varepsilon_{i,t})$), and define the Empirical Bayes (EB) shrinkage estimator $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho})$ using $\Delta \ln T_{i,t}^{\mathrm{EB}}(\hat{\rho}) \equiv \Delta \ln T_{i,t} + (1 - \hat{\rho})\tilde{y}_{i,t-1}$. Let $Z_{(1)} \le \dots \le Z_{(N)}$ denote standard normal order statistics and $\Omega_N \equiv \frac{2}{k}\sum_{r=N-k+1}^{N} \mathbb{E}[Z_{(r)}] > 0$.
+
+\begin{proposition}[Galtonian Contamination and Unbiased Identification]
+\label{prop:galton}
+Under the homoskedastic forecast-wave process \eqref{eq:galton_dgp} with $\sigma_\varepsilon > 0$ ($\rho < 1$) and zero attrition:
+\begin{enumerate}
+  \item[(i)] \textbf{Finite-Sample and Asymptotic Galtonian Bias:} Under $H_0: \kappa_{\mathrm{conv}} = 0$, the naive quartile-sorted revision spread is strictly positively biased in every finite sample $N \ge 4$ and asymptotically as $N \to \infty$ with $k/N \to q$:
+  \begin{align}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] &= (1 - \rho)\,\sigma_y\,\Omega_N = \frac{\sigma_\varepsilon^2}{\sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}}\,\Omega_N > 0, \nonumber \\
+    \lim_{N \to \infty} \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] &= (1 - \rho)\,\sigma_y\,\frac{2\phi(\Phi^{-1}(1-q))}{q} > 0,
+    \label{eq:galton_bias}
+  \end{align}
+  strictly increasing in $\sigma_\varepsilon$, while cross-sectional variance remains invariant ($\mathrm{Var}(\ln T_{i,t}) = \mathrm{Var}(\ln T_{i,t-1}) = \sigma_y^2$). Genuine convergence ($\kappa_{\mathrm{conv}} \in (0, 1]$) requires strict dispersion contraction: $\mathrm{Var}(\ln T_{i,t})/\mathrm{Var}(\ln T_{i,t-1}) = 1 - \kappa_{\mathrm{conv}}(2 - \kappa_{\mathrm{conv}})\rho < 1$.
+  \item[(ii)] \textbf{Exact Unbiasedness and Power of $t-2$ IV and EB Estimators:} Both lagged-instrument sorting and exact EB shrinkage eliminate Galtonian bias identically in every finite sample $N$ under $H_0$, while preserving strictly positive power under genuine convergence $\kappa_{\mathrm{conv}} \in (0, 1]$:
+  \begin{align}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{IV}} \mid H_0\right] &= \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho) \mid H_0\right] = 0, \nonumber \\
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{IV}} \mid \kappa_{\mathrm{conv}}\right] &= \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho) \mid \kappa_{\mathrm{conv}}\right] = \kappa_{\mathrm{conv}}\,\rho\,\sigma_y\,\Omega_N > 0.
+    \label{eq:iv_eb_unbiased}
+  \end{align}
+  If $\hat{\rho}_P \xrightarrow{p} \rho$ across pooled survey waves of size $P \to \infty$, $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho}_P)$ is asymptotically unbiased under $H_0$.
+  \item[(iii)] \textbf{Base-Level Convexity Distortion:} Simple percentage revisions $(T_{i,t} - T_{i,t-1})/T_{i,t-1} = \exp(\Delta \ln T_{i,t}) - 1$ introduce an asymmetric denominator distortion across initial quartiles, whereas exact log revisions \eqref{eq:log_identity} are scale-invariant and additively exact across EPS and P/E components.
+\end{enumerate}
+\end{proposition}
+
+In empirical strategist panels, two departures from Proposition~\ref{prop:galton} are first-order: bearish outliers carry larger forecast noise than bulls (heteroskedasticity), and extreme bears periodically exit or are replaced by consensus strategists (passive attrition, as in the 2020 target suspensions and JPMorgan's 2024 strategist turnover). Corollary~\ref{cor:het_attrition} derives the exact distortions and operational identification bounds under both departures.
+
+\begin{corollary}[Heteroskedastic Noise Over-Correction and Passive-Attrition Bounds]
+\label{cor:het_attrition}
+Consider departures from homoskedasticity and zero attrition under $H_0$ ($\kappa_{\mathrm{conv}} = 0$):
+\begin{enumerate}
+  \item[(a)] \textbf{Heteroskedastic Forecast Noise:} Suppose $\varepsilon_{i,s} \mid \mu_i \sim \mathcal{N}(0, \sigma_\varepsilon^2(\mu_i))$ independently across waves $s$, with average noise variance $\bar{\sigma}_\varepsilon^2 \equiv \mathbb{E}[\sigma_\varepsilon^2(\mu_i)]$ and pooled persistence $\rho_{\mathrm{pool}} = \sigma_\mu^2 / (\sigma_\mu^2 + \bar{\sigma}_\varepsilon^2)$. Define the positive quartile spreads $\Delta_1 \equiv \mathbb{E}[-y_{i,t-1} \mid Q_1]$, $\Delta_4 \equiv \mathbb{E}[y_{i,t-1} \mid Q_4]$ and tail-conditional noise-reversion shares $\alpha_{Q_1} \equiv \mathbb{E}[-\varepsilon_{i,t-1} \mid Q_1]/\Delta_1$ and $\alpha_{Q_4} \equiv \mathbb{E}[\varepsilon_{i,t-1} \mid Q_4]/\Delta_4$. Then linear EB shrinkage exhibits exact bias
+  \begin{equation}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0\right] = \Delta_1\big(\alpha_{Q_1} - (1 - \rho_{\mathrm{pool}})\big) + \Delta_4\big(\alpha_{Q_4} - (1 - \rho_{\mathrm{pool}})\big).
+    \label{eq:het_eb_bias}
+  \end{equation}
+  When left-tail bears exhibit log-convex higher noise variance ($\sigma_\varepsilon^2(\mu) = \sigma_0^2 \exp(-2\gamma\mu/\sigma_\mu)$, $\gamma > 0$), Jensen's inequality inflates $\bar{\sigma}_\varepsilon^2 = \sigma_0^2 e^{2\gamma^2}$ and pushes $1 - \rho_{\mathrm{pool}}$ strictly above the low-noise bull share $\alpha_{Q_4}$, causing linear EB shrinkage to over-correct negatively ($\mathbb{E}[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0] < 0$). By contrast, $t-2$ lagged-instrument sorting remains \emph{identically finite-sample unbiased} under arbitrary $\sigma_\varepsilon^2(\mu_i)$: $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid H_0] = 0$.
+  \item[(b)] \textbf{Passive Bear Attrition and Operational Bounds:} Suppose the $m \in \{1, \dots, k\}$ most bearish institutions at wave $t-1$ (order statistics $r = 1, \dots, m$, corresponding structurally to passive exits $\theta_i < \theta_{\mathrm{exit}}$ in Proposition~\ref{prop:capitulation}) exit between $t-1$ and $t$:
+  \begin{itemize}
+    \item If exiting bears are replaced by consensus strategists ($\mu_i^{\mathrm{new}} = 0$), the left tail contracts mechanically and EB shrinkage absorbs an exact finite-sample upward replacement leakage under zero active convergence:
+    \begin{equation}
+      \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB,repl}}(\rho) \mid H_0, m\right] = \rho\,\sigma_y\,\frac{1}{k}\sum_{r=N-m+1}^{N} \mathbb{E}[Z_{(r)}] > 0.
+      \label{eq:passive_repl_bias}
+    \end{equation}
+    \item If exiting bears are censored or dropped based on wave-$t$ bearishness, empirical $LTS_t$ compresses mechanically via lower-tail truncation—the 10th percentile shifts upward from $F_T^{-1}(0.10)$ toward $F_T^{-1}\big((m + 0.10(N-m))/N\big)$—and surviving bears exhibit positive truncated wave-$t$ noise ($\mathbb{E}[\varepsilon_{i,t} \mid \mathrm{survive}, Q_1] > 0$).
+    \item To separate \emph{active} capitulation among continuing strategists from passive turnover, (i) the \emph{Lee (2009)-style lower bound} trimming the $m$ highest revisions in $Q_1$ and (ii) the \emph{Last-Observation-Carried-Forward (LOCF) bound} imputing $\Delta \ln \hat{M}_{r,t}^{\mathrm{LOCF}} = 0$ for exiting bears bound active convergence conservatively from below, while subtracting \eqref{eq:passive_repl_bias} de-biases identified consensus replacements.
+  \end{itemize}
+\end{enumerate}
+\end{corollary}
+
+Corollary~\ref{cor:het_attrition} resolves two crucial empirical puzzles: (i) why linear EB shrinkage produces negative unconditional readings in noisy long-horizon Livingston multiples (via heteroskedastic over-correction, where $t-2$ IV remains immune), and (ii) why a single passive bear replacement ($m = 1$ out of $N = 16$, literally JPMorgan's 2024 strategist turnover) injects an exact $+1.413\text{ pp}$ upward drift in $BC_{\ln}^{\mathrm{EB}}$ via \eqref{eq:passive_repl_bias}—underscoring why active multiple revisions of continuing strategists must be separated from passive exits using Lee/LOCF bounds.
+
+\subsection{Asymmetric Career Concerns and Endogenous Valuation Capitulation}
+\label{sec:theory_career}
+
+At date $t = 1$, following a rally with valuation stretch $z_1 > 0$, let $\Delta_e \equiv \hat{e}_{i,1} - (e_1 + \bar{g}_1)$ and $\Delta_m \equiv \hat{m}_{i,1} - m_{i,1}^{\mathrm{true}}$ denote strategist $i$'s discretionary deviations from her true subjective earnings and multiple forecasts, so $\hat{p}_{i,1} = \hat{p}_{i,1}^{\mathrm{true}} + \Delta_e + \Delta_m$. Relative to the bull-market benchmark $p_1^{\mathrm{bench}} = e_1 + \bar{g}_1 + m_{1^-}$, strategist $i$'s fundamental bearish gap is
+\begin{equation}
+  D_i(z_1) \equiv p_1^{\mathrm{bench}} - \hat{p}_{i,1}^{\mathrm{true}} = (1 - \theta_i) z_1 > 0.
+  \label{eq:bearish_gap}
+\end{equation}
+
+Building on \citet{scharfstein1990} and \citet{hong2000}, strategist $i$ trades off standardized ($z$-score) elastic-net credibility and forecast-accuracy costs against an \emph{asymmetric} one-sided career penalty for trailing a bull market, weighted by institutional career-concern intensity $\lambda_i \ge 0$:
+\begin{equation}
+  U_i(\Delta_e, \Delta_m) = -\frac{\Delta_e^2}{2\sigma_g^2} - \frac{\Delta_m^2}{2\sigma_m^2} - \kappa\!\left(\frac{|\Delta_e|}{\sigma_g} + \frac{|\Delta_m|}{\sigma_m}\right) - \frac{\lambda_i}{2\sigma_m^2}\Big[\max\!\big(0,\; (1 - \theta_i)z_1 - \Delta_e - \Delta_m\big)\Big]^2.
+  \label{eq:strategist_utility}
+\end{equation}
+Sell-side investment bank strategists face $\lambda_i = \lambda_I > 0$ (Livingston \texttt{Category I}), whereas tenured academic or unconstrained forecasters face $\lambda_i = \lambda_A \approx 0$ (Livingston \texttt{Category A}). If strategist $i$'s maximized payoff $U_i^*$ falls below her firm's termination/suspension floor $-\bar{L}$ ($\bar{L} > \kappa^2/(2\lambda_I)$), she exits passively via turnover or target suspension.
+
+Define the strategist herding weight $w(\lambda_i) \equiv \frac{\lambda_i}{1 + \lambda_i} \in [0, 1)$, the \emph{pure valuation capitulation threshold} $\Delta m^*$, the \emph{dual-capitulation (EPS manipulation) threshold} $\Delta m^{**}$, and the \emph{passive exit threshold} $\Delta m_{\mathrm{exit}}^*$:
+\begin{align}
+  \Delta m^*(\lambda_i, \sigma_m) &\equiv \frac{\kappa \sigma_m}{\lambda_i}, \qquad
+  \Delta m^{**}(\lambda_i, \sigma_g, \sigma_m) \equiv \kappa \sigma_m\!\left[\frac{1 + \lambda_i}{\lambda_i}\frac{\sigma_m}{\sigma_g} - 1\right],
+  \label{eq:cap_thresholds} \\
+  \Delta m_{\mathrm{exit}}^*(\lambda_i) &\equiv \sigma_m\!\left[\sqrt{\frac{(2\bar{L} + \kappa^2)(1 + \lambda_i)}{\lambda_i}} - \kappa\right],
+  \label{eq:exit_threshold}
+\end{align}
+along with the aggregate rally onset threshold $z^*(\lambda_i) \equiv \Delta m^*(\lambda_i, \sigma_m) / (1 - \underline{\theta})$ and the marginal capitulation type $\theta^*(z_1, \lambda_i) \equiv 1 - \Delta m^*(\lambda_i, \sigma_m) / z_1$. Let $\theta_q \equiv F^{-1}(q)$, $LTS_1(\lambda) \equiv 1 - P_{10}(T_1)/P_{50}(T_1)$, $RTS_1(\lambda) \equiv P_{90}(T_1)/P_{50}(T_1) - 1$, and $VCI_1(\lambda) \equiv \overline{\Delta \ln \hat{M}}_{\mathcal{B},1} - \overline{\Delta \ln \hat{M}}_{\mathcal{O},1}$.
+
+\begin{proposition}[Asymmetric Career-Concern Valuation Capitulation]
+\label{prop:capitulation}
+Suppose $0 < \sigma_g < \sigma_m$ and $z_1 > 0$. For every strategist $i \in [0, 1]$ with $\lambda_i > 0$, problem \eqref{eq:strategist_utility} admits a unique closed-form optimum $(\Delta_e^*, \Delta_m^*)$ satisfying $\Delta m^* < \Delta m^{**}$:
+\begin{enumerate}
+  \item[(i)] \textbf{Three Capitulation Regimes and Multiple-Expansion Dominance:} Letting $D_i = (1-\theta_i)z_1$,
+  \begin{equation}
+    (\Delta_e^*,\, \Delta_m^*) =
+    \begin{cases}
+      (0,\; 0), & \text{if } D_i \le \Delta m^* \;\; (\theta_i \ge \theta^*), \\[4pt]
+      \!\left(0,\;\; w(\lambda_i)\big(D_i - \Delta m^*\big)\right), & \text{if } \Delta m^* < D_i \le \Delta m^{**}, \\[8pt]
+      \!\left(\sigma_g^2\!\left(\mu_i^* - \dfrac{\kappa}{\sigma_g}\right),\;\; \sigma_m^2\!\left(\mu_i^* - \dfrac{\kappa}{\sigma_m}\right)\right), & \text{if } D_i > \Delta m^{**},
+    \end{cases}
+    \label{eq:opt_revisions}
+  \end{equation}
+  where $\mu_i^* = \frac{\lambda_i[D_i + \kappa(\sigma_m + \sigma_g)]}{\sigma_m^2 + \lambda_i(\sigma_m^2 + \sigma_g^2)}$ in the third regime. The pure valuation capitulation band $[\Delta m^*, \Delta m^{**}]$ has strictly positive width $\Delta m^{**} - \Delta m^* = \kappa\sigma_m\frac{1+\lambda_i}{\lambda_i}\big(\frac{\sigma_m}{\sigma_g} - 1\big) > 0$, strictly widening as audited accounting discipline tightens ($\partial(\Delta m^{**} - \Delta m^*)/\partial \sigma_g < 0$). Throughout $[\Delta m^*, \Delta m^{**}]$, capitulation operates $100\%$ via multiple expansion ($S_{\mathrm{PE}}^{\mathrm{cap}} = 1$); even during extreme valuation manias where $D_i > \Delta m^{**}$ activates dual revisions, $S_{\mathrm{PE}}^{\mathrm{cap}} > \frac{\sigma_m^2}{\sigma_m^2 + \sigma_g^2} > \frac{1}{2}$.
+  \item[(ii)] \textbf{Threshold Comparative Statics and Passive Exit:} Both thresholds decline strictly in career concerns:
+  \begin{equation}
+    \frac{\partial \Delta m^*}{\partial \lambda_i} = -\frac{\kappa \sigma_m}{\lambda_i^2} < 0, \qquad
+    \frac{\partial \Delta m_{\mathrm{exit}}^*}{\partial \lambda_i} < 0, \qquad
+    \lim_{\lambda_i \to 0^+} \Delta m^*(\lambda_i, \sigma_m) = +\infty.
+  \end{equation}
+  Whenever $\bar{L} > \kappa^2/(2\lambda_I)$, $\Delta m_{\mathrm{exit}}^* > \Delta m^*$, so moderate bears ($\theta_{\mathrm{exit}} \le \theta_i < \theta^*$) actively capitulate via $\Delta \ln \hat{M}_{i,1} > 0$ while extreme bears ($\theta_i < \theta_{\mathrm{exit}} \equiv 1 - \Delta m_{\mathrm{exit}}^*/z_1$) exit passively.
+  \item[(iii)] \textbf{Asymmetric Left-Tail Compression and Institutional DiD:} Reported log targets $\hat{p}_{i,1}^*(\theta_i; \lambda_i)$ are continuous and strictly increasing in $\theta_i$, preserving quantile ranks exactly. Whenever $z_1 > \Delta m^*/(1-\theta_{0.10})$, sell-side career concerns strictly compress $LTS_1$ ($\partial LTS_1/\partial \lambda_I < 0$) without compressing $RTS_1$ when $\theta_{0.50} \ge \theta^*$. Unconstrained academics ($\lambda_A = 0$) never capitulate, yielding a sharp Livingston \texttt{Category I} vs.\ \texttt{Category A} Difference-in-Differences prediction:
+  \begin{equation}
+    VCI_1(\lambda_I) - VCI_1(\lambda_A) = \overline{\Delta_m^*}_{\mathcal{B}}(\lambda_I) - \overline{\Delta_m^*}_{\mathcal{O}}(\lambda_I) > 0, \qquad
+    LTS_1(\lambda_I) < LTS_1(\lambda_A).
+    \label{eq:did_prediction}
+  \end{equation}
+  Conversely, earnings-driven rallies ($\Delta \bar{g}_1 > 0$ with $z_1 \le z^*(\lambda_I)$) produce $\Delta \ln \hat{E}_{i,1} > 0$, $\Delta \ln \hat{M}_{i,1} \le 0$, and intact $LTS_1$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Two-Clientele Buy-Side Equilibrium, Limits to Arbitrage, and Order-Book Air Pockets}
+\label{sec:theory_fragility}
+
+A crucial empirical fact documented in our institutional comparison (and in \citealp{dahlquist2026}) is that during the 2024 rally, roughly 90\% of long-horizon buy-side asset managers refused to adopt sell-side multiple expansion, instead maintaining negative expected P/E repricing ($-1.33\%$/yr). A model that assumes 100\% of buy-side capital mechanically follows sell-side strategists would contradict this buy-side discipline. We resolve this tension explicitly by modeling \emph{two buy-side investor clienteles} under limits to arbitrage \citep{miller1977,shleifer1997,hong2003}:
+\begin{enumerate}
+  \item \textbf{Benchmark-Tracking Allocators (Mass $\omega \in (0, 1)$):} Short-horizon active funds, retail-advised portfolios, and career-constrained beta allocators \citep{chevalier1999} who condition equity valuation anchors on sell-side strategist reports, $v_{i,1}^{\mathrm{trk}}(\lambda) \equiv \hat{p}_{i,1}^*(\theta_i; \lambda) - r_f$, facing short-sales constraints and exposure caps $x_{i,1}^{\mathrm{trk}} \in [0, \bar{x}]$ ($\bar{x} > Q = 1$).
+  \item \textbf{Countercyclical Long-Horizon Institutions (Mass $1 - \omega$):} Large asset managers, pensions, and endowments \citep{dahlquist2026} who anchor strictly to fundamental mean reversion ($\lambda_{\mathrm{buy}} = 0$), holding reservation value $v_{i,1}^{\mathrm{ctr}} \equiv \hat{p}_{i,1}^{\mathrm{true}}(\theta_i) - r_f = v_{i,1}^{\mathrm{trk}}(0)$, YET facing long-only institutional mandates / limits to arbitrage ($x_{i,1}^{\mathrm{ctr}} \in [0, \bar{x}]$). When spot multiples become stretched, countercyclical managers trim equity weights toward $x_i = 0$, but cannot short infinitely to erase mispricing.\footnote{Remark~\ref{rem:arb_limit} in Appendix~\ref{app:proofs} extends this result to allow finite short-selling capacity $x_i^{\mathrm{ctr}} \in [-s_{\max}, \bar{x}]$, deriving the exact arbitrage-capacity threshold below which sell-side capitulation generates an identical positive air-pocket overhang.}
+\end{enumerate}
+
+Maximizing mean-variance utility with effective risk-bearing slope $A \equiv \gamma \sigma_R^2 > 0$, individual demands are $x_{i,1}^{c}(p) = \min\!\big(\bar{x},\, \max(0,\, (v_{i,1}^{c} - p)/A)\big)$ for $c \in \{\mathrm{trk}, \mathrm{ctr}\}$. Defining single-clientele demand $X(p; \tilde{\lambda}) \equiv \int_{\underline{\theta}}^{\overline{\theta}} \min(\bar{x}, \max(0, (v_1(\theta; \tilde{\lambda}) - p)/A)) f(\theta)\,d\theta$, aggregate buy-side demand at date $t = 1^+$ is the exact convex combination
+\begin{equation}
+  X_1(p; \lambda, \omega) \equiv \omega\, X(p; \lambda) + (1 - \omega)\, X(p; 0) = 1.
+  \label{eq:two_clientele_clearing}
+\end{equation}
+Within each clientele $c \in \{\mathrm{trk}, \mathrm{ctr}\}$, strict monotonicity of $v_1$ partitions investors cleanly into sidelined bears ($\theta_i \le \theta_{\mathrm{in}}^{c}$, holding $x_i = 0$), interior active buyers ($\theta_i \in (\theta_{\mathrm{in}}^{c}, \theta_{\mathrm{cap}}^{c})$), and capacity-constrained bulls ($\theta_i \ge \theta_{\mathrm{cap}}^{c}$, pinned at $\bar{x}$). Denote the sidelined dry powder of benchmark-tracking valuation bears by $S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega) \equiv \omega \bar{x} F(\theta_{\mathrm{in}}^{\mathrm{trk}})$, the average equity allocation of countercyclical managers by $\bar{X}^{\mathrm{ctr}}(\lambda, \omega) \equiv X(p_1(\lambda, \omega); 0)$, and the \emph{Capitulation Air-Pocket Overhang} by $\mathcal{A}(\lambda, z_1; \omega) \equiv p_1(\lambda, \omega) - p_1(0) \ge 0$ (noting $p_1(0)$ is independent of $\omega$).
+
+At date $t = 2$, let $\tilde{\psi}(z_1) \equiv 1 + \psi(z_1)$ be total discount-rate price sensitivity and $r_{\mathrm{trig}} \equiv \delta_{\mathrm{bull}} / \tilde{\psi}(z_1) > 0$ be the shock threshold breaching the bull-market drift cushion $\delta_{\mathrm{bull}} > 0$ (occurring with probability $p_{\mathrm{adv}} = 1 - \Phi(r_{\mathrm{trig}}/\sigma_r) \in (0, 1/2)$). When $\Delta r \le r_{\mathrm{trig}}$, the bull trend continues and $R_2 = (g_2 - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r$. When an adverse shock $\Delta r > r_{\mathrm{trig}}$ breaks the bull trend, "sharing-the-blame" extinguishes bull-market career bias \citep{scharfstein1990}: tracking allocators' artificial multiple inflation $\Delta_m^*(\theta_i; \lambda)$ unwinds abruptly, collapsing both clienteles onto fundamental demand $X_2(p) = X(p; 0)$ and releasing excess unwinding supply $\Delta Q_{\mathrm{unwind}}(\lambda, \omega) \equiv \omega\big[X(p_1(\lambda,\omega); \lambda) - X(p_1(\lambda,\omega); 0)\big] > 0$. Define the downward shock-absorption elasticity $\eta_-(\Delta Q; \lambda, \omega) \equiv \Delta Q / [p_1(\lambda, \omega) - p_2(\Delta Q; \lambda, \omega)]$.
+
+\begin{proposition}[Two-Clientele Support Depletion, Buy-Side Schism, and Left-Tail Fragility]
+\label{prop:fragility}
+Consider an interior $t = 1^+$ equilibrium ($\underline{\theta} < \theta_{\mathrm{in}}^{c} < \theta_{\mathrm{cap}}^{c} \le \overline{\theta}$) with $\theta_{\mathrm{in}}^{\mathrm{trk}} < \theta^*(z_1, \lambda)$ whenever $z_1 > z^*(\lambda)$. For every tracking-capital share $\omega \in (0, 1]$:
+\begin{enumerate}
+  \item[(i)] \textbf{Air-Pocket Overhang, Tracking-Bear Depletion, and the Sell-Side vs.\ Buy-Side Schism:} Whenever $z_1 > z^*(\lambda)$, stronger sell-side career concerns strictly inflate $p_1(\lambda, \omega)$, strictly deplete tracking-clientele sidelined bears, and simultaneously induce countercyclical institutional managers to de-risk toward their short-sale constraint:
+  \begin{align}
+    \frac{\partial p_1(\lambda, \omega)}{\partial \lambda} &= \frac{\omega \int_{\theta_{\mathrm{in}}^{\mathrm{trk}}}^{\theta_{\mathrm{cap}}^{\mathrm{trk}}} \frac{\partial (\Delta_m^* + \Delta_e^*)}{\partial \lambda} f(\theta)\,d\theta}{\omega\big[F(\theta_{\mathrm{cap}}^{\mathrm{trk}}) - F(\theta_{\mathrm{in}}^{\mathrm{trk}})\big] + (1-\omega)\big[F(\theta_{\mathrm{cap}}^{\mathrm{ctr}}) - F(\theta_{\mathrm{in}}^{\mathrm{ctr}})\big]} > 0, \qquad
+    \frac{\partial \mathcal{A}(\lambda, z_1; \omega)}{\partial \omega} > 0, \label{eq:evaporation_p1} \\
+    \frac{\partial \theta_{\mathrm{in}}^{\mathrm{trk}}}{\partial \lambda} &< 0 \;\;\implies\;\; \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \lambda} < 0, \qquad\text{while}\qquad
+    \frac{\partial \theta_{\mathrm{in}}^{\mathrm{ctr}}}{\partial \lambda} > 0 \;\;\implies\;\; \frac{\partial \bar{X}^{\mathrm{ctr}}(\lambda, \omega)}{\partial \lambda} < 0.
+    \label{eq:schism}
+  \end{align}
+  At $\omega = 0$ (zero tracking capital) or $z_1 \le z^*(\lambda)$ (unstretched valuations), $\mathcal{A}(\lambda, z_1; \omega) = 0$ identically.
+  \item[(ii)] \textbf{Order-Book Air Pocket and Elasticity Collapse:} Upon $\Delta r > r_{\mathrm{trig}}$, the unwinding of tracking capitulation opens an immediate excess-supply air pocket $1 - X_2(p_1(\lambda, \omega)) = \Delta Q_{\mathrm{unwind}}(\lambda, \omega) > 0$. For every incremental selling shock $\Delta Q > 0$,
+  \begin{align}
+    \eta_-(\Delta Q; \lambda, \omega) &= \frac{\Delta Q}{\mathcal{A}(\lambda, z_1; \omega) + \Delta p_0(\Delta Q)}, \qquad
+    \frac{\partial \eta_-}{\partial \lambda} < 0, \qquad \frac{\partial \eta_-}{\partial \omega} < 0, \nonumber \\
+    \lim_{\Delta Q \to 0^+} \eta_-(\Delta Q; \lambda, \omega) &=
+    \begin{cases}
+      \frac{1}{A}\big[F(\theta_{\mathrm{cap}}(p_1(0))) - F(\theta_{\mathrm{in}}(p_1(0)))\big] > 0, & z_1 \le z^*(\lambda) \text{ or } \omega = 0, \\
+      0, & z_1 > z^*(\lambda) \text{ and } \omega > 0.
+    \end{cases}
+    \label{eq:air_pocket_elasticity}
+  \end{align}
+  \item[(iii)] \textbf{CAPE-Conditional Quantile Losses and Exact Negative Skewness:} Conditioning on strong cash flows that avoid forced de-leveraging (Regime II, $g \gg g^*$ with $\sigma_{g,2} \to 0$) and letting $c \equiv r_{\mathrm{trig}}/\sigma_r > 0$, $p_{\mathrm{adv}} = 1 - \Phi(c) \in (0, 1/2)$:
+  \begin{itemize}
+    \item For every left-tail quantile $\tau < p_{\mathrm{adv}}$ (in particular $\tau \in \{0.05, 0.10\}$), conditional downside risk worsens strictly with valuation capitulation \emph{if and only if} initial valuation is stretched ($z_1 > z^*(\lambda)$) and $\omega > 0$:
+    \begin{align}
+      \mathcal{Q}_\tau(R_2 \mid \mathcal{F}_1) &= (g - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r_{1-\tau} - \mathcal{A}(\lambda, z_1; \omega)\cdot \mathbb{I}\{z_1 > z^*(\lambda)\}, \nonumber \\
+      \frac{\partial \mathcal{Q}_\tau(R_2 \mid \mathcal{F}_1)}{\partial VCI_1}\Big|_{z_1 > z^*} &< 0,
+      \label{eq:quantile_lp_theory}
+    \end{align}
+    whereas upper-tail quantiles $\mathcal{Q}_{1-\tau}(R_2 \mid \mathcal{F}_1)$ are invariant to $\lambda$.
+    \item Both Kelley skewness and the exact third central moment of $R_2$ turn strictly negative (and equal zero when $\lambda = 0$, $\omega = 0$, or $z_1 \le z^*(\lambda)$):
+    \begin{align}
+      \mathrm{Skew}_{\mathrm{Kelley}}(\tau) &= -\frac{\mathcal{A}(\lambda, z_1; \omega)}{2\tilde{\psi}(z_1)\Delta r_{1-\tau} + \mathcal{A}(\lambda, z_1; \omega)} < 0, \label{eq:kelley_skew} \\
+      \mu_3(R_2 \mid \mathcal{F}_1) &= -3\big(\tilde{\psi}(z_1)\sigma_r\big)^2 \mathcal{A}\, c\phi(c) - 3\tilde{\psi}(z_1)\sigma_r \mathcal{A}^2 (1 - 2p_{\mathrm{adv}})\phi(c) \nonumber \\
+      &\quad - \mathcal{A}^3 p_{\mathrm{adv}}(1 - p_{\mathrm{adv}})(1 - 2p_{\mathrm{adv}}) < 0.
+      \label{eq:mu3_exact}
+    \end{align}
+    \item Downside semi-variance strictly exceeds upside semi-variance, producing asymmetric volatility jumps.
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:fragility} resolves the apparent contradiction between sell-side capitulation and buy-side caution: countercyclical Dahlquist--Ibert institutions ($1 - \omega$) refuse to chase multiples and actively trim equity exposure ($\partial \bar{X}^{\mathrm{ctr}}/\partial \lambda < 0$), yet because long-only mandates prohibit unbounded shorting, benchmark-tracking capitulation ($\omega > 0$) still bids prices up by $\mathcal{A}(\lambda, z_1; \omega) > 0$ and creates a negatively skewed order-book air pocket.
+
+\subsection{Micro-Founded Margin/Redemption Cascade and the Fundamental Cash-Flow Buffer}
+\label{sec:theory_buffer}
+
+To micro-found why some post-capitulation air pockets stabilize at $-11\%$ to $-19\%$ while others cascade into $-35\%$ to $-55\%$ secular crashes—without assuming an ad-hoc discontinuous belief jump—we model endogenous institutional risk-budget redemptions and forced de-leveraging \citep{shleifer1997,brunnermeier2009}. Following an adverse shock $\Delta r > r_{\mathrm{trig}}$, the Stage-2a air-pocket price is $p_2^{\mathrm{AP}} = p_1(0) + (g_2 - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r$. Evaluating the multi-year fundamental valuation-overhang pressure relative to persistent realized earnings growth $\phi_g g_2$ and the shifted anchor $\bar{m}(r_f + \Delta r)$ gives
+\begin{equation}
+  Z_2 \equiv z_1 + \mathcal{A}(\lambda, z_1; \omega) + \psi(z_1)\Delta r - \phi_g g_2.
+  \label{eq:forward_overhang}
+\end{equation}
+
+Leveraged active and open-end tracking funds $j \in [0, 1]$ face heterogeneous VaR/redemption risk-budget thresholds $\tilde{Z}_j \sim \mathcal{N}\!\big(\bar{Z}(S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)),\, \sigma_Z^2\big)$ whose mean absorption cushion increases in sidelined tracking-bear dry powder (which cushions intraday gap risk):
+\begin{equation}
+  \bar{Z}\!\big(S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)\big) \equiv \bar{Z}_0 + \beta_L\, S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega), \qquad \beta_L > 0.
+  \label{eq:support_buffer}
+\end{equation}
+Every fund $j$ whose risk budget is breached ($Z_2 > \tilde{Z}_j$) faces investor outflows or margin calls and must liquidate leveraged exposure, generating an endogenous aggregate forced de-leveraging supply shock
+\begin{equation}
+  \Delta Q_{\mathrm{fire}}(Z_2; \lambda, \omega) = \bar{Q}_{\mathrm{fire}}(\lambda, \omega)\,\Phi\!\left(\frac{Z_2 - \bar{Z}\big(S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)\big)}{\sigma_Z}\right),
+  \label{eq:forced_deleverage}
+\end{equation}
+where $\bar{Q}_{\mathrm{fire}}(\lambda, \omega) \equiv q_0 + \xi\,\Delta Q_{\mathrm{unwind}}(\lambda, \omega)$ combines baseline leveraged fund supply $q_0 > 0$ with high-cost newly capitulated holdings $\Delta Q_{\mathrm{unwind}}(\lambda, \omega)$. Clearing the deep post-shock order book $X_2(p_2) = 1 + \Delta Q_{\mathrm{fire}}$ (with deep-book liquidity absorption slope $\eta_{\mathrm{deep}} > 0$ plus baseline persistence unwind $\bar{\theta}_1 z_1 = p_1(0) - [e_1 + \bar{g}_1 + \bar{m}(r_f) - r_f]$) yields total forced-liquidation crash scale $\mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega) \equiv \bar{\theta}_1 z_1 + \bar{Q}_{\mathrm{fire}}(\lambda, \omega)/\eta_{\mathrm{deep}} > 0$ and smooth equilibrium return:
+\begin{equation}
+  R_2(\Delta r, g_2) = (g_2 - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r - \mathbb{I}\{\Delta r > r_{\mathrm{trig}}\}\left[\mathcal{A}(\lambda, z_1; \omega) + \mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega)\,\Phi\!\left(\frac{\phi_g\big(g^* - g_2\big)}{\sigma_Z}\right)\right].
+  \label{eq:smooth_crash_return}
+\end{equation}
+Setting $Z_2 = \bar{Z}(S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega))$ (the exact 50\%-breach inflection point of the redemption cascade, which becomes a sharp threshold as $\sigma_Z \to 0^+$) yields the \textbf{Critical Cash-Flow Buffer Threshold}:
+\begin{align}
+  g^*\!\big(\mathrm{CAPE}_1, VCI_1, LTS_1, r_f, \Delta r; \omega\big)
+  &\equiv \frac{1}{\phi_g}\Bigg[\underbrace{\ln\!\left(\frac{\mathrm{CAPE}_1}{\exp(\bar{m}_0 - \psi_0 r_f)}\right)}_{z_1 = m_1 - \bar{m}_0 + \psi_0 r_f} + \underbrace{\mathcal{A}(\lambda, z_1; \omega)}_{\text{Capitulation Overhang}} \nonumber \\
+  &\qquad\quad + \psi(z_1)\Delta r - \underbrace{\Big(\bar{Z}_0 + \beta_L S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)\Big)}_{\text{Sidelined Support Buffer}}\Bigg],
+  \label{eq:g_star}
+\end{align}
+paired with the \textbf{Valuation-Discipline Frontier} $g_{\mathrm{benign}}(\mathrm{CAPE}_1, r_f, \lambda) \equiv z_1 - z^*(\lambda)$, above which organic earnings expansion compresses the forward multiple stretch below $z^*(\lambda)$ and prevents multiple chasing.
+
+\begin{proposition}[The Fundamental Cash-Flow Buffer and the Fragility Cliff]
+\label{prop:buffer}
+Under the micro-founded redemption cascade \eqref{eq:forced_deleverage}--\eqref{eq:smooth_crash_return} with $\omega \in (0, 1]$ and $\Delta r > r_{\mathrm{trig}}$:
+\begin{enumerate}
+  \item[(i)] \textbf{Exact Comparative Statics of the Cash-Flow Buffer $g^*$:} Throughout the high-CAPE capitulation region ($z_1 > z^*(\lambda)$),
+  \begin{align}
+    \frac{\partial g^*}{\partial \ln \mathrm{CAPE}_1} &> \frac{1}{\phi_g} > 0, \qquad
+    \frac{\partial g^*}{\partial r_f} > \frac{\psi_0}{\phi_g} > 0, \qquad
+    \frac{\partial g^*}{\partial \Delta r} = \frac{\psi(z_1)}{\phi_g} > 0, \nonumber \\
+    \frac{\partial g^*}{\partial VCI_1} &> 0, \qquad
+    \frac{\partial g^*}{\partial LTS_1} < 0, \qquad
+    \frac{\partial g^*}{\partial \omega} > 0 \iff \frac{\partial \mathcal{A}}{\partial \omega} > \beta_L \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \omega}.
+    \label{eq:g_star_cs}
+  \end{align}
+  Higher risk-free rates raise $g^*$ by strictly more than the direct Campbell--Shiller duration effect $\psi_0/\phi_g$ because higher $r_f$ enlarges $z_1$, simultaneously lengthening equity duration $\psi(z_1)$, amplifying capitulation overhang $\mathcal{A}$, and depleting $S_{\mathrm{bear}}^{\mathrm{trk}}$. Because the tracking-clientele share $\omega$ raises both overhang $\mathcal{A}$ (Proposition~\ref{prop:fragility}(i)) and the mass of sidelined tracking bears $S_{\mathrm{bear}}^{\mathrm{trk}} = \omega\bar{x}F(\theta_{\mathrm{in}}^{\mathrm{trk}})$, $g^*(\omega)$ is hump-shaped in $\omega$ (peaking at intermediate tracking shares where overhang outpaces residual tracking dry powder).
+  \item[(ii)] \textbf{Three-Regime Equilibrium Classification:} The $(\mathrm{CAPE}_1, g)$ phase plane partitions into:
+  \begin{itemize}
+    \item \emph{Regime I (Benign Fundamental Expansion):} $g \ge \max\{g^*, g_{\mathrm{benign}}\}$ (or $\mathrm{CAPE}_1 \le \mathrm{CAPE}^*(\lambda)$ with $g \ge g^*$). Organic earnings growth maintains valuation discipline ($\Delta \ln \hat{M} \le 0$), $LTS_1$ stays intact, and returns remain symmetric.
+    \item \emph{Regime II (Post-Capitulation Air-Pocket and Earnings Tug-of-War):} $\mathrm{CAPE}_1 > \mathrm{CAPE}^*(\lambda)$ and $g^* \le g < g_{\mathrm{benign}}$. Adverse shocks trigger an air-pocket drop $-\mathcal{A}(\lambda, z_1; \omega) - \tilde{\psi}(z_1)\Delta r$, while strong earnings ($g_2 > g^*$) keep the redemption multiplier $\Phi(\phi_g(g^* - g_2)/\sigma_Z)$ small and halt a secular crash.
+    \item \emph{Regime III (Forced De-Leveraging / Structural Crash Regime):} $g < g^*$. Unbacked valuation stretch breaches institutional risk budgets ($\Phi \to 1$), releasing forced redemptions $\Delta Q_{\mathrm{fire}}$ that amplify the air pocket by $-\mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega)$.
+  \end{itemize}
+  \item[(iii)] \textbf{The Fragility Cliff (Smooth Redemption Amplification):} Under the smooth forced de-leveraging multiplier $\Phi(\phi_g(g^* - g_2)/\sigma_Z)$ ($\sigma_Z > 0$), the conditional 5th-percentile return $\mathcal{Q}_{0.05}(R_2 \mid \mathcal{F}_1)$ exhibits a strictly positive mixed partial derivative across the upper neighborhood of the cash-flow buffer ($g \ge g^*$):
+  \begin{equation}
+    \frac{\partial^2 \mathcal{Q}_{0.05}(R_2 \mid \mathcal{F}_1)}{\partial g \, \partial VCI_1} > 0.
+    \label{eq:fragility_cliff}
+  \end{equation}
+  Equivalently, an earnings deceleration shock ($dg < 0$) triggers a strictly steeper left-tail redemption cascade when sell-side valuation capitulation ($VCI_1$) is elevated.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Realistic Numerical Calibration and Unified Empirical Phase Mapping}
+\label{sec:theory_calibration}
+
+We verify Propositions~\ref{prop:galton}--\ref{prop:buffer} and Corollary~\ref{cor:het_attrition} numerically in \texttt{code/02\_structural\_model.py} under an economically realistic baseline calibration: $\theta_i \sim \mathrm{Uniform}[0.05, 0.80]$, $r_f = 4.0\%$, $\overline{\mathrm{CAPE}}(4\%) = 21.5$, Campbell--Shiller duration $\psi_0 = 6.5$ with convexity $\alpha_\psi = 0.40$ (so $\psi$ rises from $6.5$ at $\mathrm{CAPE} = 21.5$ to $8.7$ at $\mathrm{CAPE} = 44$), cash-flow persistence $\rho_g = 0.50$ ($\phi_g = 2.0$), $\sigma_g = 6.5\%$ (12-month S\&P 500 GAAP EPS forecast RMSE), $\sigma_m = 16.0\%$, realistic $z$-score credibility cost $\kappa = 1.35$, $\lambda_I = 1.50$ ($w = 60.0\%$) versus $\lambda_A = 0$, $\bar{L} = 3.5$, two-clientele tracking share $\omega = 0.65$ (with $1 - \omega = 35\%$ countercyclical Dahlquist--Ibert institutions), $A = 0.030$, $\bar{x} = 1.75$, $\bar{g}_1 = 8.0\%$, $\delta_{\mathrm{bull}} = 3.6\%$, $\sigma_r = 60\text{ bps}$, $\sigma_{g,2} = 4.0\%$, $\sigma_Z = 6.0\%$, $\bar{Z}_0 = 0.51$, $\beta_L = 0.28$, $q_0 = 0.42$, $\xi = 0.35$, and $\eta_{\mathrm{deep}} = 1.60$.
+
+Under this calibration, the strategist thresholds are economically realistic: active P/E capitulation begins at $\Delta m^* = 14.4\%$ ($\mathrm{CAPE}^* = 25.02$), passive bear exit occurs at $\Delta m_{\mathrm{exit}}^* = 39.8\%$, and dual EPS+P/E capitulation activates at $\Delta m^{**} = 67.0\%$—keeping capitulation 100\% P/E-driven throughout standard bull rallies ($\mathrm{CAPE} \approx 26$--$41$) while making Regime~3 genuinely non-vacuous during extreme bubble peaks (e.g., at $z_1 = 0.80$, deepest bears enter Regime~3 with a $97.8\%$ P/E share). Table~\ref{tab:structural_calibration} summarizes the exact numerical verifications, and Figure~\ref{fig:structural_model} displays the equilibrium mechanics.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Calibrated Round-2 Structural Equilibrium Verification (Props.~\ref{prop:galton}--\ref{prop:buffer} \& Cor.~\ref{cor:het_attrition})}
+  \label{tab:structural_calibration}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Equilibrium Object / Theoretical Prediction & Academic ($\lambda_A = 0$) & Sell-Side ($\lambda_I = 1.5$) & Result / Sign \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel A: Galtonian Bias, Heteroskedasticity, \& Passive Attrition ($N=16$, $\sigma_\mu=4\%$, $\sigma_\varepsilon=3\%$, 50k MC trials)}} \\
+    Homoskedastic $H_0$: Naive $BC_{\ln}$ (Exact / MC) vs.\ IV / EB & \multicolumn{2}{c}{$+4.324\text{ pp}$ / $+4.327\text{ pp}$ vs.\ $+0.010$ / $+0.000\text{ pp}$} & Prop.~\ref{prop:galton}(i)--(ii) \\
+    Heteroskedastic $H_0$ ($\gamma=0.60$): Linear EB vs.\ $t-2$ IV & \multicolumn{2}{c}{$-0.668\text{ pp}$ (Decomp: $-0.694$) vs.\ $+0.020\text{ pp}$} & Cor.~\ref{cor:het_attrition}(a) ($<0$ / $=0$) \\
+    Passive Replacement ($m=1/16$): Exact Leakage / MC / Lee LB & \multicolumn{2}{c}{$+1.413\text{ pp}$ / $+1.415\text{ pp}$ / $-0.279\text{ pp}$} & Cor.~\ref{cor:het_attrition}(b) ($>0$) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel B: Realistic Strategist Capitulation ($\kappa=1.35$, $z_1 = 0.56$, $\mathrm{CAPE}_1 = 37.64 > \mathrm{CAPE}^* = 25.02$)}} \\
+    Thresholds ($\Delta m^*$, $\Delta m^{**}$, $\Delta m_{\mathrm{exit}}^*$) & $\infty,\; \infty,\; \infty$ & $14.4\%,\; 67.0\%,\; 39.8\%$ & Prop.~\ref{prop:capitulation}(i)--(ii) \\
+    Left-Tail Spread $LTS_1$ / $\mathrm{IQR}/\mathrm{Med}$ & $15.46\%$ / $21.04\%$ & $6.50\%$ / $8.40\%$ & Prop.~\ref{prop:capitulation}(iii) ($\downarrow$) \\
+    $VCI_{\mathrm{DiD}}$ / P/E Share ($\mathrm{CAPE}\;37.6$ vs.\ extreme $z=0.80$) & $0.00\text{ pp}$ / --- & $+18.61\text{ pp}$ / $100\%$ ($97.8\%$) & Prop.~\ref{prop:capitulation}(i),(iii) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel C: Two-Clientele Buy-Side ($\omega = 0.65$ Tracking / $0.35$ Countercyclical, $z_1 = 0.56$, $g = +22\%$)}} \\
+    Tracking Sidelined $F_{\mathrm{in}}^{\mathrm{trk}}$ vs.\ Countercyclical $F_{\mathrm{in}}^{\mathrm{ctr}}$ & $36.61\%$ / $36.61\%$ & $14.07\%$ ($\downarrow$) / $61.06\%$ ($\uparrow$) & Prop.~\ref{prop:fragility}(i) (Schism) \\
+    Countercyclical Holding $\bar{X}^{\mathrm{ctr}}$ / Overhang $\mathcal{A}(\lambda;\omega)$ & $1.000$ / $0.00\%$ & $0.572$ ($\downarrow$) / $+10.27\%$ & Prop.~\ref{prop:fragility}(i) \\
+    Overhang Monotonicity $\mathcal{A}$ ($\omega \in \{0, 0.35, 0.65, 1\}$) & --- & $0.00\%$ / $7.13\%$ / $10.27\%$ / $12.48\%$ & Prop.~\ref{prop:fragility}(i) ($\uparrow$ in $\omega$) \\
+    Elasticity $\eta_-(5\%)$ / $\mathcal{Q}_{0.05}$ / Kelley / 3rd Skew & $4.167$ / $+2.98\%$ / $0.00$ / $0.00$ & $0.436$ / $-7.09\%$ / $-0.29$ / $-0.70$ & Prop.~\ref{prop:fragility}(ii)--(iii) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel D: Micro-Founded Redemption Cascade \& Cash-Flow Buffer ($\phi_g = 2.0$, $\Delta r_{0.95} = 99\text{ bps}$)}} \\
+    Required Buffer $g^*$ at $\mathrm{CAPE} = 37.64$ / $\partial g^*/\partial r_f$ & $+0.60\%$ / $+3.25$ & $+9.32\%$ ($+8.7\text{ pp}$) / $+4.23$ & Prop.~\ref{prop:buffer}(i) ($\uparrow$) \\
+    Fragility Cliff $\partial^2 \mathcal{Q}_{0.05}/\partial g\,\partial VCI$ ($g = g^* + 3\text{ pp}$) & --- & $+43.84$ & Prop.~\ref{prop:buffer}(iii) ($>0$) \\
+    Nov 27, 2026 ($\mathrm{CAPE}\;37.7$, $g^*=+9.4\%$): Shiller / NIPA / $-5\%$ & --- & Log $\mathcal{Q}_{0.05}$: $-6.3\%$ / $-15.3\%$ / $-88.0\%$ ($-58.5\%$ simple) & Prop.~\ref{prop:buffer}(ii)--(iii) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig1_structural_model.pdf}
+  \caption{\textbf{Equilibrium Valuation Capitulation, Two-Clientele Air Pockets, and the Fundamental Cash-Flow Buffer.} \emph{Panel A} plots optimal discretionary multiple revisions $\Delta_m^*(\theta_i)$ under the realistic calibration ($\kappa = 1.35$, $\Delta m^* = 14.4\%$, $\Delta m^{**} = 67\%$), contrasting sell-side strategists ($\lambda_I = 1.5$) with academic forecasters ($\lambda_A = 0$) at $\mathrm{CAPE} = 37.6$. \emph{Panel B} displays two-clientele buy-side demand $X(p; \omega = 0.65)$ alongside $35\%$ short-sales-constrained countercyclical managers, contrasting intact support ($-5.4\%$) with the post-capitulation air pocket ($-15.6\%$) and negatively skewed conditional return density (inset). \emph{Panel C} maps the exact three-regime phase diagram onto \emph{one unified real-time-observable empirical earnings series}—Shiller trailing 12-month nominal log S\&P 500 GAAP earnings growth (\texttt{shiller\_monthly.csv})—paired with exact Shiller CAPE (and mark-to-market CAPE $37.71$ on Nov 27, 2026) across all major historical episodes.}
+  \label{fig:structural_model}
+\end{figure}
+
+Crucially, Panel~C of Figure~\ref{fig:structural_model} eliminates cross-metric earnings conflation by plotting every historical episode on a single unified, real-time-observable series from \texttt{shiller\_monthly.csv} (Shiller trailing 12-month nominal log GAAP earnings growth): \textbf{2021-06} ($\mathrm{CAPE} = 36.70$, $g = +47.0\%$) sits cleanly inside \emph{Regime I}; \textbf{2025-02} ($\mathrm{CAPE} = 37.19$, $g = +11.2\%$ vs.\ $g^* = +8.5\%$), \textbf{Oct 2026} ($\mathrm{CAPE} = 40.12$, latest Sep 2026 Shiller $g = +22.8\%$ log / $+25.6\%$ simple vs.\ $g^* = +13.5\%$), and \textbf{Nov 27, 2026} (MTM $\mathrm{CAPE} = 37.71$, $g = +22.8\%$ vs.\ $g^* = +9.4\%$) all sit consistently inside \emph{Regime II}—and crucially remain above $g^*$ even if evaluated on lagged NIPA corporate profits ($+16.8\%$ log); while \textbf{2007-12} ($\mathrm{CAPE} = 25.96$, $g = -20.8\% < g^* = -16.4\%$) and the dot-com deceleration from \textbf{2000-08} ($\mathrm{CAPE} = 42.87$, $g = +21.2\%$, right at the cliff edge) to \textbf{2001-03} ($\mathrm{CAPE} = 32.33$, $g = -11.4\% < g^* = -0.5\%$) fall squarely inside \emph{Regime III}. Replacing the uniform prior with a unimodal $\mathrm{Beta}(2,2)$ density preserves every sign ($\mathcal{A} = +9.67\%$).
+
+
+% ==============================================================================
+% TECHNICAL APPENDIX: COMPLETE PROOFS
+% ==============================================================================
+\appendix
+\section{Technical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:galton}}
+\begin{proof}
+Under \eqref{eq:galton_dgp}, let $\mathbf{y}_{t-1} = (y_{1,t-1}, \dots, y_{N,t-1})'$ where $y_{i,t-1} = \mu_i + \varepsilon_{i,t-1} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_y^2)$ with $\sigma_y^2 = \sigma_\mu^2 + \sigma_\varepsilon^2$. Log revisions are $\Delta \ln T_{i,t} = \Delta c_t - \kappa_{\mathrm{conv}}\mu_i + \varepsilon_{i,t} - \varepsilon_{i,t-1}$.
+
+\medskip\noindent\textbf{Part (i).} Under $H_0$ ($\kappa_{\mathrm{conv}} = 0$), joint Gaussianity and independence across $i$ give
+\begin{align*}
+  \mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-1}, H_0]
+  &= \Delta c_t - \mathbb{E}[\varepsilon_{i,t-1} \mid y_{i,t-1}] \\
+  &= \Delta c_t - \frac{\mathrm{Cov}(\varepsilon_{i,t-1}, \mu_i + \varepsilon_{i,t-1})}{\mathrm{Var}(\mu_i + \varepsilon_{i,t-1})}\, y_{i,t-1} = \Delta c_t - (1 - \rho) y_{i,t-1}.
+\end{align*}
+Since $Q_1(t-1)$ and $Q_4(t-1)$ are deterministic functions of the order statistics of $\mathbf{y}_{t-1}$, taking the $Q_1 - Q_4$ difference cancels $\Delta c_t$ identically. Writing $y_{(r),t-1} = \sigma_y Z_{(r)}$ with $\mathbb{E}[Z_{(r)}] = -\mathbb{E}[Z_{(N+1-r)}]$ and applying the law of iterated expectations yields
+\begin{equation*}
+  \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] = (1 - \rho)\,\sigma_y\,\frac{2}{k}\sum_{r=N-k+1}^{N} \mathbb{E}[Z_{(r)}] = (1 - \rho)\,\sigma_y\,\Omega_N = \frac{\sigma_\varepsilon^2}{\sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}}\,\Omega_N > 0,
+\end{equation*}
+whose derivative with respect to $\sigma_\varepsilon$ is $\sigma_\varepsilon(2\sigma_\mu^2 + \sigma_\varepsilon^2)(\sigma_\mu^2 + \sigma_\varepsilon^2)^{-3/2}\Omega_N > 0$. As $N \to \infty$ with $k/N \to q$, $\Omega_N \to 2\mathbb{E}[Z \mid Z > \Phi^{-1}(1-q)] = 2\phi(\Phi^{-1}(1-q))/q$, yielding \eqref{eq:galton_bias}. Finally, $\mathrm{Var}(\ln T_{i,t}) / \mathrm{Var}(\ln T_{i,t-1}) = [(1-\kappa_{\mathrm{conv}})^2\sigma_\mu^2 + \sigma_\varepsilon^2]/(\sigma_\mu^2 + \sigma_\varepsilon^2) = 1 - \kappa_{\mathrm{conv}}(2-\kappa_{\mathrm{conv}})\rho$, which equals $1$ under $H_0$ and is strictly below $1$ for all $\kappa_{\mathrm{conv}} \in (0, 1]$.
+
+\medskip\noindent\textbf{Part (ii).} Conditioning on $\mathbf{y}_{t-2}$ with $\varepsilon_{i,t-2} \perp (\varepsilon_{i,t-1}, \varepsilon_{i,t})$ yields $\mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-2}, \kappa_{\mathrm{conv}}] = \Delta c_t - \kappa_{\mathrm{conv}}\rho\, y_{i,t-2}$, so taking $Q_1(t-2) - Q_4(t-2)$ and expectations gives $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid \kappa_{\mathrm{conv}}] = \kappa_{\mathrm{conv}}\rho\sigma_y\Omega_N$ (identically $0$ under $H_0$). For EB shrinkage, $\mathbb{E}[\Delta \ln T_{i,t}^{\mathrm{EB}}(\rho) \mid \mathbf{y}_{t-1}, \kappa_{\mathrm{conv}}] = \Delta c_t - (1-\rho)\bar{y}_{t-1} - \kappa_{\mathrm{conv}}\rho\, y_{i,t-1}$, because $-\mathbb{E}[\varepsilon_{i,t-1} \mid y_{i,t-1}] = -(1-\rho)y_{i,t-1}$ cancels $+(1-\rho)y_{i,t-1}$ identically. Differencing $Q_1(t-1) - Q_4(t-1)$ cancels $\Delta c_t - (1-\rho)\bar{y}_{t-1}$ and yields \eqref{eq:iv_eb_unbiased}. Consistency $\hat{\rho}_P \xrightarrow{p} \rho$ implies $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho}_P) - BC_{\ln,t}^{\mathrm{EB}}(\rho) = (\rho - \hat{\rho}_P)(\overline{y}_{Q_4} - \overline{y}_{Q_1}) \xrightarrow{p} 0$, ensuring asymptotic unbiasedness under uniform integrability.
+
+\medskip\noindent\textbf{Part (iii).} Follows directly from strict convexity of $x \mapsto e^x - 1$ and scale-invariance of $\ln(T_{i,t}/T_{i,t-1}) = \Delta \ln \hat{E}_{i,t} + \Delta \ln \hat{M}_{i,t}$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:het_attrition}}
+\begin{proof}
+\medskip\noindent\textbf{Part (a).} Under $H_0$ with heteroskedastic conditional variance $\mathrm{Var}(\varepsilon_{i,s} \mid \mu_i) = \sigma_\varepsilon^2(\mu_i)$ and $\mathbb{E}[\varepsilon_{i,s} \mid \mu_i] = 0$, we have $\mathrm{Cov}(y_{i,t}, y_{i,t-1}) = \sigma_\mu^2$ and $\mathrm{Var}(y_{i,t-1}) = \sigma_\mu^2 + \mathbb{E}[\sigma_\varepsilon^2(\mu_i)] = \sigma_\mu^2 + \bar{\sigma}_\varepsilon^2$, giving $\rho_{\mathrm{pool}} = \sigma_\mu^2 / (\sigma_\mu^2 + \bar{\sigma}_\varepsilon^2)$. Because $\mathbb{E}[\varepsilon_{i,t} \mid \mathbf{y}_{t-1}] = 0$ and sample mean $\bar{y}_{t-1}$ cancels in $Q_1 - Q_4$,
+\begin{align*}
+  \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0\right]
+  &= \mathbb{E}\!\left[\overline{(-\varepsilon_{t-1})}_{Q_1} - \overline{(-\varepsilon_{t-1})}_{Q_4}\right] + (1 - \rho_{\mathrm{pool}})\,\mathbb{E}\!\left[\overline{y}_{Q_1,t-1} - \overline{y}_{Q_4,t-1}\right] \\
+  &= \left(\mathbb{E}[-\varepsilon_{i,t-1} \mid Q_1] - (1-\rho_{\mathrm{pool}})\Delta_1\right) + \left(\mathbb{E}[\varepsilon_{i,t-1} \mid Q_4] - (1-\rho_{\mathrm{pool}})\Delta_4\right) \\
+  &= \Delta_1\big(\alpha_{Q_1} - (1 - \rho_{\mathrm{pool}})\big) + \Delta_4\big(\alpha_{Q_4} - (1 - \rho_{\mathrm{pool}})\big),
+\end{align*}
+establishing \eqref{eq:het_eb_bias}. Under $\sigma_\varepsilon^2(\mu) = \sigma_0^2 \exp(-2\gamma\mu/\sigma_\mu)$ with $\gamma > 0$ and $\mu \sim \mathcal{N}(0, \sigma_\mu^2)$, the lognormal moment generating function gives $\bar{\sigma}_\varepsilon^2 = \sigma_0^2 \exp(2\gamma^2) > \sigma_0^2$. For bulls ($\mu > 0$, dominating $Q_4$), conditional noise variance $\sigma_\varepsilon^2(\mu) < \sigma_0^2 \ll \bar{\sigma}_\varepsilon^2$, pushing $\alpha_{Q_4}$ strictly below $1 - \rho_{\mathrm{pool}}$ (and even in $Q_1$, finite truncation bounds $\alpha_{Q_1}$ near or below the exponentially inflated $1 - \rho_{\mathrm{pool}}$), yielding strictly negative bias $\mathbb{E}[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0] < 0$. By contrast, for $t-2$ IV sorting, independence of $\varepsilon_{i,t-2}$ from $(\varepsilon_{i,t-1}, \varepsilon_{i,t})$ conditional on $\mu_i$ yields
+\begin{equation*}
+  \mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-2}, H_0] = \Delta c_t + \mathbb{E}\!\Big[\mathbb{E}[\varepsilon_{i,t} - \varepsilon_{i,t-1} \mid \mu_i, \mathbf{y}_{t-2}] \;\Big|\; \mathbf{y}_{t-2}\Big] = \Delta c_t,
+\end{equation*}
+so $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid H_0] = 0$ identically for every finite $N$ regardless of $\sigma_\varepsilon^2(\mu_i)$.
+
+\medskip\noindent\textbf{Part (b).} Suppose under $H_0$ (homoskedastic baseline) that the $m \le k$ lowest order statistics $r \in \{1, \dots, m\} \subseteq Q_1(t-1)$ are replaced at wave $t$ by consensus strategists ($\mu_{(r)}^{\mathrm{new}} = 0$), so $y_{(r),t}^{\mathrm{repl}} = \varepsilon_{(r),t}$. Their EB-adjusted revision is
+\begin{equation*}
+  \Delta \ln T_{(r),t}^{\mathrm{EB,repl}}(\rho) = \Delta c_t + \varepsilon_{(r),t} - y_{(r),t-1} + (1 - \rho)(y_{(r),t-1} - \bar{y}_{t-1}) = \Delta c_t + \varepsilon_{(r),t} - \rho\, y_{(r),t-1} - (1-\rho)\bar{y}_{t-1}.
+\end{equation*}
+For every non-replaced strategist $r > m$, Proposition~\ref{prop:galton}(ii) gives $\mathbb{E}[\Delta \ln T_{(r),t}^{\mathrm{EB}}(\rho) \mid \mathbf{y}_{t-1}, H_0] = \Delta c_t - (1-\rho)\bar{y}_{t-1}$. Averaging over $Q_1(t-1)$ minus $Q_4(t-1)$ cancels all common terms and leaves only the $m$ replaced bears' excess terms $-\rho y_{(r),t-1}$:
+\begin{equation*}
+  \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB,repl}}(\rho) \mid H_0, m\right] = \frac{\rho}{k}\sum_{r=1}^{m} \mathbb{E}[-y_{(r),t-1}] = \rho\,\sigma_y\,\frac{1}{k}\sum_{r=N-m+1}^{N} \mathbb{E}[Z_{(r)}] > 0,
+\end{equation*}
+proving \eqref{eq:passive_repl_bias}. Under wave-$t$ left-tail censoring (dropping $m$ firms from the bottom tail), the empirical 10th percentile of the $N-m$ survivors maps to quantile $(m + 0.10(N-m))/N > 0.10$ of the uncensored distribution, strictly compressing $LTS_t$, while selection $\varepsilon_{i,t} > \underline{\varepsilon}_i$ implies $\mathbb{E}[\varepsilon_{i,t} \mid \mathrm{survive}, Q_1] > 0$. Finally, trimming the $m$ largest positive revisions in $Q_1$ (Lee, 2009) removes at least the full positive replacement mass from the $Q_1$ mean, and setting $\Delta \ln \hat{M}_{r,t}^{\mathrm{LOCF}} = 0$ replaces $-\rho y_{(r),t-1} > 0$ with $+(1-\rho)y_{(r),t-1} < 0$, ensuring both estimators bound genuine active capitulation conservatively from below.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:capitulation}}
+\begin{proof}
+Fix strategist $i$ with $D_i = (1-\theta_i)z_1 > 0$ and $\lambda_i > 0$. Since $U_i(\Delta_e, \Delta_m)$ in \eqref{eq:strategist_utility} is strictly concave and coercive on $\mathbb{R}^2$, it admits a unique global maximizer $(\Delta_e^*, \Delta_m^*)$ with $\Delta_e^* \ge 0$, $\Delta_m^* \ge 0$, and $\Delta_e^* + \Delta_m^* \le D_i$.
+
+\medskip\noindent\textbf{Part (i).} Defining $\mu_i^* \equiv \frac{\lambda_i}{\sigma_m^2}(D_i - \Delta_e^* - \Delta_m^*) \ge 0$, the necessary and sufficient KKT conditions are $\frac{\Delta_m^*}{\sigma_m^2} + \frac{\kappa}{\sigma_m} \ge \mu_i^*$ (equality if $\Delta_m^* > 0$) and $\frac{\Delta_e^*}{\sigma_g^2} + \frac{\kappa}{\sigma_g} \ge \mu_i^*$ (equality if $\Delta_e^* > 0$). Because $\sigma_g < \sigma_m \implies \frac{\kappa}{\sigma_m} < \frac{\kappa}{\sigma_g}$:
+\begin{itemize}
+  \item \emph{Regime 1 ($\Delta_m^* = \Delta_e^* = 0$):} Optimal iff $\frac{\lambda_i}{\sigma_m^2} D_i \le \frac{\kappa}{\sigma_m} \iff D_i \le \frac{\kappa\sigma_m}{\lambda_i} \equiv \Delta m^*$.
+  \item \emph{Regime 2 ($\Delta_m^* > 0, \Delta_e^* = 0$):} Solving $\frac{\Delta_m^*}{\sigma_m^2} + \frac{\kappa}{\sigma_m} = \frac{\lambda_i}{\sigma_m^2}(D_i - \Delta_m^*)$ gives $\Delta_m^* = w(\lambda_i)(D_i - \Delta m^*)$ and $\mu_i^* = \frac{\lambda_i(D_i + \kappa\sigma_m)}{(1+\lambda_i)\sigma_m^2}$. Condition $\mu_i^* \le \kappa/\sigma_g$ holds iff $D_i \le \kappa\sigma_m[\frac{1+\lambda_i}{\lambda_i}\frac{\sigma_m}{\sigma_g} - 1] \equiv \Delta m^{**}$. Immediately $\Delta m^{**} - \Delta m^* = \kappa\sigma_m\frac{1+\lambda_i}{\lambda_i}(\frac{\sigma_m}{\sigma_g} - 1) > 0$, strictly decreasing in $\sigma_g$, with $S_{\mathrm{PE}}^{\mathrm{cap}} = 1$.
+  \item \emph{Regime 3 ($D_i > \Delta m^{**}$):} Both KKT conditions bind, giving $\Delta_m^* = \sigma_m^2(\mu_i^* - \kappa/\sigma_m)$, $\Delta_e^* = \sigma_g^2(\mu_i^* - \kappa/\sigma_g)$, and $\mu_i^* = \frac{\lambda_i[D_i + \kappa(\sigma_m + \sigma_g)]}{\sigma_m^2 + \lambda_i(\sigma_m^2 + \sigma_g^2)}$. Since $\mu_i^* - \kappa/\sigma_m > \mu_i^* - \kappa/\sigma_g > 0$, $S_{\mathrm{PE}}^{\mathrm{cap}} > \frac{\sigma_m^2}{\sigma_m^2 + \sigma_g^2} > \frac{1}{2}$.
+\end{itemize}
+
+\medskip\noindent\textbf{Part (ii).} Directly $\frac{\partial \Delta m^*}{\partial \lambda_i} = -\frac{\kappa\sigma_m}{\lambda_i^2} < 0$ and $\lim_{\lambda_i \to 0^+}\Delta m^* = +\infty$. By the Envelope Theorem, $\frac{\partial U_i^*}{\partial D_i} = -\mu_i^*(D_i) < 0$ with $U_i^*(0) = 0$. Integrating $-\mu_i^*$ over $[0, \Delta m^*]$ yields $U_i^*(\Delta m^*) = -\frac{\kappa^2}{2\lambda_i}$, and integrating within Regime 2 gives $U_i^*(D_i) = \frac{\kappa^2}{2} - \frac{\lambda_i(D_i + \kappa\sigma_m)^2}{2(1+\lambda_i)\sigma_m^2}$. Whenever $\bar{L} > \kappa^2/(2\lambda_i)$, setting $U_i^*(\Delta m_{\mathrm{exit}}^*) = -\bar{L}$ gives \eqref{eq:exit_threshold} with $\Delta m_{\mathrm{exit}}^* > \Delta m^*$ and $\frac{\partial \Delta m_{\mathrm{exit}}^*}{\partial \lambda_i} < 0$.
+
+\medskip\noindent\textbf{Part (iii).} From $\hat{p}_{i,1}^* = p_1^{\mathrm{bench}} - \frac{\sigma_m^2}{\lambda_i}\mu_i^*(D_i)$, the slope $\frac{\partial \hat{p}_{i,1}^*}{\partial \theta_i}$ equals $z_1$ in Regime 1, $\frac{z_1}{1+\lambda_i}$ in Regime 2, and $\frac{\sigma_m^2 z_1}{\sigma_m^2 + \lambda_i(\sigma_m^2+\sigma_g^2)}$ in Regime 3—continuous and strictly positive everywhere on $[\underline{\theta}, \overline{\theta}]$. Thus quantile ranks are preserved identically: $\mathcal{Q}_q(\hat{p}_{i,1}^*) = \hat{p}_{i,1}^*(\theta_q; \lambda_i)$. Whenever $\theta_{0.10} < \theta^*$, if $\theta_{0.50} \ge \theta^*$ then $\hat{p}_1^*(\theta_{0.50})$ is independent of $\lambda_I$ while $\frac{\partial \Delta_m^*(\theta_{0.10})}{\partial \lambda_I} > 0$, so $\frac{\partial LTS_1}{\partial \lambda_I} < 0$ with $RTS_1$ unaffected; if $\theta_{0.50} < \theta^*$, the slope compression factor $(1+\lambda_I)^{-1}$ strictly lowers $\hat{p}_1^*(\theta_{0.50}) - \hat{p}_1^*(\theta_{0.10})$ in $\lambda_I$. Monotonicity of $\Delta_m^*(\theta_i; \lambda_I)$ gives \eqref{eq:did_prediction}, while $z_1 \le z^*(\lambda_I)$ sets $\Delta_e^* = \Delta_m^* = 0$ identically.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:fragility}}
+\begin{proof}
+\medskip\noindent\textbf{Part (i).} Differentiating the two-clientele clearing condition \eqref{eq:two_clientele_clearing} via Leibniz's rule (boundary terms vanish by continuity of $x_i^c$ at $\theta_{\mathrm{in}}^c$ and $\theta_{\mathrm{cap}}^c$):
+\begin{align*}
+  -\frac{\partial X_1}{\partial p_1} &= \frac{1}{A}\Big[\omega\big(F(\theta_{\mathrm{cap}}^{\mathrm{trk}}) - F(\theta_{\mathrm{in}}^{\mathrm{trk}})\big) + (1-\omega)\big(F(\theta_{\mathrm{cap}}^{\mathrm{ctr}}) - F(\theta_{\mathrm{in}}^{\mathrm{ctr}})\big)\Big] \equiv \frac{M_{\mathrm{int}}(\lambda, \omega)}{A} > 0, \\
+  \frac{\partial X_1}{\partial \lambda} &= \frac{\omega}{A}\int_{\theta_{\mathrm{in}}^{\mathrm{trk}}}^{\theta_{\mathrm{cap}}^{\mathrm{trk}}} h(\theta)\,f(\theta)\,d\theta,
+\end{align*}
+where $h(\theta) \equiv \frac{\partial (\Delta_m^* + \Delta_e^*)}{\partial \lambda}$ is strictly positive and strictly decreasing on $[\underline{\theta}, \theta^*)$ and zero on $[\theta^*, \overline{\theta}]$. When $z_1 \le z^*(\lambda)$ or $\omega = 0$, $\frac{\partial X_1}{\partial \lambda} = 0 \implies \mathcal{A}(\lambda, z_1; \omega) = 0$. When $z_1 > z^*(\lambda)$, $\omega > 0$, and $\theta_{\mathrm{in}}^{\mathrm{trk}} < \theta^*$, the Implicit Function Theorem yields \eqref{eq:evaporation_p1}. Furthermore, differentiating \eqref{eq:two_clientele_clearing} with respect to $\omega$ gives $\frac{\partial X_1}{\partial \omega} = X(p_1; \lambda) - X(p_1; 0) > 0$, hence $\frac{\partial p_1}{\partial \omega} = \frac{A}{M_{\mathrm{int}}}[X(p_1; \lambda) - X(p_1; 0)] > 0 \implies \frac{\partial \mathcal{A}}{\partial \omega} > 0$.
+
+For tracking-bear depletion, because $M_{\mathrm{int}}(\lambda, \omega) \ge \omega[F(\theta_{\mathrm{cap}}^{\mathrm{trk}}) - F(\theta_{\mathrm{in}}^{\mathrm{trk}})]$ and $h(\theta)$ is strictly decreasing on $[\theta_{\mathrm{in}}^{\mathrm{trk}}, \min(\theta_{\mathrm{cap}}^{\mathrm{trk}}, \theta^*))$,
+\begin{equation*}
+  \frac{\partial p_1(\lambda, \omega)}{\partial \lambda} \le \frac{\int_{\theta_{\mathrm{in}}^{\mathrm{trk}}}^{\theta_{\mathrm{cap}}^{\mathrm{trk}}} h(\theta)\,f(\theta)\,d\theta}{F(\theta_{\mathrm{cap}}^{\mathrm{trk}}) - F(\theta_{\mathrm{in}}^{\mathrm{trk}})} < h(\theta_{\mathrm{in}}^{\mathrm{trk}}).
+\end{equation*}
+Differentiating $v_1(\theta_{\mathrm{in}}^{\mathrm{trk}}; \lambda) = p_1(\lambda, \omega)$ yields $\frac{\partial \theta_{\mathrm{in}}^{\mathrm{trk}}}{\partial \lambda} = -\frac{h(\theta_{\mathrm{in}}^{\mathrm{trk}}) - \partial p_1/\partial \lambda}{\partial v_1/\partial \theta} < 0$, so $\frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \lambda} = \omega \bar{x} f(\theta_{\mathrm{in}}^{\mathrm{trk}})\frac{\partial \theta_{\mathrm{in}}^{\mathrm{trk}}}{\partial \lambda} < 0$. Simultaneously, for countercyclical managers ($\lambda_{\mathrm{buy}} = 0$), differentiating $v_1(\theta_{\mathrm{in}}^{\mathrm{ctr}}; 0) = p_1(\lambda, \omega)$ gives $\frac{\partial \theta_{\mathrm{in}}^{\mathrm{ctr}}}{\partial \lambda} = \frac{1}{z_1}\frac{\partial p_1}{\partial \lambda} > 0$, and $\frac{\partial \bar{X}^{\mathrm{ctr}}}{\partial \lambda} = X'(p_1; 0)\frac{\partial p_1}{\partial \lambda} < 0$, proving \eqref{eq:schism}.
+
+\medskip\noindent\textbf{Part (ii).} Upon $\Delta r > r_{\mathrm{trig}}$, both clienteles revert to fundamental beliefs $v_1(\theta; 0)$, so post-shock aggregate demand (net of the parallel fundamental shift) is $X_2(p) = X(p; 0)$. At pre-shock price $p_1(\lambda, \omega) > p_1(0)$, excess supply is $1 - X(p_1(\lambda, \omega); 0) = \omega[X(p_1(\lambda, \omega); \lambda) - X(p_1(\lambda, \omega); 0)] = \Delta Q_{\mathrm{unwind}}(\lambda, \omega) > 0$. Clearing $X(p_2(\Delta Q); 0) = 1 + \Delta Q$ gives $p_1(\lambda, \omega) - p_2(\Delta Q) = \mathcal{A}(\lambda, z_1; \omega) + \Delta p_0(\Delta Q)$, yielding \eqref{eq:air_pocket_elasticity} directly from $\frac{\partial \mathcal{A}}{\partial \lambda} > 0$ and $\frac{\partial \mathcal{A}}{\partial \omega} > 0$.
+
+\medskip\noindent\textbf{Part (iii).} In Regime II ($g \gg g^*, \sigma_{g,2} \to 0$), $R_2(\Delta r) = (g - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r - \mathcal{A}\cdot\mathbb{I}\{\Delta r > r_{\mathrm{trig}}\}$ is strictly decreasing in $\Delta r$. For $\tau < p_{\mathrm{adv}}$, $\Delta r_{1-\tau} > r_{\mathrm{trig}} > 0$ while $\Delta r_{0.50} = 0 < r_{\mathrm{trig}}$ and $\Delta r_\tau < 0 < r_{\mathrm{trig}}$, yielding \eqref{eq:quantile_lp_theory} and \eqref{eq:kelley_skew}. Writing $Z \equiv \Delta r/\sigma_r \sim \mathcal{N}(0, 1)$, $I \equiv \mathbb{I}\{Z > c\}$, $s \equiv \tilde{\psi}(z_1)\sigma_r > 0$, and expanding $\mathbb{E}[(-sZ - \mathcal{A}(I - p_{\mathrm{adv}}))^3]$ via integration by parts ($\int_c^\infty z\phi(z)\,dz = \phi(c)$, $\int_c^\infty z^2\phi(z)\,dz = c\phi(c) + p_{\mathrm{adv}}$) gives $\mathbb{E}[Z^2(I - p_{\mathrm{adv}})] = c\phi(c) > 0$, $\mathbb{E}[Z(I - p_{\mathrm{adv}})^2] = (1 - 2p_{\mathrm{adv}})\phi(c) > 0$, and $\mathbb{E}[(I - p_{\mathrm{adv}})^3] = p_{\mathrm{adv}}(1-p_{\mathrm{adv}})(1-2p_{\mathrm{adv}}) > 0$ (as $p_{\mathrm{adv}} < 1/2$), establishing \eqref{eq:mu3_exact}. Downside semi-variance exceeds the symmetric benchmark by $\mathcal{A}^2 + 2\tilde{\psi}(z_1)\mathcal{A}\mathbb{E}[\Delta r \mid \Delta r > r_{\mathrm{trig}}] > 0$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:buffer}}
+\begin{proof}
+\medskip\noindent\textbf{Part (i).} From \eqref{eq:g_star}, $g^* = \frac{1}{\phi_g}[z_1 + \mathcal{A}(\lambda, z_1; \omega) + \psi(z_1)\Delta r - \bar{Z}_0 - \beta_L S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega; z_1)]$. In the high-CAPE capitulation region ($z_1 > z^*(\lambda)$), $\frac{\partial \Delta_m^*}{\partial z_1} = w(\lambda)(1-\theta)$ is strictly decreasing on $[\underline{\theta}, \theta^*)$, so the endpoint IFT argument of Proposition~\ref{prop:fragility}(i) gives $\frac{\partial \mathcal{A}}{\partial z_1} > 0$ and $\frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial z_1} < 0$, while $\psi'(z_1) = \psi_0 \alpha_\psi \ge 0$. Hence
+\begin{equation*}
+  \frac{\partial g^*}{\partial \ln \mathrm{CAPE}_1} = \frac{1}{\phi_g}\!\left(1 + \frac{\partial \mathcal{A}}{\partial z_1} + \psi'(z_1)\Delta r - \beta_L\frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial z_1}\right) > \frac{1}{\phi_g} > 0.
+\end{equation*}
+Since $\frac{\partial z_1}{\partial r_f} = \psi_0$, $\frac{\partial g^*}{\partial r_f} = \psi_0\frac{\partial g^*}{\partial z_1} > \frac{\psi_0}{\phi_g} > 0$. From Proposition~\ref{prop:fragility}(i), $\frac{\partial \mathcal{A}}{\partial \lambda} > 0$ and $\frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \lambda} < 0$, yielding $\frac{\partial g^*}{\partial \lambda} > 0$, hence $\frac{\partial g^*}{\partial VCI_1} > 0$ and $\frac{\partial g^*}{\partial LTS_1} < 0$. Finally, $\frac{\partial g^*}{\partial \Delta r} = \frac{\psi(z_1)}{\phi_g} > 0$, and differentiating \eqref{eq:g_star} directly with respect to $\omega$ yields $\frac{\partial g^*}{\partial \omega} = \frac{1}{\phi_g}\!\left(\frac{\partial \mathcal{A}}{\partial \omega} - \beta_L \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \omega}\right)$, which is strictly positive if and only if the overhang expansion exceeds the marginal tracking-dry-powder offset.
+
+\medskip\noindent\textbf{Part (ii).} Follows directly from the monotonicity of the forced de-leveraging multiplier $\Phi(\phi_g(g^* - g_2)/\sigma_Z)$ in $g_2$ around $g^*$ and the capitulation-prevention condition $z_1 - g \le z^*(\lambda) \iff g \ge g_{\mathrm{benign}}$.
+
+\medskip\noindent\textbf{Part (iii).} At the adverse 95th-percentile macro shock $\Delta r_{0.95} > r_{\mathrm{trig}}$ (taking $\sigma_{g,2} \to 0$ cleanly; the continuous-$\varepsilon_g$ quantile follows identically by the Implicit Function Theorem on $H(\mathcal{Q}_{0.05}; g, \lambda) = 0.05$), equation~\eqref{eq:smooth_crash_return} yields
+\begin{equation*}
+  \mathcal{Q}_{0.05}(g, \lambda) = (g - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r_{0.95} - \mathcal{A}(\lambda, z_1; \omega) - \mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega)\,\Phi\!\left(\frac{\phi_g\big(g^*(\lambda) - g\big)}{\sigma_Z}\right).
+\end{equation*}
+Differentiating with respect to $g$ and then $\lambda$ (letting $\tilde{\sigma}_Z \equiv \sigma_Z/\phi_g$ and using $\phi'(u) = -u\phi(u)$) gives
+\begin{equation*}
+  \frac{\partial^2 \mathcal{Q}_{0.05}}{\partial g \, \partial \lambda} = \left[\frac{1}{\tilde{\sigma}_Z}\frac{\partial \mathcal{C}_{\mathrm{fire}}}{\partial \lambda} + \frac{\mathcal{C}_{\mathrm{fire}}}{\tilde{\sigma}_Z^2}\frac{\partial g^*(\lambda)}{\partial \lambda}\,\frac{g - g^*(\lambda)}{\tilde{\sigma}_Z}\right]\phi\!\left(\frac{g^*(\lambda) - g}{\tilde{\sigma}_Z}\right).
+\end{equation*}
+Because $\frac{\partial \mathcal{C}_{\mathrm{fire}}}{\partial \lambda} = \frac{\xi}{\eta_{\mathrm{deep}}}\frac{\partial \Delta Q_{\mathrm{unwind}}}{\partial \lambda} > 0$ and $\frac{\partial g^*}{\partial \lambda} > 0$, both terms are strictly positive for all $g \ge g^*(\lambda)$. Dividing by $\frac{\partial VCI_1}{\partial \lambda} > 0$ establishes \eqref{eq:fragility_cliff}.
+\end{proof}
+
+\begin{remark}[Simultaneous Fixed-Point Equilibrium at Date $t = 1$]
+\label{rem:fixed_point}
+If $z_1$ is determined simultaneously via $z_1 = \mathcal{T}(z_1; \lambda, \omega) \equiv p_1(\lambda, \omega; z_1) - e_1 - \bar{m}(r_f) + d_1$, Proposition~\ref{prop:capitulation} implies $0 \le \frac{\partial v_1(\theta_i; \lambda, z_1)}{\partial z_1} \le \max\{\overline{\theta},\, 1 - (1-\underline{\theta})/(1+\lambda)\} \equiv \bar{\gamma} < 1$ for all $\theta_i$. By the Implicit Function Theorem on \eqref{eq:two_clientele_clearing}, $0 \le \frac{\partial p_1}{\partial z_1} \le \bar{\gamma} < 1$, so $\mathcal{T}$ is a strict Banach contraction admitting a unique fixed point $z_1^{\mathrm{FP}}(\lambda, \omega)$ with amplified overhang $\frac{dz_1^{\mathrm{FP}}}{d\lambda} = \frac{\partial p_1/\partial \lambda}{1 - \partial p_1/\partial z_1} > \frac{\partial p_1}{\partial \lambda} > 0$.
+\end{remark}
+
+\begin{remark}[Finite Short-Selling Arbitrage Capacity]
+\label{rem:arb_limit}
+Suppose countercyclical institutions ($1 - \omega$) can sell short up to a finite risk/mandate limit $-s_{\max} \le 0$ ($x_i^{\mathrm{ctr}} \in [-s_{\max}, \bar{x}]$). Then at $p_1(0)$, capitulation by benchmark-tracking allocators increases net aggregate demand strictly above $Q = 1$ (generating $\mathcal{A}(\lambda, z_1; \omega) > 0$) whenever tracking-clientele inflows exceed countercyclical shorting capacity at $p_1(0)$:
+\begin{equation*}
+  \omega\big[X(p_1(0); \lambda) - X(p_1(0); 0)\big] > (1 - \omega)\int_{\underline{\theta}}^{\theta_{\mathrm{in}}^{\mathrm{ctr}}(p_1(0))} \min\!\left(s_{\max},\; \frac{p_1(0) - v_1(\theta; 0)}{A}\right) f(\theta)\,d\theta.
+\end{equation*}
+For long-only institutional mandates ($s_{\max} = 0$, matching mutual funds, pensions, and endowments in \citealp{dahlquist2026}), the right-hand side vanishes identically and $\mathcal{A} > 0$ holds for every $\omega > 0$.
+\end{remark}

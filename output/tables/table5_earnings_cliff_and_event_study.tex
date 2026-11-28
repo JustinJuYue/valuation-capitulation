@@ -1,0 +1,35 @@
+\begin{table}[t!]
+\centering
+\caption{Structural Validation of Proposition 4: 145-Year Earnings-Deceleration Cliff (1881--2026) and 98-Year Daily Pullback-Rebound Event Study (1928--2025)}
+\label{tab:earnings_cliff_events}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{\textit{Panel A: 145-Year Shiller Earnings-Deceleration Cliff Conditioning on Booming Trailing Real Earnings ($\mathrm{EG}_t \ge +15\%$)}}\\ 
+\midrule
+Starting Valuation State ($\mathrm{EG}_t \ge +15\%$) & Mos & $\Pr(\text{Decel}<5\%)$ & Stays $\ge 10\%$ & Decels $<5\%$ & MDD20 (Stay) & MDD20 (Decel) & Cliff ($<5$ vs $\ge 5$) & $p_{\mathrm{HAC}}$ \\
+\midrule
+Normal CAPE ($<80\text{th}$ causal pctl) & 191 & 46.1\% & $+14.6$\% & $+7.7$\% & 7.2\% & 17.0\% & $-8.0$ & 0.1334 \\
+High CAPE ($\ge 80\text{th}$ causal pctl) & 201 & 46.3\% & $+13.4$\% & $-3.2$\% & 7.4\% & 35.5\% & $-14.5$$^{***}$ & 0.0002 \\
+Extreme CAPE ($\ge 90\text{th}$ causal pctl) & 132 & 49.2\% & $+11.9$\% & $-3.3$\% & 9.3\% & 40.0\% & $-13.0$$^{***}$ & 0.0085 \\
+\textbf{Extreme Level ($\mathrm{CAPE} \ge 30$ — 2026 State)} & 36 & 72.2\% & $+7.5$\% & $-9.7$\% & 0.0\% & 46.2\% & $-15.1$$^{***}$ & 0.0041 \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: 98-Year Daily Event Study — Rapid $-10\%$ to $-18\%$ Pullback + $\ge +4\%$ 5-Day Bounce (1928--2025, Exact Nov 2026 Signature)}}\\ 
+\midrule
+Regime Partition & $N$ & Mean 6M & Mean 12M & Med 12M & New 52W High & Retest Trough & 2nd-Leg $\ge 20\%$ & Mean DD \\
+\midrule
+All Pullback-Bounce Events (1928--2025) & 30 & $+6.0$\% & $+6.1$\% & $+11.9$\% & 66.7\% & 73.3\% & 36.7\% & $-13.4$\% \\
+Modern VIX $\ge 28$ Era (1990--2025, $-10\%$ to $-20\%$) & 20 & $+8.2$\% & $+8.9$\% & $+15.7$\% & 75.0\% & 60.0\% & 30.0\% & $-13.4$\% \\
+High CAPE ($\ge 80\text{th}$ causal pctl) & 18 & $+5.0$\% & $+3.6$\% & $+11.8$\% & 66.7\% & 72.2\% & 38.9\% & $-16.4$\% \\
+Extreme CAPE ($\ge 90\text{th}$ causal pctl) & 14 & $+5.1$\% & $+3.3$\% & $+8.7$\% & 64.3\% & 78.6\% & 42.9\% & $-17.0$\% \\
+\textit{Paradox:} High CAPE + Strong \textit{Trailing} Real EG ($\ge +10\%$) & 10 & $-1.8$\% & $-4.8$\% & $-3.6$\% & 50.0\% & 90.0\% & 50.0\% & $-20.0$\% \\
+\textbf{High CAPE + \textit{Realized Fwd} Real EG Holds ($\ge +5\%$)} & 8 & $+17.0$\% & $+21.4$\% & $+23.6$\% & 100.0\% & 50.0\% & 12.5\% & $-6.7$\% \\
+\textbf{High CAPE + \textit{Realized Fwd} Real EG Rolls Over ($< +5\%$)} & 10 & $-4.6$\% & $-10.7$\% & $-11.6$\% & 40.0\% & 90.0\% & 60.0\% & $-24.2$\% \\
+Broad ($-10\%$ to $-20\%$): High CAPE + Fwd EG Holds & 9 & $+16.6$\% & $+22.5$\% & $+25.2$\% & 100.0\% & 33.3\% & 11.1\% & $-6.8$\% \\
+Broad ($-10\%$ to $-20\%$): High CAPE + Fwd EG Rolls Over & 12 & $-3.4$\% & $-10.4$\% & $-11.6$\% & 41.7\% & 91.7\% & 66.7\% & $-24.9$\% \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Both panels are \textit{ex-post structural mechanism tests} of Proposition~\ref{prop:buffer} (conditioning on realized subsequent 12-month real earnings continuity rather than ex-ante trading signals). Panel A evaluates 145 years of monthly Shiller data (1881--2026) using 12-lag Newey-West HAC SEs on the return difference between months where booming trailing real earnings ($\ge +15\%$) decelerate below $+5\%$ over the next 12M versus remain $\ge +5\%$ (note: the $\mathrm{CAPE} \ge 30$ row's 36 overlapping months span 7 calendar years and roughly 4 distinct macro episodes, limiting effective independent clusters). Panel B extracts declustered ($\ge 63$ trading days apart) daily S\&P 500 rapid pullbacks followed by a $\ge +4\%$ bounce within 5 trading days (matching Nov 20--27, 2026). Within High CAPE ($\ge 80\text{th}$), forward-earnings continuity produces a $+32.04$ pp bifurcation (Welch $t=3.67, p=0.0028$) in the primary sample and $+32.90$ pp (Welch $t=3.94, p=0.0012$; Fisher exact bear-20 test $p=0.0244$) in the broad sample, whereas booming \textit{trailing} earnings alone under High CAPE averaged $-4.8\%$ with a 90\% trough-break rate. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{minipage}
+\end{table}

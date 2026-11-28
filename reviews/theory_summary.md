@@ -1,0 +1,39 @@
+# Theoretical Model Summary (Round-2 Upgraded — Referee #2 Fixes Complete)
+
+**Paper:** *Valuation Capitulation: Forecast Revisions, Consensus Compression, and Equity Market Fragility*  
+**Updated & Verified Deliverables:**
+- Formal LaTeX theory + complete Appendix proofs (incl. **Corollary 1.1**, Two-Clientele Buy-Side, Micro-Founded Redemption Cascade, Remarks 1–2): [`paper/theory_draft.tex`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/paper/theory_draft.tex) (`pdflatex` 2-pass compile: **0 errors, 0 undefined refs/citations**)
+- Round-2 numerical solver & verification suite: [`code/02_structural_model.py`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/code/02_structural_model.py) (all assertions passed)
+- Verification JSON: [`output/tables/structural_model_verification.json`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/output/tables/structural_model_verification.json)
+- Updated 3-panel publication figure (unified Shiller empirical Panel C, visually verified): [`output/figures/fig1_structural_model.pdf`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/output/figures/fig1_structural_model.pdf) ([`.png`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/output/figures/fig1_structural_model.png))
+
+---
+
+## Summary of the Four Round-2 Structural Upgrades (Resolving Referee #2 Attacks 6 & 8)
+
+### 1. Resolution of the Buy-Side Arbitrage Contradiction (Attack 8 — Two-Clientele Buy-Side Market)
+- **Upgrade:** Section 1.4 & Proposition 3 replace the single-clientele buy side with two distinct clienteles clearing $X_1(p; \lambda, \omega) = \omega X(p; \lambda) + (1 - \omega) X(p; 0) = 1$:
+  - Fraction $\omega \in (0, 1)$ (baseline $\omega = 0.65$) of **benchmark-tracking / career-constrained allocators** adopting sell-side capitulated valuation targets $v_{i,1}^{\text{trk}}(\lambda)$, constrained to $x \in [0, \bar{x}]$;
+  - Fraction $1 - \omega$ ($0.35$) of **countercyclical long-horizon institutional asset managers** (matching Dahlquist & Ibert, 2026 and Table 2B) anchoring strictly to fundamental mean reversion ($\lambda_{\text{buy}} = 0$) yet subject to **limits to arbitrage** (long-only short-sales constraints $x_i^{\text{ctr}} \ge 0$; generalized to finite shorting limit $-s_{\max}$ in Remark 2).
+- **Verified Analytical & Numerical Results:**
+  - Proves $\frac{\partial p_1}{\partial \lambda} > 0$, $\frac{\partial \mathcal{A}(\lambda, z_1; \omega)}{\partial \omega} > 0$, and $\frac{\partial \theta_{\text{in}}^{\text{trk}}}{\partial \lambda} < 0$ for every $\omega \in (0, 1]$: at $\text{CAPE}=37.6$, $\mathcal{A}$ scales monotonically across $\omega \in \{0, 0.35, 0.65, 1.00\}$ as **`0.00% / 7.13% / 10.27% / 12.48%`**.
+  - **Simultaneously explains the 2024 Sell-Side vs. Buy-Side Schism (Table 2B):** while tracking bears crowd in ($F_{\text{in}}^{\text{trk}}$ plunges **$36.61\% \to 14.07\%$**), countercyclical institutions refuse multiple expansion and de-risk toward $x_i = 0$ ($F_{\text{in}}^{\text{ctr}}$ rises **$36.61\% \to 61.06\%$**, average equity holding drops **$1.000 \to 0.572$**), yet cannot short infinitely to erase the air pocket ($\eta_-(5\%)$ still collapses **$-89.5\%$**, Kelley skew $= -0.29$, 3rd-moment skew $= -0.70$, exact 3-term $\mu_3 = -5.606 \times 10^{-4}$ vs. sim $-5.638 \times 10^{-4}$).
+
+### 2. Formal Corollary 1.1: Heteroskedastic Noise & Passive-Attrition Bounds (Attack 6)
+- **Part (a) Heteroskedastic Forecast Noise:** Proves exact bias decomposition $\mathbb{E}[BC_{\ln,t}^{\text{EB}}(\rho_{\text{pool}})\mid H_0] = \Delta_1(\alpha_{Q_1} - (1-\rho_{\text{pool}})) + \Delta_4(\alpha_{Q_4} - (1-\rho_{\text{pool}}))$. Under log-convex bear heteroskedasticity ($\sigma_\varepsilon(\mu) = \sigma_0 e^{-0.60\mu/\sigma_\mu}$), Jensen's inequality inflates $\bar{\sigma}_\varepsilon^2 = \sigma_0^2 e^{2\gamma^2}$ ($\rho_{\text{pool}}: 0.640 \to 0.463$), causing linear EB to over-correct negatively (**`-0.668 pp` MC / `-0.694 pp` exact decomposition** — explaining Livingston's negative `VCI_EB`), whereas **$t-2$ IV sorting remains identically finite-sample unbiased** (**`+0.020 pp`**).
+- **Part (b) Passive Bear Attrition & Operational Bounds:** Connects Proposition 1 directly to Proposition 2's exit cutoff $\Delta m_{\text{exit}}^*$. Proves exact finite-sample consensus-replacement leakage $\mathbb{E}[BC_{\ln,t}^{\text{EB,repl}}(\rho)\mid H_0, m] = \rho\sigma_y\frac{1}{k}\sum_{r=N-m+1}^N \mathbb{E}[Z_{(r)}] > 0$: for $m = 1/16$ (literally JPMorgan 2024), exact closed-form leakage is **`+1.413 pp`** vs. 50k MC **`+1.415 pp`** (with `-7.5%` mechanical `LTS` drop). Establishes **Lee (2009) trimmed lower bound** (`-0.279 pp`) and **LOCF conservative bound** (`-0.790 pp`) to separate active capitulation from passive turnover.
+
+### 3. Realistic $\kappa$ Calibration, Campbell–Shiller Duration $\psi(z_1)$, & Micro-Founded Redemption Cascade (Attack 8)
+- **Realistic Strategist Calibration:** Replaces $\kappa = 5.6$ ($\Delta m^{**} = 688\%$) with $\kappa = 1.35$, $\sigma_g = 6.5\%$, $\sigma_m = 16.0\%$, $\lambda_I = 1.50$ ($w = 60.0\%$), $\bar{L} = 3.5$, yielding economically realistic thresholds:
+  - $\Delta m^* = \mathbf{14.4\%}$ ($\text{CAPE}^* = 25.02$), $\Delta m_{\text{exit}}^* = \mathbf{39.8\%}$, and $\Delta m^{**} = \mathbf{67.0\%}$ (100% P/E capitulation across normal bull rallies $\text{CAPE}\in[26,41]$, while Regime 3 dual capitulation is non-vacuous at extreme bubble peaks $z_1 = 0.80$ with $97.8\%$ P/E share; max 2D optimization error $= 5.11 \times 10^{-9}$).
+- **Campbell–Shiller Duration & Multi-Year Cash-Flow Persistence:** State-dependent equity duration $\psi(z_1) = \psi_0(1 + \alpha_\psi [z_1]_+)$ ($\psi_0 = 6.5, \alpha_\psi = 0.40$) and cash-flow persistence multiplier $\phi_g = (1-\rho_g)^{-1} = 2.0$ ($\rho_g = 0.50$, De La O & Myers, 2021).
+- **Micro-Founded Regime-III Cascade:** Replaces the ad-hoc $\theta_i \to 0$ jump with heterogeneous institutional VaR/redemption thresholds $\tilde{Z}_j \sim \mathcal{N}(\bar{Z}(S_{\text{bear}}^{\text{trk}}), \sigma_Z^2)$, generating endogenous forced de-leveraging supply $\Delta Q_{\text{fire}} = \bar{Q}_{\text{fire}}(\lambda,\omega)\,\Phi\!\left(\frac{\phi_g(g^* - g_2)}{\sigma_Z}\right)$ clearing deep-book liquidity. Delivers smooth comparative statics ($\partial g^*/\partial r_f = +4.23 > \psi_0/\phi_g = 3.25$) and Fragility Cliff ($\partial^2 \mathcal{Q}_{0.05}/\partial g\,\partial VCI = +43.84 > 0$).
+
+### 4. Unified Empirical Earnings Series on Panel C (`shiller_monthly.csv` + `nov2026_realtime_snapshot.json`)
+All historical episodes in Panel C of [`fig1_structural_model.pdf`](file:///Users/JustinJu/Downloads/Market_behaviour_Essay/output/figures/fig1_structural_model.pdf) now plot **ONE single real-time-observable series**—Shiller trailing 12M nominal log S&P 500 GAAP earnings growth (`trailing_12m_nom_e_growth`)—paired with exact Shiller CAPE:
+- **2021-06**: $\text{CAPE}=36.70$, $g = +47.0\%$ ($> g_{\text{benign}} = +38.3\%$) $\to$ **Regime I (Benign Expansion)**
+- **2025-02**: $\text{CAPE}=37.19$, $g = +11.2\%$ ($> g^* = +8.5\%$) $\to$ **Regime II (Air-Pocket: $-18.9\%$ tariff drop)**
+- **2026-10**: $\text{CAPE}=40.12$, $g = +22.8\%$ (Sep 2026 Shiller; $+25.6\%$ simple; NIPA $+16.8\%$ also $> g^* = +13.5\%$) $\to$ **Regime II (Air-Pocket: $-11.6\%$ drop)**
+- **2026-11-27 (MTM)**: $\text{CAPE}=37.71$, $g = +22.8\%$ (NIPA $+16.8\%$ also $> g^* = +9.4\%$) $\to$ **Regime II (Tug-of-War, consistent across Shiller, NIPA, and FactSet!)**
+- **2000-08 $\to$ 2001-03**: $\text{CAPE}=42.87, g=+21.2\%$ (cliff edge, $g^*=+17.8\%$ at 4% / $+25.5\%$ at Aug 2000 5.83% rates) plunging to $\text{CAPE}=32.33, g=-11.4\% < g^*=-0.5\%$ $\to$ **Regime III (Structural Crash)**
+- **2007-12 (Pre-GFC)**: $\text{CAPE}=25.96$, $g = -20.8\% < g^* = -16.4\%$ $\to$ **Regime III (Structural Crash)**

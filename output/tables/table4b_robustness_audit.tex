@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\caption{Adversarial Robustness and Boundary-Condition Audit of Livingston Quantile Local Projections}
+\label{tab:qlp_robustness}
+\scriptsize
+\begin{tabular}{lrrrrrl}
+\toprule
+Adversarial Stress Test / Alternative Specification & $N$ & Ret $q_{05}$ (pp) & $p_N / p_E$ & MaxDD $q_{05}$ (pp) & $p_N / p_E$ & Honest Diagnostic Finding \\
+\midrule
+Baseline $LTC_u \times \mathrm{HC}_{75}$ (Full 1952--2025) & 147 & $-15.47$$^{**}$ & 0.027/0.080 & $-10.49$$^{**}$ & 0.016/0.080 & Passes $p_N$, borderline $p_E$ (0.080) \\
+Total High-CAPE Slope ($\beta_1 + \beta_3$, Full) & 147 & $-9.74$$^{*}$ & 0.055/0.066 & $-6.29$$^{*}$ & 0.072/0.153 & Marginal at 5--7\% ($p_N=0.055/0.072$) \\
+Horse Race H1 (+NGDP \& CPI Dispersion) & 147 & $-15.59$$^{**}$ & 0.042/0.206 & $-11.96$$^{***}$ & 0.008/0.110 & Survives $p_N$ (0.042/0.008), weaker $p_E$ \\
+Horse Race H3 (Kitchen Sink, $k=19$) & 147 & $-11.17$ & 0.110/0.204 & $-10.94$$^{***}$ & 0.007/0.068 & MDD holds (0.007); Ret dilutes (0.110) \\
+Horse Race H4 (Post-1971 + RGDP/CPAT/NFCI) & 108 & $+2.56$ & 0.860/1.000 & $-1.62$ & 0.807/0.702 & Collinear collapse ($k=18, N=108$) \\
+Leave-Out 1987-06 Black Monday Wave & 146 & $-11.67$ & (LOO) & $-2.87$ & (LOO) & High LP leverage on MDD ($-10.49\to -2.87$) \\
+Pre-1990 \texttt{SPI} Industrial Subsample & 77 & $-17.84$$^{***}$ & 0.006/0.020 & $-11.48$$^{**}$ & 0.024/0.102 & Strongest era ($p_N=0.006$, $p_E=0.020$) \\
+Post-1990 Direct $LTC$ (No Degenerate Dummy) & 70 & $-21.27$$^{***}$ & 0.001/0.108 & $-8.28$$^{*}$ & 0.061/0.158 & Broad post-90 shift ($q_{05}=-21.3$, $p_N=0.001$) \\
+Category \texttt{I} (IB-Only) $LTC_{\mathrm{IB}} \times \mathrm{HC}_{75}$ & 102 & $+0.48$ & 0.933/0.606 & $+1.94$ & 0.618/0.742 & Null ($N_{\mathrm{IB}}\approx 3\text{--}6$/wave noise) \\
+Bessel $-\mathrm{SD}(\ln T) \times \mathrm{HC}_{75}$ & 147 & $+2.02$ & 0.850/0.864 & $-1.16$ & 0.864/0.936 & Null; symmetric SD conflates right tail \\
+\midrule
+Unreported Benchmark: 2-State Markov Switching (6M) & 148 & \multicolumn{4}{c}{Const Stress $p=0.890$; TVTP LR $\chi^2(4)=5.65, p=0.227$} & Null at 6M (matches 6M QLP null) \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Complete disclosure of adversarial boundary conditions from \texttt{code/09\_referee\_adversarial\_tests.py}. Because 1881-expanding $\mathrm{HC}_{75}=1$ in 95.7\% of post-1990 waves, post-1990 evaluation tests unconditional $LTC$ directly (yielding a strong broad shift across the post-1990 era, $q_{05}=-21.27$ pp, $p_N=0.001$, OLS $-8.39$ pp). Stationary rolling-30Y CAPE and post-1971 18-regressor saturation (\texttt{H4}) dilute in-sample interaction precision, motivating the 145-year structural earnings-cliff validation (Table~\ref{tab:earnings_cliff_events}) and the strictly expanding-window OOS ensemble horse race (Table~\ref{tab:oos_horserace}).
+\end{minipage}
+\end{table}

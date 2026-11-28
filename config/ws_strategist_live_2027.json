@@ -1,0 +1,37 @@
+{
+  "_instructions": "Edit `targets_2027` below once major Wall Street desks publish 2027 year-end S&P 500 targets (or post-Nov-2026 revised targets). Whenever >= 5 non-null numeric `target_2027` entries are present, `code/13_build_live_dashboard.py` automatically computes live 2027 cross-sectional LTS, IQR/Med, and z-matched Livingston equivalent; otherwise it uses the verified pre-Nov-20 2026 cohort baseline with an explicit staleness banner.",
+  "as_of_updated": "2026-11-28",
+  "owner": "Justin Ju (jj1824@ic.ac.uk, Imperial College London)",
+  "verified_2026_archival_cohort": {
+    "cohort_id": "2026_target_breach",
+    "window": "Dec 2025 to Jun-Nov 2026 (pre-Nov-20 correction)",
+    "matched_N": 9,
+    "med_target_T0": 7500.0,
+    "med_target_T1": 7975.0,
+    "iqr_over_med_T0_pct": 5.33,
+    "iqr_over_med_T1_pct": 2.51,
+    "lts_T0_pct": 4.80,
+    "lts_T1_pct": 3.07,
+    "harmonized_liv_equiv_lts_zmatched_pct": 5.11,
+    "harmonized_ws_zscore": 1.14,
+    "staleness_caveat": "Reflects pre-Nov-20 targets before the -11.62% drawdown to 6,910.39; requires verification once 2027 strategist outlooks are published in Dec 2026."
+  },
+  "targets_2027": [
+    {"firm": "Goldman Sachs", "strategist": "David Kostin / Team", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Morgan Stanley", "strategist": "Mike Wilson", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "JPMorgan", "strategist": "Dubravko Lakos-Bujas", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Bank of America", "strategist": "Savita Subramanian", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Citigroup", "strategist": "Scott Chronert", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Barclays", "strategist": "Venu Krishna", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "UBS", "strategist": "Jonathan Golub / Team", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Deutsche Bank", "strategist": "Binky Chadha", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Wells Fargo", "strategist": "Christopher Harvey", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "RBC Capital Markets", "strategist": "Lori Calvasina", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "BMO Capital Markets", "strategist": "Brian Belski", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Evercore ISI", "strategist": "Julian Emanuel", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Oppenheimer", "strategist": "John Stoltzfus", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Yardeni Research", "strategist": "Ed Yardeni", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "CFRA Research", "strategist": "Sam Stovall", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""},
+    {"firm": "Stifel", "strategist": "Barry Bannister", "target_2027": null, "eps_2027": null, "date_published": null, "notes": ""}
+  ]
+}

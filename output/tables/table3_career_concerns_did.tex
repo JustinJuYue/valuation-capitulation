@@ -1,0 +1,35 @@
+\begin{table}[t!]
+\centering
+\caption{Career Concerns in the 74-Year Livingston Survey: Investment Banking ($I$) vs.\ Tenured Academics ($A$) — Full Sensitivity Audit}
+\label{tab:career_did}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A: Matched-Wave Dispersion Gap ($I - A$, $N=73$ Waves, 1952--2026) — Continuous $z(\mathrm{CAPE})$ vs.\ Discrete HCR}}\\ 
+\midrule
+Dispersion Gap Measure ($I$ minus $A$) & \multicolumn{2}{c}{On Continuous $z(\mathrm{CAPE}_t)$} & \multicolumn{2}{c}{$z(\mathrm{CAPE}_t)$ + $\Delta N$, Year} & \multicolumn{2}{c}{On Discrete High-CAPE Rally} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & $\hat{\beta}$ (pp) & $p_{\mathrm{HAC}}$ & $\hat{\beta}$ (pp) & $p_{\mathrm{HAC}}$ & $\hat{\beta}$ (pp) & $p_{\mathrm{HAC}}$ \\
+\midrule
+Raw Left-Tail Spread ($LTS_I - LTS_A$) & $-1.39$$^{**}$ & 0.0113 & $-1.67$$^{***}$ & 0.0096 & $-2.27$ & 0.2328 \\
+Order-Statistic Debiased $LTS$ Gap & $-2.30$$^{***}$ & 0.0041 & $-2.47$$^{***}$ & 0.0061 & $-3.84$ & 0.1577 \\
+Equal-$N$ Monte Carlo Subsampled $LTS$ Gap & $-1.39$$^{***}$ & 0.0092 & $-1.53$$^{**}$ & 0.0131 & $-2.51$ & 0.1761 \\
+Bessel-Corrected Parametric $SD(\ln T)$ Gap & $-1.10$$^{**}$ & 0.0255 & $-1.23$$^{**}$ & 0.0214 & $-1.77$ & 0.2377 \\
+Equal-$N$ Bessel $SD(\ln T)$ Gap & $-1.19$$^{**}$ & 0.0187 & $-1.26$$^{**}$ & 0.0170 & $-1.89$ & 0.2103 \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Individual Forecaster DiD ($I$ vs.\ $A$, Two-Way Clustered SEs) — Transparent Boundary Conditions}}\\ 
+\midrule
+Dependent Variable \& Regime Interaction & Sample & $N$ & Wave-FE (pp) & $p_{\mathrm{WFE}}$ & TWFE (pp) & $p_{\mathrm{TWFE}}$ \\
+\midrule
+12M Implied P/E Expansion $\times$ HCR$_{75}$ & Post-1981 Clean & 669 & $+4.97$$^{**}$ & 0.0469 & $+3.18$ & 0.1967 \\
+12M Implied P/E Expansion $\times$ HCR$_{75}$ (+RGDP/CPI) & Post-1981 Clean & 654 & $+5.05$$^{**}$ & 0.0427 & $+3.04$ & 0.2435 \\
+Fixed-Target $\Delta\ln T \times z(\mathrm{CAPE})$ & Post-1981 Clean & 573 & $+0.72$ & 0.1510 & $+1.15$$^{**}$ & 0.0366 \\
+12M Expected Log Return $\times$ HCR$_{75}$ & Post-1981 Clean & 758 & $-0.62$ & 0.7935 & $-0.34$ & 0.8824 \\
+Wave-to-Wave $\Delta\ln\widehat{\mathrm{P/E}} \times$ HCR$_{75}$ & Post-1981 Clean & 508 & $-0.41$ & 0.7637 & $-0.55$ & 0.6079 \\
+$\mathbb{I}\{\Delta\ln\widehat{\mathrm{P/E}}>0\} \times$ HCR$_{75}$ & Post-1981 Clean & 508 & $-5.21$ & 0.4957 & $-6.80$ & 0.4078 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Panel A transparently reports BOTH continuous $z(\mathrm{CAPE}_t)$ and discrete High-CAPE Rally (HCR) on the identical $N=73$ matched-wave sample (Newey-West $L=4$). Within-group Bessel-corrected $SD(\ln T)$ drops sharply for Investment Bankers during HCR ($-4.29$ pp, $p<0.0001$ full; $-5.00$ pp, $p=0.0001$ post-1981 controlling for $N$ and year) while remaining flat for Academics ($-0.98$ pp, $p=0.342$). Panel B discloses that individual-level point-revision TWFE estimates for anonymized Livingston macroeconomists in the clean post-June-1981 tracking era are statistically weak/null (unlike publicly named Wall Street chief strategists in Table~\ref{tab:ws_buyside}), whereas cross-sectional dispersion compression robustly separates $I$ from $A$ across every parametric and small-$N$-corrected measure on continuous $z(\mathrm{CAPE})$. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{minipage}
+\end{table}

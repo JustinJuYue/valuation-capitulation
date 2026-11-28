@@ -1,0 +1,107 @@
+{
+  "as_of_date": "2026-11-27",
+  "paper_current_date": "2026-11-28",
+  "equities_sp500": {
+    "close_2026_11_27": 7297.49,
+    "close_2026_11_20_trough": 6910.39,
+    "close_2026_10_06_ath": 7818.93,
+    "close_2025_12_31": 6845.5,
+    "close_2025_02_19_peak": 6144.15,
+    "close_2025_04_08_trough": 4982.77,
+    "ytd_2026_pct": 6.6,
+    "oct06_to_nov20_drawdown_pct": -11.62,
+    "nov20_to_nov27_rebound_pct": 5.6,
+    "dd_from_oct06_ath_on_nov27_pct": -6.67,
+    "feb25_to_apr25_tariff_drawdown_pct": -18.9,
+    "in_progress_2026h2_ret_jun30_to_nov27_pct": -2.69,
+    "in_progress_2026h2_max_dd_pct": -11.62
+  },
+  "volatility_and_tail_risk": {
+    "vix_nov27": 23.81,
+    "vix_nov20_peak": 35.89,
+    "vix_oct06_ath": 15.01,
+    "vvix_nov27": 107.84,
+    "skew_nov27": 145.9,
+    "dspx_nov27": 41.35,
+    "dspx_oct06": 35.09,
+    "rvol_21d_ann_pct_nov27": 31.65,
+    "rvol_63d_ann_pct_nov27": 19.94,
+    "vrp_21d_vol_pts_nov27": -7.84
+  },
+  "rates_and_credit": {
+    "tnx_10y_nov27": 4.936,
+    "tnx_10y_oct06": 5.269,
+    "dgs10_latest_fred_2026_11_25": 4.85,
+    "dgs2_latest_fred_2026_11_25": 4.61,
+    "t10y2y_nov27": 0.25,
+    "t10y3m_nov27": 0.59,
+    "hy_oas_baml_2026_11_26_pct": 3.77,
+    "hy_oas_oct06_pct": 3.03,
+    "ig_oas_baml_2026_11_26_pct": 0.99,
+    "baa10y_2026_11_24_pct": 1.61,
+    "nfci_2026_11_20": -0.444
+  },
+  "concentration_and_breadth": {
+    "rsp_spy_ratio_nov27": 0.2998,
+    "rsp_spy_ratio_oct06": 0.2725,
+    "rsp_spy_ratio_dec31_2025": 0.2798,
+    "rsp_spy_change_oct06_to_nov27_pct": 10.02,
+    "ndx_spx_ratio_nov27": 3.6624,
+    "ndx_spx_ratio_oct06": 3.9934,
+    "ndx_spx_ratio_dec31_2025": 3.6885,
+    "rut_spx_ratio_nov27": 0.3769,
+    "hyg_lqd_ratio_nov27": 0.7366
+  },
+  "valuation_shiller": {
+    "shiller_file_latest_month": "2026-11-01",
+    "shiller_nov2026_note": "Shiller Nov 2026 row uses Nov 12 close (7619.38) and estimated Oct/Nov CPI",
+    "cape_2026_08_peak": 41.09,
+    "cape_2026_09": 40.27,
+    "cape_2026_10": 40.12,
+    "cape_2026_11_published": 39.37,
+    "cape_2026_11_27_mtm_implied": 37.71,
+    "tr_cape_2026_10": 42.72,
+    "tr_cape_2026_11_published": 41.91,
+    "ecy_2026_10_pct": 0.8,
+    "ecy_2026_11_published_pct": 1.13,
+    "cape_oct2026_historical_pctl_since_1881": 98.52,
+    "cape_nov2026_historical_pctl_since_1881": 98.34
+  },
+  "institutional_positioning_cftc_tff": {
+    "latest_report_date": "2026-11-17",
+    "emini_oi": 2096958,
+    "emini_am_net_pct_oi": 42.68,
+    "emini_am_net_pct_oi_oct27_peak": 47.22,
+    "emini_am_3w_unwind_pp": -4.53,
+    "emini_am_z156w": -0.45,
+    "emini_am_pctl_156w": 27.56,
+    "emini_am_pctl_exp": 89.22,
+    "emini_lev_net_pct_oi": -11.21,
+    "emini_dealer_net_pct_oi": -37.55,
+    "consolidated_am_net_pct_oi": 42.14
+  },
+  "expectations_and_dispersion": {
+    "livingston_latest_wave": "2026-06-01",
+    "livingston_2026h1_N_12m": 10,
+    "livingston_2026h1_sp_bp": 7209.01,
+    "livingston_2026h1_med_12m": 7563.8,
+    "livingston_2026h1_IQR_over_Med_pct": 9.7,
+    "livingston_2026h1_LTS_pct": 8.48,
+    "livingston_2025h2_IQR_over_Med_pct": 5.72,
+    "livingston_2025h2_mean_dlnPE_fixed_pct": 14.75,
+    "ws_2026_cohort_matched_N": 9,
+    "ws_2026_cohort_med_target_T0_to_T1": [
+      7500.0,
+      7975.0
+    ],
+    "ws_2026_cohort_IQR_over_Med_pct_T0_to_T1": [
+      5.33,
+      2.51
+    ],
+    "ws_2026_cohort_LTS_pct_T0_to_T1": [
+      4.8,
+      3.07
+    ],
+    "ws_2026_nov20_breached_all_targets": true
+  }
+}

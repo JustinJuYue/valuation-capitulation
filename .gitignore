@@ -1,0 +1,35 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build intermediates (keep final PDF, .tex, and .bib)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/missfont.log
+
+# Large raw third-party downloads (reproduced deterministically via code/01_acquire_data.py)
+# Keep acquisition_manifest.json for full SHA-256 provenance!
+data/raw/*
+!data/raw/acquisition_manifest.json
+
+# Large binary parquet caches (CSV equivalents & processed summary outputs are tracked or reproducible)
+data/processed/*.parquet
+data/processed/livingston_individual_sp500.csv
+
+# Round-1 superseded table archive
+output/tables/archive_round1/

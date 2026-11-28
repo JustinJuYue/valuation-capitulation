@@ -1,0 +1,39 @@
+\begin{table}[t!]
+\centering
+\caption{Scale-Harmonized Late-November 2026 Real-Time Market Fragility Diagnosis and Earnings-Buffer Stress Matrix (As of Nov 27, 2026)}
+\label{tab:nov2026_harmonized}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Nov 27, 2026 Specification / Layer & Mapped $LTS$ & Model & $\mathrm{MaR}_{0.05}$ & $\mathrm{ES}_{0.05}$ & Median & MaxDD$_{0.05}$ & $\Pr(R\!>\!0)$ & Opt.\ Eq Wt (Pctl) \\
+\midrule
+\multicolumn{9}{l}{\textit{Layer A: Native Livingston Survey Inputs (Zero Cross-Survey Plug-In, Current $+16.8\%$ NIPA EG)}}\\ 
+\midrule
+Native Livingston 2025:H2 (LTS 6.30\%, N=13) & 6.30\% & M6 Ensemble & $-20.6$\% & $-34.1$\% & $+12.0$\% & $-29.6$\% & 76.8\% & 86.6\% (78.5\%) \\
+Native Livingston 2026:H1 (LTS 8.48\%, N=10) & 8.48\% & M6 Ensemble & $-17.5$\% & $-27.4$\% & $+12.1$\% & $-28.0$\% & 77.7\% & 100.0\% (57.7\%) \\
+Native Livingston 2026:H1 Debiased (LTS 9.64\%) & 9.64\% & M6 Ensemble & $-15.9$\% & $-24.7$\% & $+12.1$\% & $-27.1$\% & 78.4\% & 100.0\% (41.6\%) \\
+Native Livingston 2026:H1 Debiased (LTS 9.64\%) & 9.64\% & EG-Buffer QLP & $-11.6$\% & $-19.6$\% & $+13.6$\% & $-26.2$\% & 83.2\% & 100.0\% (32.2\%) \\
+\midrule
+\multicolumn{9}{l}{\textit{Layer B: Scale-Harmonized Sell-Side Consensus (Correcting Cross-Survey Level, 6M$\to$12M Horizon, \& $N=9$ Bias)}}\\ 
+\midrule
+Harmonized WS z-Matched (LTS 5.11\%, z=+1.14) & 5.11\% & M6 Ensemble & $-22.4$\% & $-37.7$\% & $+12.0$\% & $-30.5$\% & 76.4\% & 79.1\% (87.9\%) \\
+Harmonized WS z-Matched (LTS 5.11\%, z=+1.14) & 5.11\% & M5 Ens (No LTC) & $-17.7$\% & $-26.7$\% & $+11.1$\% & $-30.2$\% & 76.1\% & 97.7\% (57.7\%) \\
+Harmonized WS z-Matched (LTS 5.11\%, z=+1.14) & 5.11\% & Core QLP & $-29.1$\% & $-40.6$\% & $+7.5$\% & $-35.2$\% & 65.4\% & 57.2\% (86.6\%) \\
+Harmonized WS z-Matched (LTS 5.11\%, z=+1.14) & 5.11\% & EG-Buffer QLP & $-20.3$\% & $-32.6$\% & $+14.3$\% & $-26.7$\% & 78.2\% & 93.5\% (65.8\%) \\
+Harmonized WS Horiz+SmallN (LTS 4.44\%) & 4.44\% & M6 Ensemble & $-23.4$\% & $-39.8$\% & $+11.9$\% & $-31.1$\% & 76.2\% & 75.4\% (91.3\%) \\
+Harmonized WS Horiz-Adj (LTS 3.87\%) & 3.87\% & M6 Ensemble & $-24.2$\% & $-41.7$\% & $+11.9$\% & $-31.5$\% & 76.0\% & 72.3\% (94.6\%) \\
+\midrule
+\multicolumn{9}{l}{\textit{Layer C: 2026--2027 Earnings-Buffer Stress-Test Matrix (Harmonized WS $LTS = 5.11\%$, $z=+1.14$)}}\\ 
+\midrule
+AI Supercycle (+25\% EG, Harmonized LTS 5.11\%) & 5.11\% & M6 Ensemble & $-22.2$\% & $-38.4$\% & $+12.0$\% & $-29.4$\% & 76.9\% & 81.5\% (87.9\%) \\
+AI Supercycle (+25\% EG, Harmonized LTS 5.11\%) & 5.11\% & EG-Buffer QLP & $-13.3$\% & $-27.7$\% & $+18.7$\% & $-19.5$\% & 86.4\% & 100.0\% (36.9\%) \\
+Growth Cooling (+10\% EG, Harmonized LTS 5.11\%) & 5.11\% & M6 Ensemble & $-22.5$\% & $-37.6$\% & $+12.1$\% & $-31.5$\% & 76.3\% & 77.1\% (88.6\%) \\
+Growth Cooling (+10\% EG, Harmonized LTS 5.11\%) & 5.11\% & EG-Buffer QLP & $-26.7$\% & $-41.2$\% & $+11.3$\% & $-34.4$\% & 72.5\% & 62.8\% (81.2\%) \\
+Earnings Stall (-2\% EG, Harmonized LTS 5.11\%) & 5.11\% & M6 Ensemble & $-22.9$\% & $-37.8$\% & $+12.5$\% & $-33.3$\% & 76.3\% & 73.6\% (89.9\%) \\
+Earnings Stall (-2\% EG, Harmonized LTS 5.11\%) & 5.11\% & EG-Buffer QLP & $-37.9$\% & $-56.3$\% & $+6.2$\% & $-48.2$\% & 62.4\% & 37.4\% (96.0\%) \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Completely eliminates raw Wall Street ($3.07\%$, $N=9$, short horizon) plug-in into 12M Livingston regressions. Live Nov 27, 2026 inputs: S\&P 500 $= 7{,}297.49$, mark-to-market CAPE $= 37.71$ (published Nov 12 CAPE $= 39.37$, 98.3rd pctl since 1881), 10Y yield $= 4.936\%$, ECY $= 0.80\%$--$1.13\%$ (24.6-year low, 0.34th pctl post-April 2002 / 16.4th--20.3rd pctl since 1881), VIX $= 23.81$ (Nov 19 $= 28.44$, Nov 20 peak $= 35.89$), HY OAS $= 3.77\%$ (Nov 25 new correction wide), 63d rvol $= 19.94\%$, 1Q-lagged NIPA profit growth $= +16.84\%$ log (Shiller 9M trailing E $= +25.3\%$, 12M real EG $= +19.0\%$ log / $+20.9\%$ simple). In Layer C, \texttt{M6 Ensemble} varies minimally across earnings scenarios because it excludes the triple $LTC \times \mathrm{HC}_{75} \times \mathrm{EG}$ interaction, which is explicitly captured by \texttt{EG-Buffer QLP}. Caveat: Wall Street $LTS = 3.07\%$ reflects pre-Nov-20 strategist targets and requires post-correction verification.
+\end{minipage}
+\end{table}

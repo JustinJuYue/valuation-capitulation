@@ -1,0 +1,49 @@
+\begin{table}[t!]
+\centering
+\caption{Galton's Fallacy in Cross-Sectional Forecast Revisions: Calibrated Monte Carlo and 74-Year Livingston Survey Evidence}
+\label{tab:galton}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\multicolumn{8}{l}{\textit{Panel A: 20,000-Trial Monte Carlo Under Zero True Convergence ($H_0$, $\sigma_y = 5.0\%$)}}\\ 
+\midrule
+Design ($N$, $\rho$) & Naive Mean & Naive Pos. & Naive T-I(5\%) & IV Mean & IV T-I(5\%) & EB Mean & EB RMSE (vs.\ IV) \\
+\midrule
+$N=12,\ \rho=0.30$ & $+8.30$ pp & 97.5\% & 33.4\% & $+0.03$ pp & 5.0\% & $+0.04$ pp & 3.88 (4.82) \\
+$N=16,\ \rho=0.30$ & $+8.39$ pp & 98.8\% & 49.6\% & $+0.05$ pp & 4.9\% & $-0.01$ pp & 3.39 (4.17) \\
+$N=16,\ \rho=0.50$ & $+6.02$ pp & 96.7\% & 36.0\% & $-0.01$ pp & 5.0\% & $+0.02$ pp & 3.10 (3.52) \\
+\textbf{$N=16,\ \rho=0.64$ (Base)} & $+4.34$ pp & 93.8\% & 26.1\% & $-0.01$ pp & 4.9\% & $+0.00$ pp & 2.71 (2.98) \\
+$N=16,\ \rho=0.80$ & $+2.41$ pp & 86.3\% & 16.1\% & $-0.01$ pp & 4.9\% & $-0.01$ pp & 2.15 (2.24) \\
+$N=30,\ \rho=0.50$ & $+6.38$ pp & 99.5\% & 68.3\% & $-0.00$ pp & 4.9\% & $+0.01$ pp & 2.30 (2.66) \\
+$N=30,\ \rho=0.64$ & $+4.59$ pp & 98.4\% & 51.6\% & $+0.02$ pp & 4.9\% & $-0.00$ pp & 2.06 (2.24) \\
+$N=50,\ \rho=0.30$ & $+8.87$ pp & 100.0\% & 98.1\% & $+0.01$ pp & 5.2\% & $-0.01$ pp & 1.96 (2.43) \\
+$N=50,\ \rho=0.64$ & $+4.58$ pp & 99.8\% & 77.2\% & $-0.01$ pp & 4.9\% & $-0.00$ pp & 1.56 (1.74) \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: 74-Year Philadelphia Fed Livingston Survey Wave-Level Evidence (1952:H2--2026:H1, Excl.\ Breaks)}}\\ 
+\midrule
+Revision Metric & Waves & Mean (pp) & Median (pp) & SD (pp) & $t_{\mathrm{HAC}}$ & $p_{\mathrm{HAC}}$ & Frac.\ $>0$ \\
+\midrule
+Fixed-Target Naive ($BC_{\ln}^{\mathrm{naive}}$) & 145 & $+12.01$$^{***}$ & $+12.13$ & 6.33 & $+16.82$ & 0.0000 & 97.2\% \\
+Fixed-Target Causal EB ($BC_{\mathrm{EB}}^{\mathrm{rt}}$) & 145 & $-0.38$ & $+0.05$ & 3.71 & $-1.27$ & 0.2036 & 50.3\% \\
+Fixed-Target $t-2$ Lagged IV ($BC_{\mathrm{IV}}$) & 138 & $+4.11$$^{***}$ & $+4.19$ & 5.10 & $+10.04$ & 0.0000 & 79.7\% \\
+Constant-12M Naive ($BC_{\ln,12\mathrm{m}}^{\mathrm{naive}}$) & 145 & $+9.14$$^{***}$ & $+8.56$ & 6.03 & $+15.46$ & 0.0000 & 93.8\% \\
+Constant-12M Causal EB ($BC_{\mathrm{EB},12\mathrm{m}}^{\mathrm{rt}}$) & 145 & $+0.14$ & $-0.06$ & 4.63 & $+0.36$ & 0.7190 & 49.7\% \\
+Constant-12M $t-2$ Lagged IV ($BC_{\mathrm{IV},12\mathrm{m}}$) & 139 & $+1.78$$^{***}$ & $+1.37$ & 5.82 & $+4.77$ & 0.0000 & 59.7\% \\
+Valuation Capitulation Naive ($VCI$, 1971--2025) & 104 & $+8.44$$^{***}$ & $+7.90$ & 8.58 & $+8.95$ & 0.0000 & 85.6\% \\
+Valuation Capitulation Causal EB ($VCI_{\mathrm{EB}}^{\mathrm{rt}}$) & 104 & $-2.81$$^{***}$ & $-2.29$ & 6.61 & $-4.55$ & 0.0000 & 34.6\% \\
+Valuation Capitulation $t-2$ IV ($VCI_{\mathrm{IV}}$) & 94 & $+1.48$$^{**}$ & $+1.86$ & 8.03 & $+2.09$ & 0.0369 & 58.5\% \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel C: Forecaster-Level Panel Regressions ($\Delta \ln T_{i,t} = \alpha_t + \beta\,y_{i,t-1} + u_{i,t}$, Two-Way Clustered SEs)}}\\ 
+\midrule
+Specification & $N$ & OLS $\hat{\beta}$ & Implied $\hat{\rho}$ & 2SLS IV $\hat{\beta}_{\mathrm{IV}}$ & IV SE & First-Stage $F$ & IV $p$-val \\
+\midrule
+Fixed-Target ($6\mathrm{M}_t$ vs.\ $12\mathrm{M}_{t-1}$) & 2,787 & $-0.7179$$^{***}$ & 0.2821 & $-0.5069$$^{***}$ & (0.0417) & 163.8 & 0.0000 \\
+Constant-Horizon ($12\mathrm{M}_t$ vs.\ $12\mathrm{M}_{t-1}$) & 2,786 & $-0.5431$$^{***}$ & 0.4569 & $-0.1567$$^{***}$ & (0.0597) & 163.0 & 0.0096 \\
+Implied P/E Revision ($\Delta\ln\widehat{\mathrm{P/E}}_{i,t}$) & 1,487 & $-0.8142$$^{***}$ & 0.1858 & $-0.3405$ & (0.2186) & 15.4 & 0.1224 \\
+Post-1990 S\&P 500 Era (Fixed-Target) & 884 & $-0.6865$$^{***}$ & 0.3135 & $-0.5169$$^{***}$ & (0.0914) & 49.0 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Panel A reports 20,000-trial Monte Carlo statistics under zero true convergence ($\sigma_y=5\%$). Type-I(5\%) is the two-sided Welch rejection rate at $\alpha=5\%$. Panel B excludes official Philadelphia Fed structural break waves (1957:H1, 1990:H1, and 2006:H1 for CPAT/VCI); $t_{\mathrm{HAC}}$ uses Newey-West SEs ($L=4$). Panel C instruments $y_{i,t-1}$ with $y_{i,t-2}$ with wave fixed effects and Cameron-Gelbach-Miller (2011) two-way clustered SEs (forecaster and wave). $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$.
+\end{minipage}
+\end{table}

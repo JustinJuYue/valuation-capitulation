@@ -1,0 +1,28 @@
+\begin{table}[t!]
+\centering
+\caption{Strictly Expanding-Window Out-of-Sample Horse Race, $LTC$ Ablation, and Dynamic Portfolio Backtest (1980:H1--2025:H1, $s \le t-2$)}
+\label{tab:oos_horserace}
+\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model Specification & Ret $q_{05}$ & MDD $q_{05}$ & MDD $q_{10}$ & LPDS & Crash20 & TailCSL & PIT $p$ & Port MaxDD & $\Delta\mathrm{CEQ}_5$ (vs B\&H) \\
+\midrule
+M0: Unconditional Historical & $+0.0$\% & $+0.0$\% & $+0.0$\% & $+0.530$ & $-0.426$ & $-0.2232$ & 0.352 & $-40.1$\% & $+0$ bp (B\&H) \\
+M1: CAPE-Only Benchmark & $-1.8$\% & $-4.1$\% & $-0.2$\% & $+0.296$ & $-0.332$ & $-0.2145$ & 0.080 & $-34.0$\% & $+26$ bp \\
+M2: Macro/Earnings Challenger (Model B) & $-2.4$\% & $-5.7$\% & $-3.1$\% & $+0.441$ & $-0.655$ & $-0.2151$ & 0.831 & $-31.1$\% & $+143$ bp \\
+M3: Pure Fragility ($LTC \times \mathrm{HC}_{75}$, Model A) & $+3.4$\% & $+4.2$\% & $+2.9$\% & $+0.422$ & $-0.233$ & $-0.2226$ & 0.005 & $-24.2$\% & $+120$ bp \\
+\midrule
+M4a: Core Ablation \textit{Without} $LTC$ & $-13.7$\% & $+11.8$\% & $+9.0$\% & $+0.258$ & $-0.530$ & $-0.2410$ & 0.201 & $-30.4$\% & $+69$ bp \\
+M4b: Core Model \textit{With} $LTC$ & $-0.6$\% & $+8.4$\% & $+9.3$\% & $+0.427$ & $-0.404$ & $-0.2323$ & 0.018 & $-27.8$\% & $+97$ bp \\
+\midrule
+M5: Ensemble \textit{Without} $LTC$ (50\% M1 + 50\% M2) & $+1.3$\% & $-1.8$\% & $+5.0$\% & $+0.473$ & $-0.473$ & $-0.2126$ & 0.653 & $-33.6$\% & $+104$ bp \\
+\textbf{M6: Ensemble \textit{With} $LTC$ (50\% M3 + 50\% M2)} & $+7.7$\% & $+5.8$\% & $+8.2$\% & $+0.509$ & $-0.381$ & $-0.2065$ & 0.084 & $-27.3$\% & $+138$ bp \\
+\midrule
+\textit{Portfolio Check: Naive Bear Cash ($\mathrm{CAPE}\ge P_{80}$)} & \multicolumn{7}{c}{CAGR 6.96\%, Sharpe 0.339, Avg Wt 31.9\%} & $-18.8$\% & $-132$ bp \\
+\textit{Portfolio Check: Naive Bear $-50\%$ Short ($\mathrm{CAPE}\ge P_{80}$)} & \multicolumn{7}{c}{CAGR 3.94\%, Sharpe 0.052, Avg Wt -2.2\%} & $-49.7$\% & $-499$ bp \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Strictly expanding-window OOS evaluation ($N_{\mathrm{OOS}}=91$, zero-overlap cutoff $s\le t-2$, strictly causal scalers fit on training window only). Ret $q_{05}$, MDD $q_{05}$, and MDD $q_{10}$ report quantile pinball skill ($1 - L_m/L_{\mathrm{hist}}$). LPDS is mean ABG skewed-$t$ log predictive density score; Crash20 is LPDS on worst 20\% realized 12M returns; TailCSL is Diks et al.\ (2011) censored log score below $-10\%$. Portfolio columns report non-overlapping 6M rebalancing (10 bps TC, combined MaR-5\%+MaxDD-5\% risk budget; Buy-and-Hold CAGR 12.09\%, Sharpe 0.613, MaxDD -40.1\%). \textbf{Transparent $LTC$ Ablation:} In the 6-feature parametric model, M4a (No $LTC$) beats M4b (With $LTC$) on MDD $q_{05}$ (+11.8\% vs.\ +8.4\%) while M4b dominates on Ret $q_{05}$ (-0.6\% vs.\ -13.7\%). In the 50/50 ensemble, M6 (With $LTC$) vs.\ M5 (No $LTC$): Ret $q_{05}$ DM $t=-0.99$ ($p_{1s}=0.162$), MDD $q_{05}$ DM $t=-1.41$ ($p_{1s}=0.080$), LPDS diff $+0.0366$ ($p_{1s}=0.109$), Crash20 diff $+0.0918$ ($p_{1s}=0.036$), TailCSL diff $+0.0061$ ($p_{1s}=0.312$); M6 beats CAPE-Only on Ret $q_{05}$ ($p_{1s}=0.046$) and MDD $q_{05}$ ($p_{1s}=0.038$).
+\end{minipage}
+\end{table}

@@ -1,0 +1,776 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ==============================================================================
+% Publication-Grade Typography & Packages (JF / RFS Working Paper Layout)
+% ==============================================================================
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage{float}
+\usepackage[colorlinks=true,citecolor=NavyBlue,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+% Spacing and paragraph styling
+\linespread{1.22}
+\setlength{\parskip}{3pt}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+
+% Running headers
+\pagestyle{myheadings}
+\markright{\small\scshape Valuation Capitulation, Consensus Compression, and Equity Market Fragility}
+
+% Helper macro to ensure every external table fits cleanly within \textwidth
+\newcommand{\includeautofittable}[1]{%
+  \begingroup
+  \let\oldtabular\tabular
+  \let\endoldtabular\endtabular
+  \renewenvironment{tabular}[1]{%
+    \begin{adjustbox_wrapper}%
+    \oldtabular{##1}%
+  }{%
+    \endoldtabular%
+    \end{adjustbox_wrapper}%
+  }%
+  \input{#1}%
+  \endgroup
+}
+% Lightweight \resizebox-free clean scaling via lrbox (only shrinks if wider than \textwidth)
+\newsavebox{\tblbox}
+\newenvironment{adjustbox_wrapper}{%
+  \begin{lrbox}{\tblbox}%
+}{%
+  \end{lrbox}%
+  \ifdim\wd\tblbox>\textwidth
+    \resizebox{\textwidth}{!}{\usebox{\tblbox}}%
+  \else
+    \usebox{\tblbox}%
+  \fi
+}
+
+% ==============================================================================
+% Title & Front Matter
+% ==============================================================================
+\title{\vspace{-2.0cm}\LARGE\bfseries Valuation Capitulation:\\[3pt]
+\Large Forecast Revisions, Consensus Compression, and Equity Market Fragility}
+
+\author{Justin Ju\thanks{Imperial College London (\texttt{jj1824@ic.ac.uk}). Manuscript prepared as of November 28, 2026 (live market close through Friday, November 27, 2026). Complete replication code, archival SHA-256 manifests, interactive Air-Pocket monitoring dashboard, and adversarial audit logs are archived in the project repository. All empirical statistics are computed directly from primary public institutional repositories (Federal Reserve Bank of Philadelphia Livingston Survey, Robert Shiller \texttt{ie\_data.xls}, CFTC Traders in Financial Futures, FRED, Yahoo Finance, and the Dahlquist \& Ibert Mendeley Data v2 archive) alongside verified archival Wall Street strategist panels under a strict zero-fabrication and zero-imputation protocol.}\\[3pt]
+\normalsize\textit{Imperial College London}}
+
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\vspace{-10pt}
+\begin{center}\textbf{Abstract}\end{center}
+\vspace{-6pt}
+\begingroup\footnotesize\linespread{1.05}\selectfont
+\noindent Does the capitulation of bearish market strategists during sustained equity rallies signal fundamental convergence or acute market fragility? Combining a micro-founded three-period equilibrium model with 74 years of forecaster-level Philadelphia Fed Livingston Survey microdata (1952--2026; 149 semiannual waves, 6,834 records), 145 years of Shiller valuations (1881--November 2026), 98 years of daily S\&P 500 returns (1928--November 27, 2026), buy-side institutional expectations \citep{dahlquist2026}, CFTC futures positioning, and verified Wall Street strategist panels (2008, 2019--2026), we establish four findings. First, naive bottom-minus-top quartile revision spreads suffer severe Galtonian mean-reversion bias ($+4.34\text{ pp}$, 93.8\% positive in calibrated $N=16$ Monte Carlo; $+12.01\text{ pp}$, 97.2\% positive across 145 Livingston waves), which Empirical Bayes shrinkage ($-0.38\text{ pp}$) and $t-2$ lagged-rank sorting eliminate, alongside exact heteroskedastic and passive-attrition bounds. Second, exact logarithmic decomposition ($\Delta\ln T = \Delta\ln\mathrm{EPS} + \Delta\ln\mathrm{P/E}$) separates benign earnings booms (2021: $\Delta\ln\mathrm{EPS} = +14.17\%$, $\Delta\ln\mathrm{P/E} = -5.53\%$) from career-concern valuation capitulation (2024: $\Delta\ln\mathrm{P/E} = +7.62\%$ across banks and $+14.18\%$ among capitulators, permutation $p = 0.0179$, even as 90\% of buy-side institutions forecasted negative P/E repricing of $-1.33\%$/yr, $p = 0.0003$); in 74 years of Livingston data, investment bankers compress dispersion significantly faster than tenured academics as CAPE rises ($-1.23\text{ pp}$ Bessel $\mathrm{SD}(\ln T)$, $p = 0.0214$). Third, left-tail consensus compression ($LTC$) at high valuations is invisible at the mean (Hodrick $p = 0.357$) yet depresses 12-month 5th-percentile returns by $-14.78\text{ pp}$ ($p_N = 0.024$; small-$N$-controlled $-15.19\text{ pp}$, $p_N = 0.011$, $p_E = 0.039$), while right-tail and symmetric placebos fail. Blending fragility with a macro/earnings challenger in a strictly causal out-of-sample horse race (1980--2025) wins on left-tail pinball skill ($+7.7\%$ return, $+5.8\%$ MaxDD), worst-20\% crash density ($p = 0.036$ vs.\ no-$LTC$ ablation), and dynamic portfolio management (MaxDD $-27.3\%$ vs.\ $-40.1\%$ buy-and-hold; $+138\text{ bps/yr}$ CRRA utility). Fourth, applied to \textbf{November 27, 2026} ($\text{S\&P 500} = 7{,}297.49$, mark-to-market $\mathrm{CAPE} = 37.71$, $10\text{Y} = 4.94\%$, 24.6-year-low Excess CAPE Yield), our scale-harmonized ensemble and zero-parameter causal \emph{Air-Pocket Index} ($API_t$; Dry-Powder Reserve $DPR_t = 100 - API_t$, achieving 0.746 out-of-sample bear-market AUC in the 2007--2025 CFTC era and $-10.9\text{ pp}$, $p = 0.008$, 70-year return spreads) diagnose a \textbf{knife-edge Regime~II equilibrium}: a positive 12-month median ($+12.0\%$) atop an unpurged left-tail air pocket ($\mathrm{MaR}_{0.05} = -22.4\%$, $\mathrm{ES}_{0.05} = -37.7\%$, 87.9th risk percentile; $API_{\mathrm{Pre}} = 76.0$ after purging only $41.5\%$--$60.1\%$ of October 6's record $94.5$ overhang), confirmed by credit non-confirmation (HY OAS 3.77\%), $\mathrm{SKEW} = 145.9$, $\mathrm{VRP} = -7.84$, a 78.6\% trough-retest rate below 6,910, and a 72.2\% earnings-deceleration rate ($-15.1\text{ pp}$ cliff, $p = 0.0041$)---prescribing 75\%--82\% core equity with convex left-tail protection rather than naive shorting or unhedged beta.
+
+\medskip
+\noindent\textbf{Keywords:} Bear Capitulation; Subjective Return Expectations; Analyst Career Concerns; Belief Dispersion; Marginal Support Buyers; Markets-at-Risk; Equity Tail Risk.\\
+\noindent\textbf{JEL Classification:} G12, G14, G24, G41.
+\par\endgroup
+
+\clearpage
+\setcounter{page}{1}
+
+% ==============================================================================
+% SECTION 1: INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A persistent puzzle in empirical asset pricing concerns how disagreement across professional equity forecasters relates to future market fragility. In static models of heterogeneous beliefs and short-sales constraints \citep{miller1977,chen2002,diether2002}, pessimistic investors are sidelined, prices reflect the valuations of optimistic buyers, and \emph{high} cross-sectional dispersion predicts lower subsequent returns. At the aggregate equity-index level, however, abrupt market drawdowns frequently erupt after periods of unusually \emph{low} sell-side disagreement---episodes in which prominent valuation bears surrender pessimistic targets and bulge-bracket consensus clusters tightly around bullish projections. Reconciling static cross-sectional disagreement with aggregate crash dynamics requires moving from static dispersion levels to the dynamic mechanism through which left-tail valuation skepticism is eroded during sustained bull markets.
+
+Recent evidence on subjective institutional expectations sharpens this puzzle. Unlike retail investors, whose survey expectations extrapolate recent returns procyclically \citep{greenwood2014,barberis2015,barberis2018,ilmanen2026}, long-horizon institutional asset managers and professional economists in the Philadelphia Fed Livingston Survey display robust countercyclical return discipline on average \citep{dahlquist2024,dahlquist2026,moller2026}. Yet institutions disagree persistently in the cross section over a single building block: whether stretched valuation multiples mean-revert toward historical anchors or persist near a random walk \citep{dahlquist2026,delao2021}. During multi-year equity rallies accompanied by extreme valuation ratios, strategists anchored to P/E mean reversion populate the left tail of the target distribution. Under frictionless Bayesian updating, unimproved cash flows would leave these bearish anchors intact. Commercial sell-side strategists, however, face severely asymmetric career incentives: ``sharing-the-blame'' equilibria shield consensus-hugging forecasters during market downturns, whereas lone bears who lag a rising benchmark suffer client defection, reduced brokerage allocation, and career termination \citep{scharfstein1990,trueman1994,hong2000,hong2003career,clement2005}. Because audited near-term accounting earnings per share (EPS) tightly constrain discretionary earnings inflation, pressured bears capitulate along the ambiguous margin---expanding implied P/E multiples ($\Delta \ln \mathrm{P/E} > 0$) or exiting passively via target suspension and strategist turnover.
+
+Building on the crash mechanism of \citet{hong2003} and limits to arbitrage \citep{shleifer1997}, we show why this sell-side \emph{valuation capitulation} destabilizes the aggregate equity market even when long-horizon buy-side asset managers remain skeptical. When benchmark-tracking allocators adopt sell-side multiple expansions while long-only countercyclical institutions hit zero-weight short-sales boundaries, sidelined valuation bears---who otherwise serve as latent marginal dip-buyers beneath spot prices---are drawn into high-cost positions unbacked by cash-flow improvements. Once left-tail support evaporates, the downward demand elasticity beneath spot prices collapses, opening an order-book air pocket. Moderate rate, tariff, or macro shocks then trigger abrupt left-tail drawdowns and volatility spikes. Crucially, however, whether a post-capitulation air pocket stabilizes into a mid-cycle correction ($-11\%$ to $-19\%$) or cascades via institutional risk-budget redemptions into a secular bear market ($-35\%$ to $-55\%$) depends on a sharp analytical threshold: whether realized corporate earnings growth remains above a critical cash-flow buffer $g^*(\mathrm{CAPE}, VCI, LTS, r_f, \Delta r)$.
+
+Testing this mechanism empirically requires overcoming a severe, widely overlooked measurement trap: \emph{Galton's fallacy of regression toward the mean}. Standard practitioner and media metrics of ``bear capitulation'' compare forecast revisions between initial bottom-quartile bears and top-quartile bulls. We prove analytically (Proposition~\ref{prop:galton}) and verify in 20,000-trial Monte Carlo simulations ($N=16$, $\rho = 0.64$) that under zero true convergence, naive bottom-minus-top log revision spreads generate a spurious $+4.34\text{ pp}$ upward bias, positive readings in 93.8\% of random samples, and a 26.1\% two-sided Type-I false-positive rate at the 5\% level. Across 145 real semiannual waves of the Livingston Survey (1952--2026), naive bottom-minus-top log revisions average an astonishing $+12.01\text{ pp}$ ($t = 16.82$, 97.2\% positive). Applying strictly causal Empirical Bayes (EB) shrinkage eliminates the bias to $-0.38\text{ pp}$ ($p = 0.204$), and $t-2$ lagged-rank instrumental sorting cuts forecaster-level reversion by 71\% (from $-0.543$ to $-0.157$). We further extend identification in Corollary~\ref{cor:het_attrition} to derive exact distortions under heteroskedastic forecast noise and passive strategist turnover, demonstrating that a single bear replacement ($m=1/16$, mirroring JPMorgan's 2024 strategist transition) generates $+1.41\text{ pp}$ of mechanical EB drift under the null, necessitating active continuing-strategist multiple decompositions and Lee/LOCF attrition bounds.
+
+Armed with bias-purged identification and exact logarithmic decomposition ($\Delta \ln T_{i,t} = \Delta \ln \mathrm{EPS}_{i,t} + \Delta \ln \mathrm{P/E}_{i,t}$), we test three falsifiable hypotheses across seven primary datasets spanning 1881 through November 27, 2026:
+\begin{itemize}
+  \item \textbf{H1 (Galtonian Contamination vs.\ True Consensus Compression):} Naive bottom-minus-top revision spreads confound survey noise and bear-market rank switching with genuine convergence; true consensus formation requires EB/IV-purged updating paired with contraction in left-tail dispersion ($LTS_t = [P_{50}(T_t) - P_{10}(T_t)]/P_{50}(T_t)$).
+  \item \textbf{H2 (Fundamental Updating vs.\ Career-Concern Valuation Capitulation):} Benign bull-market upgrades combine positive cash-flow revisions ($\Delta \ln \mathrm{EPS} > 0$) with countercyclical multiple compression ($\Delta \ln \mathrm{P/E} \le 0$), whereas late-cycle sell-side capitulation is dominated by multiple expansion ($\Delta \ln \mathrm{P/E} > 0$) and diverges from both tenured academic forecasters and long-horizon buy-side asset managers.
+  \item \textbf{H3 (Left-Tail Depletion, Conditional Tail Fragility, and the Cash-Flow Buffer):} When left-tail consensus compression coincides with stretched valuations, aggregate equity returns exhibit severe left-tail vulnerability invisible at the mean, which bifurcates sharply along the earnings-growth continuity threshold $g^*$.
+\end{itemize}
+
+Our empirical evidence strongly validates H1--H3 while transparently delineating every econometric boundary condition surfaced through systematic adversarial stress testing. First, comparing verified Wall Street strategist panels from the 2021 earnings boom against the 2024 rally reveals a textbook separation: in 2021, strategists lifted log EPS by $+14.17\%$ while compressing target P/E multiples by $-5.53\%$ ($p = 0.0029$); in 2024, target hikes were driven by $+7.62\%$ multiple expansion ($+14.18\%$ among named capitulators; exact permutation $p = 0.0179$ vs.\ 2021) that compressed 11-bank year-ahead dispersion to 2.77\% ahead of the $-18.90\%$ February--April 2025 tariff air pocket. Strikingly, matching 2024 against the \citet{dahlquist2026} buy-side archive uncovers a stark \emph{sell-side versus buy-side schism}: while sell-side strategists expanded multiples aggressively, 90.0\% of reporting buy-side asset managers forecasted \emph{negative} annual P/E repricing (mean $-1.33\%$/yr, $p = 0.0003$; Mann--Whitney $p = 0.00033$). Second, in 74 years of Livingston microdata, investment banking economists (\texttt{Category I}) compress cross-sectional dispersion significantly faster than tenured academic economists (\texttt{Category A}) as CAPE rises, surviving Bessel-corrected parametric $\mathrm{SD}(\ln T)$ ($-1.23\text{ pp}$, $p = 0.0214$), small-$N$ order-statistic debiasing ($-2.30\text{ pp}$, $p = 0.0041$), and equal-$N$ Monte Carlo subsampling ($-1.39\text{ pp}$, $p = 0.0092$), even though individual point-revision two-way fixed effects among anonymous Livingston macroeconomists are noisy post-1981.
+
+Third, estimating strictly causal conditional quantile local projections \citep{jorda2005,adrian2019} across 1955--2025 with properly sized Hodrick (1992) 1B and stationary block-bootstrap inference (following an explicit Stambaugh 1999 Monte Carlo audit showing Newey--West HAC inflates 5\% Type-I error by $2.1\times$--$2.3\times$) confirms that left-tail compression under high valuations ($LTC_t^{\mathrm{rt}} \times \mathrm{HC}_{75}$) has zero effect on mean (Hodrick $p = 0.357$) or median ($-0.20\text{ pp}$) 12-month returns, yet severely worsens the 5th percentile by $-14.78\text{ pp}$ ($p_N = 0.024$; small-$N$-controlled $-15.19\text{ pp}$, $p_N = 0.011$, $p_E = 0.039$; total high-CAPE slope $-13.94\text{ pp}$, $p_N = 0.003$, $p_E = 0.013$). Right-tail ($-RTS$) and symmetric ($-IQR$) placebos fail completely. Because expanding CAPE thresholds saturate post-1990 and macro-control saturation dilutes single-regression precision (documented fully in Appendix Table~\ref{tab:qlp_robustness}), we validate the mechanism through two complementary engines: (i) ex-post structural tests across 145 years of Shiller data (1881--2026) and 98 years of daily S\&P 500 pullbacks (1928--2025), proving a $-15.1\text{ pp}$ ($p = 0.0041$) high-CAPE earnings-deceleration cliff and a $+32.04\text{ pp}$ ($p = 0.0028$) post-bounce forward-earnings bifurcation; and (ii) a strictly expanding-window out-of-sample horse race (1980--2025, zero overlap $s \le t-2$). In the horse race, our pure fragility model and a competing macro/earnings/volatility challenger specialize orthogonally---fragility dominates crash tails while the challenger dominates global calibration---and their zero-parameter 50/50 ensemble (\texttt{M6}) beats both CAPE-only and a no-$LTC$ ensemble ablation across left-tail pinball skill ($+7.7\%$ return, $+5.8\%$ max drawdown), worst-20\% crash log-density ($p = 0.036$ vs.\ \texttt{M5 No-$LTC$}; $p < 0.0001$ vs.\ challenger), and dynamic portfolio management (cutting max drawdown from $-40.1\%$ to $-27.3\%$ with $+138\text{ bps/yr}$ CRRA utility gain, whereas naive high-CAPE shorting destroys $-499\text{ bps/yr}$).
+
+Fourth, we bring the full scale-harmonized apparatus to bear on the live \textbf{November 27, 2026} U.S.\ equity market. After mid-2026 Wall Street target chasing under a 40.12 Shiller CAPE compressed strategist dispersion to 2.51\% ($LTS = 3.07\%$), a six-week $-11.62\%$ air-pocket selloff from the October 6 all-time high (7,818.93) to November 20 (6,910.39; $\mathrm{VIX} = 35.89$) breached every Wall Street year-end target before rapid earnings growth ($+25.3\%$ nine-month Shiller trailing earnings; $+16.8\%$ NIPA profits) cushioned a $+5.60\%$ Thanksgiving rebound to 7,297.49 ($\mathrm{VIX} = 23.81$). Eliminating cross-survey extrapolation via within-survey $z$-matching ($LTS = 5.11\%$), our out-of-sample-winning ensemble diagnoses late-November 2026 as a \textbf{knife-edge Regime~II equilibrium}: a solidly positive 12-month median ($+12.0\%$, $\Pr(R>0) = 76.4\%$) paired with severe, unpurged left-tail overhang ($\mathrm{MaR}_{0.05} = -22.4\%$, $\mathrm{ES}_{0.05} = -37.7\%$, 87.9th risk percentile). Live cross-asset forensics confirm this duality: while equal-weight breadth surged ($+10.02\%$ \texttt{RSP/SPY}, 99.8th percentile) and financial conditions remain loose ($\mathrm{NFCI} = -0.444$), high-yield credit spreads refused to confirm the bounce (widening to a fresh correction high of 3.77\% on November 25), tail-hedge pricing re-spiked ($\mathrm{SKEW} = 145.90$, 93.9th percentile; 21-day $\mathrm{VRP} = -7.84$, 1.7th percentile), 10-year yields remain near 5\% (4.936\%, holding Excess CAPE Yield at a 24.6-year low of 0.80\%--1.13\%), and 78.6\% of historical extreme-CAPE pullback bounces subsequently undercut their initial trough. Moreover, from $\mathrm{CAPE}\ge 30$ profit booms, real earnings decelerated below $+5\%$ within 12 months 72.2\% of the time historically; in our stress matrix, mere earnings cooling to $+10\%$ widens $\mathrm{MaR}_{0.05}$ to $-26.7\%$, while an earnings stall ($-2\%$) plunges $\mathrm{MaR}_{0.05}$ to $-37.9\%$ ($\mathrm{ES}_{0.05} = -56.3\%$). Our paper therefore delivers a strong, disciplined verdict: late-November 2026 warrants neither panicked cash liquidation nor unhedged full equity risk, but calibrated $75\%$--$82\%$ core equity exposure paired with convex left-tail protection anchored to five explicit, falsifiable 2026--2027 triggers.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:theory} presents the formal three-period equilibrium model, Propositions~\ref{prop:galton}--\ref{prop:buffer}, Corollary~\ref{cor:het_attrition}, and calibrated comparative statics. Section~\ref{sec:data} documents our seven-layer empirical architecture and zero-look-ahead governance. Section~\ref{sec:ident_careers} tests H1 and H2 via Galtonian identification, Wall Street log decompositions, the buy-side schism, and 74-year Livingston career-concern regressions. Section~\ref{sec:tail_oos} tests H3 through conditional quantile local projections, Stambaugh inference audits, 145-year earnings-cliff and 98-year daily event studies, and the expanding-window out-of-sample horse race. Section~\ref{sec:nov2026} delivers our scale-harmonized real-time diagnosis of the late-November 2026 market. Section~\ref{sec:conclusion} concludes. Complete mathematical proofs appear in Appendix~\ref{app:proofs}, and full adversarial robustness tables appear in Appendix~\ref{app:robustness}.
+
+% ==============================================================================
+% SECTION 2: THEORETICAL FRAMEWORK (From Verified Round-2 theory_draft.tex)
+% ==============================================================================
+% Include Section 2 body cleanly from theory_draft.tex (lines 14-375)
+% Note: We embed the cleaned verified text directly below so the manuscript is 100% self-contained!
+
+\section{Theoretical Framework: Valuation Capitulation and Market Fragility}
+\label{sec:theory}
+
+We develop a parsimonious three-period ($t \in \{0, 1, 2\}$) equilibrium asset-pricing model that integrates four mechanisms central to institutional equity markets: (i) persistent belief heterogeneity regarding whether elevated valuation multiples mean-revert or persist \citep{dahlquist2026,delao2021}; (ii) asymmetric career concerns among institutional sell-side strategists facing tight accounting discipline on near-term earnings but wide ambiguity on valuation multiples \citep{scharfstein1990,hong2000}; (iii) a two-clientele buy-side market in which benchmark-tracking allocators interact with short-sales-constrained countercyclical institutional asset managers under limits to arbitrage \citep{miller1977,shleifer1997,hong2003}; and (iv) a micro-founded margin/redemption de-leveraging cascade governed by a fundamental cash-flow buffer that determines whether a post-capitulation air pocket stabilizes into a mid-cycle correction or amplifies into a secular crash.
+
+\subsection{Environment, Assets, and Timing}
+\label{sec:theory_env}
+
+Time is discrete across three dates $t \in \{0, 1, 2\}$. Two assets trade: a risk-free bond in perfectly elastic supply offering a continuously compounded per-period rate $r_f > 0$, and an aggregate risky equity index (the S\&P 500) in fixed net unit supply $Q = 1$. The equity index generates cumulative log earnings $e_t \equiv \ln E_t$ evolving according to
+\begin{equation}
+  E_t = E_0 \exp\!\left(\sum_{s=1}^{t} g_s\right), \qquad e_t = e_{t-1} + g_t, \qquad t \in \{1, 2\},
+  \label{eq:earnings_process}
+\end{equation}
+where $g_t = \Delta \ln E_t$ denotes realized log earnings growth in period $t$, with multi-year cash-flow persistence $\rho_g \in [0, 1)$ implying a present-value cash-flow duration multiplier $\phi_g \equiv (1 - \rho_g)^{-1} \ge 1$ \citep{delao2021}. Letting $p_t \equiv \ln P_t$ denote the log index price and $m_t \equiv \ln M_t = \ln(P_t / E_t)$ the log valuation (price-to-earnings) multiple, prices satisfy the exact logarithmic identity
+\begin{equation}
+  p_t \equiv e_t + m_t, \qquad \ln T_{i,t} \equiv \hat{e}_{i,t} + \hat{m}_{i,t}, \qquad \Delta \ln T_{i,t} = \Delta \ln \hat{E}_{i,t} + \Delta \ln \hat{M}_{i,t},
+  \label{eq:log_identity}
+\end{equation}
+for every institution $i$'s published price target $T_{i,t} = \hat{E}_{i,t}\hat{M}_{i,t}$ and target revision $\Delta \ln T_{i,t} = \ln(T_{i,t}/T_{i,t-1})$.
+
+Following Campbell--Shiller log-linearization, the long-run fundamental equilibrium log valuation multiple is decreasing in the risk-free rate:
+\begin{equation}
+  \bar{m}(r_f) \equiv \bar{m}_0 - \psi_0 r_f, \qquad \psi_0 > 0,
+  \label{eq:fundamental_anchor}
+\end{equation}
+where $\overline{\mathrm{CAPE}}(r_f) \equiv \exp(\bar{m}(r_f))$ denotes the cyclically adjusted long-run valuation anchor. We define the aggregate \emph{valuation stretch} at date $t$ as
+\begin{equation}
+  z_t \equiv m_t - \bar{m}(r_f) = m_t - \bar{m}_0 + \psi_0 r_f.
+  \label{eq:val_stretch}
+\end{equation}
+Consistent with Campbell--Shiller convexity---where higher valuation multiples imply longer equity cash-flow duration---the local discount-rate semi-elasticity of equity multiples is weakly increasing in valuation stretch:
+\begin{equation}
+  \psi(z_t) \equiv \psi_0\big(1 + \alpha_\psi \max(0, z_t)\big), \qquad \alpha_\psi \ge 0.
+  \label{eq:cs_duration}
+\end{equation}
+
+The economy features a unit continuum of sell-side institutional strategists $i \in [0, 1]$ and a unit continuum of buy-side capital split into two clienteles: a fraction $\omega \in (0, 1)$ of \emph{career-constrained / benchmark-tracking allocators} (short-horizon active funds, retail-advised platforms, and systematic beta allocators) who condition portfolio valuation anchors on sell-side strategist reports, and a complementary fraction $1 - \omega$ of \emph{countercyclical long-horizon institutional asset managers} \citep{dahlquist2026} who adhere strictly to fundamental mean-reverting valuation anchors ($\lambda_{\mathrm{buy}} = 0$) subject to long-only / short-sales constraints. Timing unfolds cleanly across three dates:
+\begin{itemize}
+  \item \textbf{Date $t=0$ (Baseline Equilibrium):} Earnings $e_0$ are observed and the market trades at initial valuation stretch $z_0 \ge 0$ (below capitulation onset). Strategists publish initial targets $T_{i,0}$ reflecting structural priors.
+  \item \textbf{Date $t=1$ (Sustained Rally, Valuation Capitulation, and Two-Clientele Positioning):} (1a) At $t = 1^-$, earnings grow by $g_1$ (public guidance anchors expected period-2 growth at $\bar{g}_1 \equiv \mathbb{E}_1[g_2]$) and extrapolative inflows \citep{greenwood2014,barberis2018} drive the spot multiple up by $\Delta m_1 = m_{1^-} - m_0$, producing valuation stretch $z_1 \equiv m_{1^-} - \bar{m}(r_f) > z_0$ and benchmark target $p_1^{\mathrm{bench}} \equiv e_1 + \bar{g}_1 + m_{1^-}$. (1b) At $t = 1$, strategists observe $(e_1, \bar{g}_1, z_1)$ and issue revised targets $\hat{p}_{i,1}^* = \hat{e}_{i,1}^* + \hat{m}_{i,1}^*$ under asymmetric career concerns (Proposition~\ref{prop:capitulation}). (1c) At $t = 1^+$, both buy-side clienteles rebalance subject to short-sales constraints and exposure caps, clearing the market at equilibrium log price $p_1(\lambda, \omega)$ (Proposition~\ref{prop:fragility}).\footnote{Remark~\ref{rem:fixed_point} in Appendix~\ref{app:proofs} proves that replacing sequential sub-stages $1^- \to 1 \to 1^+$ with a simultaneous fixed point defines a strict Banach contraction with a unique equilibrium that strictly amplifies all comparative statics.}
+  \item \textbf{Date $t=2$ (Macro Shock, Earnings Realization, and Redemption Cascade):} A symmetric discount-rate shock $\Delta r \sim \mathcal{N}(0, \sigma_r^2)$ and realized period-2 earnings growth $g_2 = g + \varepsilon_g$ (expected trend $g$, independent surprise $\varepsilon_g \sim \mathcal{N}(0, \sigma_{g,2}^2)$) arrive. The anchor shifts by $-\psi(z_1)\Delta r$, investors re-optimize demand alongside endogenous risk-budget redemptions, and market clearing generates log return $R_2 = p_2 - p_1(\lambda, \omega)$ (Propositions~\ref{prop:fragility}--\ref{prop:buffer}).
+\end{itemize}
+
+\subsection{Heterogeneous Valuation Beliefs, Galtonian Bias, and Attrition Bounds}
+\label{sec:theory_beliefs}
+
+Consistent with \citet{dahlquist2026} and \citet{delao2021}, all institutions share public consensus guidance $\bar{g}_t$ for audited near-term earnings growth, subject to modest uncertainty $\sigma_g^2$. By contrast, institutions hold persistent heterogeneous priors $\theta_i \in [\underline{\theta}, \overline{\theta}] \subset [0, 1)$ governing the persistence of valuation-multiple deviations:
+\begin{equation}
+  m_{t+1} - \bar{m}(r_f) \;\big|_{i}\; = \theta_i \big(m_t - \bar{m}(r_f)\big) + \eta_{t+1}, \qquad \eta_{t+1} \sim \mathcal{N}(0, \sigma_m^2),
+  \label{eq:multiple_belief}
+\end{equation}
+where $\theta_i$ has continuous CDF $F(\theta)$ and smooth density $f(\theta) > 0$ on $[\underline{\theta}, \overline{\theta}]$. Under strategist $i$'s true model, her unconstrained target multiple and log price target at $t$ are
+\begin{equation}
+  m_{i,t}^{\mathrm{true}} = \bar{m}(r_f) + \theta_i z_t = m_t - (1 - \theta_i) z_t, \qquad \hat{p}_{i,t}^{\mathrm{true}} = e_t + \bar{g}_t + m_{i,t}^{\mathrm{true}},
+  \label{eq:true_target}
+\end{equation}
+with audited GAAP discipline ensuring strictly tighter earnings than multiple ambiguity: $0 < \sigma_g < \sigma_m$.
+
+To establish econometric identification in finite strategist panels (H1), let observed log targets across survey waves $s \in \{t-2, t-1, t\}$ of size $N$ follow
+\begin{equation}
+  \ln T_{i,t-1} = c_{t-1} + \mu_i + \varepsilon_{i,t-1}, \qquad \ln T_{i,t} = c_t + (1 - \kappa_{\mathrm{conv}})\mu_i + \varepsilon_{i,t},
+  \label{eq:galton_dgp}
+\end{equation}
+where $c_s$ is a common market shift, $\mu_i \sim \mathcal{N}(0, \sigma_\mu^2)$ captures persistent institutional valuation stance, $\kappa_{\mathrm{conv}} \in [0, 1]$ captures genuine convergence, and $\varepsilon_{i,s} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_\varepsilon^2)$ is independent wave-specific survey noise. Define $y_{i,s} \equiv \ln T_{i,s} - c_s$, $\tilde{y}_{i,s} \equiv \ln T_{i,s} - \overline{\ln T}_s$, $\sigma_y \equiv \sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}$, and $\rho \equiv \sigma_\mu^2 / (\sigma_\mu^2 + \sigma_\varepsilon^2) \in (0, 1)$. Sorting forecasters into the $k = \lfloor qN \rfloor$ lowest and highest order statistics ($q = 1/4$ for quartiles) based on wave $t-1$ yields $Q_1(t-1)$ and $Q_4(t-1)$ and the naive log bear-capitulation spread
+\begin{equation}
+  BC_{\ln,t}^{\mathrm{naive}} \equiv \frac{1}{k}\sum_{i \in Q_1(t-1)} \Delta \ln T_{i,t} - \frac{1}{k}\sum_{i \in Q_4(t-1)} \Delta \ln T_{i,t}.
+  \label{eq:bc_naive}
+\end{equation}
+Define $BC_{\ln,t}^{\mathrm{IV}}$ by sorting instead on $y_{i,t-2}$ ($\varepsilon_{i,t-2} \perp (\varepsilon_{i,t-1}, \varepsilon_{i,t})$), and define the Empirical Bayes (EB) shrinkage estimator $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho})$ using $\Delta \ln T_{i,t}^{\mathrm{EB}}(\hat{\rho}) \equiv \Delta \ln T_{i,t} + (1 - \hat{\rho})\tilde{y}_{i,t-1}$. Let $Z_{(1)} \le \dots \le Z_{(N)}$ denote standard normal order statistics and $\Omega_N \equiv \frac{2}{k}\sum_{r=N-k+1}^{N} \mathbb{E}[Z_{(r)}] > 0$.
+
+\begin{proposition}[Galtonian Contamination and Unbiased Identification]
+\label{prop:galton}
+Under the homoskedastic forecast-wave process \eqref{eq:galton_dgp} with $\sigma_\varepsilon > 0$ ($\rho < 1$) and zero attrition:
+\begin{enumerate}
+  \item[(i)] \textbf{Finite-Sample and Asymptotic Galtonian Bias:} Under $H_0: \kappa_{\mathrm{conv}} = 0$, the naive quartile-sorted revision spread is strictly positively biased in every finite sample $N \ge 4$ and asymptotically as $N \to \infty$ with $k/N \to q$:
+  \begin{align}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] &= (1 - \rho)\,\sigma_y\,\Omega_N = \frac{\sigma_\varepsilon^2}{\sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}}\,\Omega_N > 0, \nonumber \\
+    \lim_{N \to \infty} \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] &= (1 - \rho)\,\sigma_y\,\frac{2\phi(\Phi^{-1}(1-q))}{q} > 0,
+    \label{eq:galton_bias}
+  \end{align}
+  strictly increasing in $\sigma_\varepsilon$, while cross-sectional variance remains invariant ($\mathrm{Var}(\ln T_{i,t}) = \mathrm{Var}(\ln T_{i,t-1}) = \sigma_y^2$). Genuine convergence ($\kappa_{\mathrm{conv}} \in (0, 1]$) requires strict dispersion contraction: $\mathrm{Var}(\ln T_{i,t})/\mathrm{Var}(\ln T_{i,t-1}) = 1 - \kappa_{\mathrm{conv}}(2 - \kappa_{\mathrm{conv}})\rho < 1$.
+  \item[(ii)] \textbf{Exact Unbiasedness and Power of $t-2$ IV and EB Estimators:} Both lagged-instrument sorting and exact EB shrinkage eliminate Galtonian bias identically in every finite sample $N$ under $H_0$, while preserving strictly positive power under genuine convergence $\kappa_{\mathrm{conv}} \in (0, 1]$:
+  \begin{align}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{IV}} \mid H_0\right] &= \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho) \mid H_0\right] = 0, \nonumber \\
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{IV}} \mid \kappa_{\mathrm{conv}}\right] &= \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho) \mid \kappa_{\mathrm{conv}}\right] = \kappa_{\mathrm{conv}}\,\rho\,\sigma_y\,\Omega_N > 0.
+    \label{eq:iv_eb_unbiased}
+  \end{align}
+  If $\hat{\rho}_P \xrightarrow{p} \rho$ across pooled survey waves ($P \to \infty$), $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho}_P)$ is asymptotically unbiased under $H_0$.
+  \item[(iii)] \textbf{Base-Level Convexity Distortion:} Arithmetic percentage changes $(T_{i,t} - T_{i,t-1})/T_{i,t-1} = \exp(\Delta \ln T_{i,t}) - 1$ introduce denominator convexity across quartiles, whereas exact log revisions \eqref{eq:log_identity} are scale-invariant and additively exact across EPS and P/E components.
+\end{enumerate}
+\end{proposition}
+
+Two empirical departures from Proposition~\ref{prop:galton} are first-order: bearish outliers often carry larger transient forecast noise than bulls (heteroskedasticity), and extreme bears periodically exit or are replaced by consensus strategists (passive attrition, as in the 2020 target suspensions and JPMorgan's 2024 strategist turnover). Corollary~\ref{cor:het_attrition} derives exact distortions and operational bounds under both departures.
+
+\begin{corollary}[Heteroskedastic Noise Over-Correction and Passive-Attrition Bounds]
+\label{cor:het_attrition}
+Consider departures from homoskedasticity and zero attrition under $H_0$ ($\kappa_{\mathrm{conv}} = 0$):
+\begin{enumerate}
+  \item[(a)] \textbf{Heteroskedastic Forecast Noise:} Suppose $\varepsilon_{i,s} \mid \mu_i \sim \mathcal{N}(0, \sigma_\varepsilon^2(\mu_i))$ independently across waves, with $\bar{\sigma}_\varepsilon^2 \equiv \mathbb{E}[\sigma_\varepsilon^2(\mu_i)]$ and $\rho_{\mathrm{pool}} = \sigma_\mu^2 / (\sigma_\mu^2 + \bar{\sigma}_\varepsilon^2)$. Letting $\Delta_1 \equiv \mathbb{E}[-y_{i,t-1} \mid Q_1]$, $\Delta_4 \equiv \mathbb{E}[y_{i,t-1} \mid Q_4]$, $\alpha_{Q_1} \equiv \mathbb{E}[-\varepsilon_{i,t-1} \mid Q_1]/\Delta_1$, and $\alpha_{Q_4} \equiv \mathbb{E}[\varepsilon_{i,t-1} \mid Q_4]/\Delta_4$, linear EB shrinkage exhibits exact bias
+  \begin{equation}
+    \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0\right] = \Delta_1\big(\alpha_{Q_1} - (1 - \rho_{\mathrm{pool}})\big) + \Delta_4\big(\alpha_{Q_4} - (1 - \rho_{\mathrm{pool}})\big).
+    \label{eq:het_eb_bias}
+  \end{equation}
+  When left-tail bears exhibit log-convex noise variance ($\sigma_\varepsilon^2(\mu) = \sigma_0^2 \exp(-2\gamma\mu/\sigma_\mu)$, $\gamma > 0$), Jensen's inequality inflates $\bar{\sigma}_\varepsilon^2 = \sigma_0^2 e^{2\gamma^2}$ and pushes $1 - \rho_{\mathrm{pool}}$ strictly above $\alpha_{Q_4}$, causing linear EB shrinkage to over-correct negatively ($\mathbb{E}[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0] < 0$). By contrast, $t-2$ IV sorting remains identically finite-sample unbiased under arbitrary $\sigma_\varepsilon^2(\mu_i)$: $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid H_0] = 0$.
+  \item[(b)] \textbf{Passive Bear Attrition and Operational Bounds:} Suppose the $m \in \{1, \dots, k\}$ most bearish institutions at $t-1$ exit between $t-1$ and $t$ (corresponding to passive exits $\theta_i < \theta_{\mathrm{exit}}$ in Proposition~\ref{prop:capitulation}):
+  \begin{itemize}
+    \item If exiting bears are replaced by consensus strategists ($\mu_i^{\mathrm{new}} = 0$), $LTS_t$ contracts mechanically and EB shrinkage absorbs an exact finite-sample replacement drift under zero active convergence:
+    \begin{equation}
+      \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB,repl}}(\rho) \mid H_0, m\right] = \rho\,\sigma_y\,\frac{1}{k}\sum_{r=N-m+1}^{N} \mathbb{E}[Z_{(r)}] > 0.
+      \label{eq:passive_repl_bias}
+    \end{equation}
+    \item If exiting bears are censored on wave-$t$ bearishness, $LTS_t$ compresses mechanically via lower-tail truncation and surviving bears exhibit positive truncated noise ($\mathbb{E}[\varepsilon_{i,t} \mid \mathrm{survive}, Q_1] > 0$).
+    \item To separate \emph{active} capitulation among continuing strategists from passive turnover, the \citet{lee2009} trimmed lower bound (trimming the $m$ highest revisions in $Q_1$) and the Last-Observation-Carried-Forward (LOCF) bound ($\Delta \ln \hat{M}_{r,t}^{\mathrm{LOCF}} = 0$) bound active convergence conservatively from below, while subtracting \eqref{eq:passive_repl_bias} de-biases identified replacements.
+  \end{itemize}
+\end{enumerate}
+\end{corollary}
+
+Corollary~\ref{cor:het_attrition} immediately illuminates two empirical patterns verified below: why linear EB shrinkage yields negative unconditional means in noisy Livingston implied multiples (heteroskedastic over-correction, where $t-2$ IV stays immune), and why a single passive bear replacement ($m = 1/16$, literally JPMorgan's 2024 strategist turnover) injects an exact $+1.413\text{ pp}$ drift into $BC_{\ln}^{\mathrm{EB}}$ via \eqref{eq:passive_repl_bias}---matching 2024's observed $BC_{\mathrm{EB}} = +1.42\text{ pp}$ and proving why active multiple decompositions among continuing strategists are indispensable.
+
+\subsection{Asymmetric Career Concerns and Endogenous Valuation Capitulation}
+\label{sec:theory_career}
+
+At date $t = 1$, following a rally with valuation stretch $z_1 > 0$, let $\Delta_e \equiv \hat{e}_{i,1} - (e_1 + \bar{g}_1)$ and $\Delta_m \equiv \hat{m}_{i,1} - m_{i,1}^{\mathrm{true}}$ denote strategist $i$'s discretionary deviations from her true earnings and multiple forecasts, so $\hat{p}_{i,1} = \hat{p}_{i,1}^{\mathrm{true}} + \Delta_e + \Delta_m$. Relative to $p_1^{\mathrm{bench}}$, her fundamental bearish gap is $D_i(z_1) \equiv p_1^{\mathrm{bench}} - \hat{p}_{i,1}^{\mathrm{true}} = (1 - \theta_i) z_1 > 0$. Building on \citet{scharfstein1990} and \citet{hong2000}, strategist $i$ trades off standardized ($z$-score) elastic-net credibility costs against an asymmetric one-sided career penalty for trailing a rising market, weighted by institutional career-concern intensity $\lambda_i \ge 0$:
+\begin{equation}
+  U_i(\Delta_e, \Delta_m) = -\frac{\Delta_e^2}{2\sigma_g^2} - \frac{\Delta_m^2}{2\sigma_m^2} - \kappa\!\left(\frac{|\Delta_e|}{\sigma_g} + \frac{|\Delta_m|}{\sigma_m}\right) - \frac{\lambda_i}{2\sigma_m^2}\Big[\max\!\big(0,\; (1 - \theta_i)z_1 - \Delta_e - \Delta_m\big)\Big]^2.
+  \label{eq:strategist_utility}
+\end{equation}
+Sell-side investment bank strategists face $\lambda_i = \lambda_I > 0$ (Livingston \texttt{Category I}), whereas tenured academic forecasters face $\lambda_i = \lambda_A \approx 0$ (Livingston \texttt{Category A}). If $U_i^*$ falls below her firm's termination/suspension floor $-\bar{L}$ ($\bar{L} > \kappa^2/(2\lambda_I)$), she exits passively. Define $w(\lambda_i) \equiv \frac{\lambda_i}{1 + \lambda_i} \in [0, 1)$, the pure valuation capitulation threshold $\Delta m^*$, the dual-capitulation threshold $\Delta m^{**}$, and the passive exit threshold $\Delta m_{\mathrm{exit}}^*$:
+\begin{align}
+  \Delta m^*(\lambda_i, \sigma_m) &\equiv \frac{\kappa \sigma_m}{\lambda_i}, \qquad
+  \Delta m^{**}(\lambda_i, \sigma_g, \sigma_m) \equiv \kappa \sigma_m\!\left[\frac{1 + \lambda_i}{\lambda_i}\frac{\sigma_m}{\sigma_g} - 1\right],
+  \label{eq:cap_thresholds} \\
+  \Delta m_{\mathrm{exit}}^*(\lambda_i) &\equiv \sigma_m\!\left[\sqrt{\frac{(2\bar{L} + \kappa^2)(1 + \lambda_i)}{\lambda_i}} - \kappa\right],
+  \label{eq:exit_threshold}
+\end{align}
+with aggregate onset threshold $z^*(\lambda_i) \equiv \Delta m^* / (1 - \underline{\theta})$ and marginal capitulation type $\theta^*(z_1, \lambda_i) \equiv 1 - \Delta m^* / z_1$. Let $LTS_1(\lambda) \equiv 1 - P_{10}(T_1)/P_{50}(T_1)$, $RTS_1(\lambda) \equiv P_{90}(T_1)/P_{50}(T_1) - 1$, and $VCI_1(\lambda) \equiv \overline{\Delta \ln \hat{M}}_{\mathcal{B},1} - \overline{\Delta \ln \hat{M}}_{\mathcal{O},1}$.
+
+\begin{proposition}[Asymmetric Career-Concern Valuation Capitulation]
+\label{prop:capitulation}
+Suppose $0 < \sigma_g < \sigma_m$ and $z_1 > 0$. For every strategist $i \in [0, 1]$ with $\lambda_i > 0$, problem \eqref{eq:strategist_utility} admits a unique closed-form optimum $(\Delta_e^*, \Delta_m^*)$ satisfying $\Delta m^* < \Delta m^{**}$:
+\begin{enumerate}
+  \item[(i)] \textbf{Three Capitulation Regimes and Multiple-Expansion Dominance:} Letting $D_i = (1-\theta_i)z_1$,
+  \begin{equation}
+    (\Delta_e^*,\, \Delta_m^*) =
+    \begin{cases}
+      (0,\; 0), & \text{if } D_i \le \Delta m^* \;\; (\theta_i \ge \theta^*), \\[4pt]
+      \!\left(0,\;\; w(\lambda_i)\big(D_i - \Delta m^*\big)\right), & \text{if } \Delta m^* < D_i \le \Delta m^{**}, \\[8pt]
+      \!\left(\sigma_g^2\!\left(\mu_i^* - \dfrac{\kappa}{\sigma_g}\right),\;\; \sigma_m^2\!\left(\mu_i^* - \dfrac{\kappa}{\sigma_m}\right)\right), & \text{if } D_i > \Delta m^{**},
+    \end{cases}
+    \label{eq:opt_revisions}
+  \end{equation}
+  where $\mu_i^* = \frac{\lambda_i[D_i + \kappa(\sigma_m + \sigma_g)]}{\sigma_m^2 + \lambda_i(\sigma_m^2 + \sigma_g^2)}$ in Regime~3. The pure valuation capitulation band $[\Delta m^*, \Delta m^{**}]$ has positive width strictly widening as accounting discipline tightens ($\partial(\Delta m^{**} - \Delta m^*)/\partial \sigma_g < 0$). Throughout $[\Delta m^*, \Delta m^{**}]$, capitulation operates $100\%$ via multiple expansion ($S_{\mathrm{PE}}^{\mathrm{cap}} = 1$); even for $D_i > \Delta m^{**}$, $S_{\mathrm{PE}}^{\mathrm{cap}} > \sigma_m^2/(\sigma_m^2 + \sigma_g^2) > 1/2$.
+  \item[(ii)] \textbf{Threshold Comparative Statics and Passive Exit:} $\partial \Delta m^*/\partial \lambda_i < 0$, $\partial \Delta m_{\mathrm{exit}}^*/\partial \lambda_i < 0$, and $\lim_{\lambda_i\to 0^+}\Delta m^* = +\infty$. Whenever $\bar{L} > \kappa^2/(2\lambda_I)$, $\Delta m_{\mathrm{exit}}^* > \Delta m^*$, so moderate bears ($\theta_{\mathrm{exit}} \le \theta_i < \theta^*$) actively capitulate via $\Delta \ln \hat{M}_{i,1} > 0$ while extreme bears ($\theta_i < \theta_{\mathrm{exit}}$) exit passively.
+  \item[(iii)] \textbf{Asymmetric Left-Tail Compression and Institutional DiD:} Reported targets $\hat{p}_{i,1}^*(\theta_i; \lambda_i)$ are strictly increasing in $\theta_i$, preserving quantile ranks. Whenever $z_1 > \Delta m^*/(1-\theta_{0.10})$, sell-side career concerns strictly compress $LTS_1$ ($\partial LTS_1/\partial \lambda_I < 0$) without compressing $RTS_1$ when $\theta_{0.50} \ge \theta^*$, yielding a sharp Livingston \texttt{Category I} versus \texttt{Category A} prediction: $VCI_1(\lambda_I) - VCI_1(\lambda_A) > 0$ and $LTS_1(\lambda_I) < LTS_1(\lambda_A)$. Conversely, earnings-driven rallies ($z_1 \le z^*(\lambda_I)$) leave $LTS_1$ intact with $\Delta \ln \hat{M}_{i,1} \le 0$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Two-Clientele Buy-Side Equilibrium, Limits to Arbitrage, and Order-Book Air Pockets}
+\label{sec:theory_fragility}
+
+A key empirical fact documented in Section~\ref{sec:ws_buyside} (and in \citealp{dahlquist2026}) is that during the 2024 rally, 90\% of reporting long-horizon buy-side asset managers refused sell-side multiple expansion, projecting negative annual P/E repricing ($-1.33\%$/yr). To reconcile sell-side capitulation with buy-side valuation discipline, we model two buy-side clienteles under limits to arbitrage \citep{miller1977,shleifer1997,hong2003}:
+\begin{enumerate}
+  \item \textbf{Benchmark-Tracking Allocators (Mass $\omega \in (0, 1)$):} Short-horizon active funds, retail-advised platforms, and career-constrained beta allocators \citep{chevalier1999} who condition valuation anchors on sell-side reports, $v_{i,1}^{\mathrm{trk}}(\lambda) \equiv \hat{p}_{i,1}^*(\theta_i; \lambda) - r_f$, facing short-sales constraints and exposure caps $x_{i,1}^{\mathrm{trk}} \in [0, \bar{x}]$ ($\bar{x} > 1$).
+  \item \textbf{Countercyclical Long-Horizon Institutions (Mass $1 - \omega$):} Large asset managers, pensions, and endowments \citep{dahlquist2026} anchored strictly to mean reversion ($\lambda_{\mathrm{buy}} = 0$, $v_{i,1}^{\mathrm{ctr}} = v_{i,1}^{\mathrm{trk}}(0)$) yet facing long-only institutional mandates / limits to arbitrage ($x_{i,1}^{\mathrm{ctr}} \in [0, \bar{x}]$; generalized to finite shorting limit $-s_{\max}$ in Remark~\ref{rem:arb_limit}).
+\end{enumerate}
+
+Maximizing mean-variance utility with risk-bearing slope $A \equiv \gamma \sigma_R^2 > 0$, individual demands are $x_{i,1}^{c}(p) = \min\!\big(\bar{x},\, \max(0,\, (v_{i,1}^{c} - p)/A)\big)$. Defining single-clientele demand $X(p; \tilde{\lambda}) \equiv \int_{\underline{\theta}}^{\overline{\theta}} x_1(\theta; p, \tilde{\lambda})\, f(\theta)\,d\theta$, aggregate buy-side clearing at date $t = 1^+$ satisfies
+\begin{equation}
+  X_1(p; \lambda, \omega) \equiv \omega\, X(p; \lambda) + (1 - \omega)\, X(p; 0) = 1.
+  \label{eq:two_clientele_clearing}
+\end{equation}
+Strict monotonicity partitions each clientele $c \in \{\mathrm{trk}, \mathrm{ctr}\}$ into sidelined bears ($\theta_i \le \theta_{\mathrm{in}}^{c}$, $x_i = 0$), interior buyers ($\theta_i \in (\theta_{\mathrm{in}}^{c}, \theta_{\mathrm{cap}}^{c})$), and capacity-capped bulls ($\theta_i \ge \theta_{\mathrm{cap}}^{c}$, $x_i = \bar{x}$). Denote tracking-bear dry powder by $S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega) \equiv \omega \bar{x} F(\theta_{\mathrm{in}}^{\mathrm{trk}})$, average countercyclical equity weight by $\bar{X}^{\mathrm{ctr}}(\lambda, \omega) \equiv X(p_1(\lambda, \omega); 0)$, and the \emph{Capitulation Air-Pocket Overhang} by $\mathcal{A}(\lambda, z_1; \omega) \equiv p_1(\lambda, \omega) - p_1(0) \ge 0$.
+
+At date $t = 2$, let $\tilde{\psi}(z_1) \equiv 1 + \psi(z_1)$ and $r_{\mathrm{trig}} \equiv \delta_{\mathrm{bull}} / \tilde{\psi}(z_1) > 0$ be the shock breaching the bull-trend cushion $\delta_{\mathrm{bull}} > 0$ (probability $p_{\mathrm{adv}} = 1 - \Phi(r_{\mathrm{trig}}/\sigma_r) \in (0, 1/2)$). When $\Delta r \le r_{\mathrm{trig}}$, the bull trend persists ($R_2 = (g_2 - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r$). When $\Delta r > r_{\mathrm{trig}}$ breaks the trend, ``sharing-the-blame'' extinguishes bull-market career bias \citep{scharfstein1990}: tracking allocators' artificial multiple inflation $\Delta_m^*$ unwinds abruptly onto $X_2(p) = X(p; 0)$, releasing excess supply $\Delta Q_{\mathrm{unwind}}(\lambda, \omega) \equiv \omega[X(p_1; \lambda) - X(p_1; 0)] > 0$. Define downward shock-absorption elasticity $\eta_-(\Delta Q; \lambda, \omega) \equiv \Delta Q / [p_1(\lambda, \omega) - p_2(\Delta Q; \lambda, \omega)]$.
+
+\begin{proposition}[Two-Clientele Support Depletion, Buy-Side Schism, and Left-Tail Fragility]
+\label{prop:fragility}
+Consider an interior $t = 1^+$ equilibrium with $\theta_{\mathrm{in}}^{\mathrm{trk}} < \theta^*(z_1, \lambda)$ whenever $z_1 > z^*(\lambda)$. For every tracking-capital share $\omega \in (0, 1]$:
+\begin{enumerate}
+  \item[(i)] \textbf{Air-Pocket Overhang, Tracking-Bear Depletion, and the Sell-Side vs.\ Buy-Side Schism:} Whenever $z_1 > z^*(\lambda)$, stronger sell-side career concerns strictly inflate $p_1(\lambda, \omega)$, strictly deplete tracking-clientele sidelined bears, and simultaneously induce countercyclical institutional managers to de-risk toward zero:
+  \begin{align}
+    \frac{\partial p_1(\lambda, \omega)}{\partial \lambda} &> 0, \qquad
+    \frac{\partial \mathcal{A}(\lambda, z_1; \omega)}{\partial \omega} > 0, \label{eq:evaporation_p1} \\
+    \frac{\partial \theta_{\mathrm{in}}^{\mathrm{trk}}}{\partial \lambda} &< 0 \;\;\implies\;\; \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \lambda} < 0, \qquad\text{while}\qquad
+    \frac{\partial \theta_{\mathrm{in}}^{\mathrm{ctr}}}{\partial \lambda} > 0 \;\;\implies\;\; \frac{\partial \bar{X}^{\mathrm{ctr}}(\lambda, \omega)}{\partial \lambda} < 0.
+    \label{eq:schism}
+  \end{align}
+  At $\omega = 0$ or $z_1 \le z^*(\lambda)$, $\mathcal{A}(\lambda, z_1; \omega) = 0$ identically.
+  \item[(ii)] \textbf{Order-Book Air Pocket and Elasticity Collapse:} Upon $\Delta r > r_{\mathrm{trig}}$, unwinding opens excess supply $\Delta Q_{\mathrm{unwind}} > 0$. For every incremental selling shock $\Delta Q > 0$, $\eta_-(\Delta Q; \lambda, \omega) = \Delta Q / [\mathcal{A}(\lambda, z_1; \omega) + \Delta p_0(\Delta Q)]$ declines strictly in $\lambda$ and $\omega$, with $\lim_{\Delta Q\to 0^+}\eta_- = 0$ iff $z_1 > z^*(\lambda)$ and $\omega > 0$.
+  \item[(iii)] \textbf{CAPE-Conditional Quantile Losses and Exact Negative Skewness:} In Regime~II ($g \gg g^*, \sigma_{g,2} \to 0$) with $c \equiv r_{\mathrm{trig}}/\sigma_r > 0$, for every left-tail quantile $\tau < p_{\mathrm{adv}}$ (in particular $\tau \in \{0.05, 0.10\}$):
+  \begin{align}
+    \mathcal{Q}_\tau(R_2 \mid \mathcal{F}_1) &= (g - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r_{1-\tau} - \mathcal{A}(\lambda, z_1; \omega)\cdot \mathbb{I}\{z_1 > z^*(\lambda)\}, \qquad
+    \frac{\partial \mathcal{Q}_\tau}{\partial VCI_1}\Big|_{z_1 > z^*} < 0,
+    \label{eq:quantile_lp_theory}
+  \end{align}
+  while upper-tail quantiles $\mathcal{Q}_{1-\tau}$ are invariant to $\lambda$. Both Kelley skewness and the exact third central moment turn strictly negative (and vanish when $\lambda = 0$, $\omega = 0$, or $z_1 \le z^*(\lambda)$):
+  \begin{align}
+    \mathrm{Skew}_{\mathrm{Kelley}}(\tau) &= -\frac{\mathcal{A}}{2\tilde{\psi}(z_1)\Delta r_{1-\tau} + \mathcal{A}} < 0, \label{eq:kelley_skew} \\
+    \mu_3(R_2 \mid \mathcal{F}_1) &= -3\big(\tilde{\psi}(z_1)\sigma_r\big)^2 \mathcal{A}\, c\phi(c) - 3\tilde{\psi}(z_1)\sigma_r \mathcal{A}^2 (1 - 2p_{\mathrm{adv}})\phi(c) \nonumber \\
+    &\quad - \mathcal{A}^3 p_{\mathrm{adv}}(1 - p_{\mathrm{adv}})(1 - 2p_{\mathrm{adv}}) < 0,
+    \label{eq:mu3_exact}
+  \end{align}
+  and downside semi-variance strictly exceeds upside semi-variance.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Micro-Founded Redemption Cascade and the Fundamental Cash-Flow Buffer}
+\label{sec:theory_buffer}
+
+To explain why post-capitulation air pockets sometimes stabilize at $-11\%$ to $-19\%$ yet occasionally cascade into $-35\%$ to $-55\%$ secular crashes, we incorporate endogenous risk-budget redemptions and forced de-leveraging \citep{shleifer1997,brunnermeier2009}. Following $\Delta r > r_{\mathrm{trig}}$, multi-year valuation-overhang pressure relative to persistent realized earnings growth $\phi_g g_2$ is $Z_2 \equiv z_1 + \mathcal{A}(\lambda, z_1; \omega) + \psi(z_1)\Delta r - \phi_g g_2$. Leveraged active funds $j \in [0, 1]$ face heterogeneous VaR/redemption thresholds $\tilde{Z}_j \sim \mathcal{N}\!\big(\bar{Z}(S_{\mathrm{bear}}^{\mathrm{trk}}),\, \sigma_Z^2\big)$ whose mean absorption cushion rises in sidelined tracking-bear dry powder: $\bar{Z}(S_{\mathrm{bear}}^{\mathrm{trk}}) \equiv \bar{Z}_0 + \beta_L S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)$ ($\beta_L > 0$). Funds breaching $Z_2 > \tilde{Z}_j$ liquidate leveraged holdings, releasing forced supply $\Delta Q_{\mathrm{fire}} = \bar{Q}_{\mathrm{fire}}(\lambda, \omega)\,\Phi\big((Z_2 - \bar{Z})/\sigma_Z\big)$ where $\bar{Q}_{\mathrm{fire}} \equiv q_0 + \xi\Delta Q_{\mathrm{unwind}}$. Clearing the deep book yields crash scale $\mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega) \equiv \bar{\theta}_1 z_1 + \bar{Q}_{\mathrm{fire}}/\eta_{\mathrm{deep}} > 0$ and smooth equilibrium return:
+\begin{equation}
+  R_2(\Delta r, g_2) = (g_2 - \bar{g}_1) - \tilde{\psi}(z_1)\Delta r - \mathbb{I}\{\Delta r > r_{\mathrm{trig}}\}\!\left[\mathcal{A}(\lambda, z_1; \omega) + \mathcal{C}_{\mathrm{fire}}(z_1, \lambda, \omega)\,\Phi\!\left(\frac{\phi_g(g^* - g_2)}{\sigma_Z}\right)\right].
+  \label{eq:smooth_crash_return}
+\end{equation}
+Setting $Z_2 = \bar{Z}(S_{\mathrm{bear}}^{\mathrm{trk}})$ defines the \textbf{Critical Cash-Flow Buffer Threshold}:
+\begin{align}
+  g^*\!\big(\mathrm{CAPE}_1, VCI_1, LTS_1, r_f, \Delta r; \omega\big)
+  &\equiv \frac{1}{\phi_g}\Bigg[\ln\!\left(\frac{\mathrm{CAPE}_1}{\exp(\bar{m}_0 - \psi_0 r_f)}\right) + \mathcal{A}(\lambda, z_1; \omega) \nonumber \\
+  &\qquad\quad + \psi(z_1)\Delta r - \Big(\bar{Z}_0 + \beta_L S_{\mathrm{bear}}^{\mathrm{trk}}(\lambda, \omega)\Big)\Bigg],
+  \label{eq:g_star}
+\end{align}
+paired with the valuation-discipline frontier $g_{\mathrm{benign}} \equiv z_1 - z^*(\lambda)$, above which organic earnings expansion compresses multiples below $z^*(\lambda)$ and prevents multiple chasing.
+
+\begin{proposition}[The Fundamental Cash-Flow Buffer and the Fragility Cliff]
+\label{prop:buffer}
+Under the redemption cascade \eqref{eq:smooth_crash_return} with $\omega \in (0, 1]$ and $\Delta r > r_{\mathrm{trig}}$:
+\begin{enumerate}
+  \item[(i)] \textbf{Exact Comparative Statics of $g^*$:} Throughout the high-CAPE capitulation region ($z_1 > z^*(\lambda)$),
+  \begin{align}
+    \frac{\partial g^*}{\partial \ln \mathrm{CAPE}_1} &> \frac{1}{\phi_g} > 0, \qquad
+    \frac{\partial g^*}{\partial r_f} > \frac{\psi_0}{\phi_g} > 0, \qquad
+    \frac{\partial g^*}{\partial \Delta r} = \frac{\psi(z_1)}{\phi_g} > 0, \nonumber \\
+    \frac{\partial g^*}{\partial VCI_1} &> 0, \qquad
+    \frac{\partial g^*}{\partial LTS_1} < 0, \qquad
+    \frac{\partial g^*}{\partial \omega} > 0 \iff \frac{\partial \mathcal{A}}{\partial \omega} > \beta_L \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \omega}.
+    \label{eq:g_star_cs}
+  \end{align}
+  Higher risk-free rates raise $g^*$ by strictly more than the direct duration term $\psi_0/\phi_g$ because higher $r_f$ enlarges $z_1$, lengthening duration $\psi(z_1)$, amplifying $\mathcal{A}$, and depleting $S_{\mathrm{bear}}^{\mathrm{trk}}$. Because $\omega$ raises both overhang $\mathcal{A}$ and tracking-bear mass $S_{\mathrm{bear}}^{\mathrm{trk}}$, $g^*(\omega)$ is hump-shaped in $\omega$ (peaking at intermediate tracking shares).
+  \item[(ii)] \textbf{Three-Regime Equilibrium Classification:} The $(\mathrm{CAPE}_1, g)$ plane partitions into \emph{Regime~I (Benign Fundamental Expansion:} $g \ge \max\{g^*, g_{\mathrm{benign}}\}$ or $\mathrm{CAPE}_1 \le \mathrm{CAPE}^*$), \emph{Regime~II (Post-Capitulation Air-Pocket and Earnings Tug-of-War:} $\mathrm{CAPE}_1 > \mathrm{CAPE}^*$ and $g^* \le g < g_{\mathrm{benign}}$, producing $-11\%$ to $-19\%$ air pockets buffered by strong earnings), and \emph{Regime~III (Forced De-Leveraging / Structural Crash:} $g < g^*$, where $\Phi \to 1$ unleashes $-\mathcal{C}_{\mathrm{fire}}$).
+  \item[(iii)] \textbf{The Fragility Cliff:} Across the upper neighborhood $g \ge g^*$, the conditional 5th-percentile return satisfies
+  \begin{equation}
+    \frac{\partial^2 \mathcal{Q}_{0.05}(R_2 \mid \mathcal{F}_1)}{\partial g \, \partial VCI_1} > 0,
+    \label{eq:fragility_cliff}
+  \end{equation}
+  meaning an earnings deceleration shock ($dg < 0$) inflicts a strictly steeper left-tail redemption cascade when sell-side valuation capitulation is elevated.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Realistic Numerical Calibration and Unified Empirical Phase Mapping}
+\label{sec:theory_calibration}
+
+We verify Propositions~\ref{prop:galton}--\ref{prop:buffer} and Corollary~\ref{cor:het_attrition} numerically in \texttt{code/02\_structural\_model.py} under an economically realistic calibration: $\theta_i \sim \mathrm{Uniform}[0.05, 0.80]$, $r_f = 4.0\%$, $\overline{\mathrm{CAPE}}(4\%) = 21.5$, $\psi_0 = 6.5$, $\alpha_\psi = 0.40$, $\rho_g = 0.50$ ($\phi_g = 2.0$), $\sigma_g = 6.5\%$, $\sigma_m = 16.0\%$, $\kappa = 1.35$, $\lambda_I = 1.50$ ($w = 60.0\%$) vs.\ $\lambda_A = 0$, $\bar{L} = 3.5$, two-clientele tracking share $\omega = 0.65$, $A = 0.030$, $\bar{x} = 1.75$, $\bar{g}_1 = 8.0\%$, $\delta_{\mathrm{bull}} = 3.6\%$, $\sigma_r = 60\text{ bps}$, $\sigma_{g,2} = 4.0\%$, $\sigma_Z = 6.0\%$, $\bar{Z}_0 = 0.51$, $\beta_L = 0.28$, $q_0 = 0.42$, $\xi = 0.35$, and $\eta_{\mathrm{deep}} = 1.60$. Active multiple capitulation activates at $\Delta m^* = 14.4\%$ ($\mathrm{CAPE}^* = 25.02$), passive bear exit occurs at $\Delta m_{\mathrm{exit}}^* = 39.8\%$, and dual EPS+P/E capitulation begins at $\Delta m^{**} = 67.0\%$ (keeping standard bull rallies 100\% P/E-driven while rendering Regime~3 non-vacuous at extreme bubble peaks, e.g., 97.8\% P/E share at $z_1 = 0.80$). Table~\ref{tab:structural_calibration} summarizes the exact numerical verifications, and Figure~\ref{fig:structural_model} illustrates all three equilibrium panels, mapping Panel~C onto a single unified real-time earnings series (Shiller trailing 12-month nominal log S\&P 500 earnings growth) to prevent cross-metric conflation.
+
+\begin{table}[t!]
+  \centering
+  \caption{Calibrated Structural Equilibrium Verification (Propositions~\ref{prop:galton}--\ref{prop:buffer} and Corollary~\ref{cor:het_attrition})}
+  \label{tab:structural_calibration}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{adjustbox_wrapper}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Equilibrium Object / Theoretical Prediction & Academic ($\lambda_A = 0$) & Sell-Side ($\lambda_I = 1.5$) & Verified Relation \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel A: Galtonian Bias, Heteroskedasticity, \& Passive Attrition ($N=16$, $\sigma_\mu=4\%$, $\sigma_\varepsilon=3\%$, 50k MC trials)}} \\
+    Homoskedastic $H_0$: Naive $BC_{\ln}$ (Exact / MC) vs.\ IV / EB & \multicolumn{2}{c}{$+4.324\text{ pp}$ / $+4.327\text{ pp}$ vs.\ $+0.010$ / $+0.000\text{ pp}$} & Prop.~\ref{prop:galton}(i)--(ii) \\
+    Heteroskedastic $H_0$ ($\gamma=0.60$): Linear EB vs.\ $t-2$ IV & \multicolumn{2}{c}{$-0.668\text{ pp}$ (Exact: $-0.694$) vs.\ $+0.020\text{ pp}$} & Cor.~\ref{cor:het_attrition}(a) ($<0$ / $=0$) \\
+    Passive Replacement ($m=1/16$): Exact Leakage / MC / Lee LB & \multicolumn{2}{c}{$+1.413\text{ pp}$ / $+1.415\text{ pp}$ / $-0.279\text{ pp}$} & Cor.~\ref{cor:het_attrition}(b) ($>0$) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel B: Realistic Strategist Capitulation ($\kappa=1.35$, $z_1 = 0.56$, $\mathrm{CAPE}_1 = 37.64 > \mathrm{CAPE}^* = 25.02$)}} \\
+    Thresholds ($\Delta m^*$, $\Delta m^{**}$, $\Delta m_{\mathrm{exit}}^*$) & $\infty,\; \infty,\; \infty$ & $14.4\%,\; 67.0\%,\; 39.8\%$ & Prop.~\ref{prop:capitulation}(i)--(ii) \\
+    Left-Tail Spread $LTS_1$ / $\mathrm{IQR}/\mathrm{Med}$ & $15.46\%$ / $21.04\%$ & $6.50\%$ / $8.40\%$ & Prop.~\ref{prop:capitulation}(iii) ($\downarrow$) \\
+    $VCI_{\mathrm{DiD}}$ / P/E Share ($\mathrm{CAPE}\;37.6$ vs.\ extreme $z=0.80$) & $0.00\text{ pp}$ / --- & $+18.61\text{ pp}$ / $100\%$ ($97.8\%$) & Prop.~\ref{prop:capitulation}(i),(iii) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel C: Two-Clientele Buy-Side ($\omega = 0.65$ Tracking / $0.35$ Countercyclical, $z_1 = 0.56$, $g = +22\%$)}} \\
+    Tracking Sidelined $F_{\mathrm{in}}^{\mathrm{trk}}$ vs.\ Countercyclical $F_{\mathrm{in}}^{\mathrm{ctr}}$ & $36.61\%$ / $36.61\%$ & $14.07\%$ ($\downarrow$) / $61.06\%$ ($\uparrow$) & Prop.~\ref{prop:fragility}(i) (Schism) \\
+    Countercyclical Holding $\bar{X}^{\mathrm{ctr}}$ / Overhang $\mathcal{A}(\lambda;\omega)$ & $1.000$ / $0.00\%$ & $0.572$ ($\downarrow$) / $+10.27\%$ & Prop.~\ref{prop:fragility}(i) \\
+    Overhang Monotonicity $\mathcal{A}$ ($\omega \in \{0, 0.35, 0.65, 1\}$) & --- & $0.00\%$ / $7.13\%$ / $10.27\%$ / $12.48\%$ & Prop.~\ref{prop:fragility}(i) ($\uparrow$ in $\omega$) \\
+    Elasticity $\eta_-(5\%)$ / $\mathcal{Q}_{0.05}$ / Kelley / 3rd Skew & $4.167$ / $+2.98\%$ / $0.00$ / $0.00$ & $0.436$ / $-7.09\%$ / $-0.29$ / $-0.70$ & Prop.~\ref{prop:fragility}(ii)--(iii) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Panel D: Micro-Founded Redemption Cascade \& Cash-Flow Buffer ($\phi_g = 2.0$, $\Delta r_{0.95} = 99\text{ bps}$)}} \\
+    Required Buffer $g^*$ at $\mathrm{CAPE} = 37.64$ / $\partial g^*/\partial r_f$ & $+0.60\%$ / $+3.25$ & $+9.32\%$ ($+8.7\text{ pp}$) / $+4.23$ & Prop.~\ref{prop:buffer}(i) ($\uparrow$) \\
+    Fragility Cliff $\partial^2 \mathcal{Q}_{0.05}/\partial g\,\partial VCI$ ($g = g^* + 3\text{ pp}$) & --- & $+43.84$ & Prop.~\ref{prop:buffer}(iii) ($>0$) \\
+    Nov 27, 2026 ($\mathrm{CAPE}\;37.7$, $g^*=+9.4\%$): Shiller / NIPA / $-5\%$ & --- & Log $\mathcal{Q}_{0.05}$: $-6.3\%$ / $-15.3\%$ / $-88.0\%$ ($-58.5\%$ simple) & Prop.~\ref{prop:buffer}(ii)--(iii) \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox_wrapper}
+\end{table}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig1_structural_model.pdf}
+  \caption{\textbf{Equilibrium Valuation Capitulation, Two-Clientele Air Pockets, and the Fundamental Cash-Flow Buffer.} \emph{Panel A} plots optimal discretionary multiple revisions $\Delta_m^*(\theta_i)$ ($\kappa = 1.35$, $\Delta m^* = 14.4\%$, $\Delta m^{**} = 67\%$), contrasting sell-side strategists ($\lambda_I = 1.5$) with academic forecasters ($\lambda_A = 0$) at $\mathrm{CAPE} = 37.6$. \emph{Panel B} displays two-clientele buy-side demand $X(p; \omega = 0.65)$ alongside 35\% short-sales-constrained countercyclical managers, contrasting intact support ($-5.4\%$) with the post-capitulation air pocket ($-15.6\%$) and negatively skewed return density (inset). \emph{Panel C} maps the exact three-regime phase diagram onto one unified real-time earnings series (Shiller trailing 12M nominal log S\&P 500 earnings growth) paired with exact Shiller CAPE across 2000--2026.}
+  \label{fig:structural_model}
+\end{figure}
+
+% ==============================================================================
+% SECTION 3: DATA ARCHITECTURE AND ARCHIVAL GOVERNANCE
+% ==============================================================================
+\section{Data Architecture, Archival Governance, and Institutional Measures}
+\label{sec:data}
+
+To overcome the small-sample limitations of named brokerage surveys while preserving institutional granularity, we assemble a seven-layer empirical archive spanning 1871 through Friday, November 27, 2026, governed by strict \emph{zero-fabrication}, \emph{zero-imputation}, and \emph{zero-look-ahead} protocols (logged with exact URLs and SHA-256 hashes in \texttt{data/DATA\_AUDIT.md}):
+
+\begin{enumerate}
+  \item \textbf{Philadelphia Fed Livingston Survey Microdata (1952:H1--2026:H1):} We splice the historical pre-1990 individual database (\texttt{SPI\_Raw.xls}, 77 waves through June 1990) seamlessly with the modern database (\texttt{individualdata.xlsx}, \texttt{SPIF} sheet, 72 waves from December 1990 through June 2026) with zero overlapping conflict, yielding 149 consecutive semiannual waves and 6,834 forecaster-wave records (4,451 valid 12-month and 4,469 valid 6-month stock index forecasts). Forecaster IDs match 1-to-1 across pre- and post-1990 files, producing 2,604 forecaster-wave pairs combining 12-month equity index forecasts with simultaneous 12-month corporate profits after tax (\texttt{CPAT}) forecasts across 111 waves (1971:H1--2026:H1), alongside real/nominal GDP, CPI, and 10-year Treasury yield forecasts. Three official structural breaks---June 1957 (index rebase), June 1990 (S\&P Industrials to S\&P 500), and June 2006 (\texttt{CPAT} IVA/CCAdj definition shift)---are flagged and excluded from cross-wave level revisions. Screening all forecasts caught exactly two keypunch typos (\texttt{2009-12 ID=513} 10$\times$ trailing-zero error; \texttt{1969-06 ID=134} punch-card error), which are transparently flagged and nulled. Across all 72 post-1990 waves, our computed cross-sectional dispersion correlates at $r = 0.9798$ with the official Philadelphia Fed \texttt{Dispersion3.xlsx} series. Industry affiliation codes cleanly isolate Investment Banking (\texttt{Category I}, $N=753$) from Tenured Academic economists (\texttt{Category A}, $N=970$), with post-June 1981 waves tracking career switches accurately \citep{philfed2026}.
+  \item \textbf{Robert Shiller Long-Term U.S.\ Valuation and Earnings Series (1871:01--2026:11):} Acquired live from \texttt{shillerdata.com} (1,871 monthly observations through November 2026), providing monthly S\&P Composite prices, trailing reported earnings ($E$), dividends, CPI, 10-year Treasury yields (\texttt{GS10}), Shiller CAPE, Total-Return CAPE, and Excess CAPE Yield (ECY). All expanding percentiles are computed strictly over valid post-1881 observations (avoiding leading-null denominator distortion): CAPE peaked at 41.09 in August 2026, stood at 40.12 in October 2026 (98.52nd percentile since 1881; $\mathrm{ECY} = 0.80\%$), stood at 39.37 in the November 12 published row ($\mathrm{ECY} = 1.13\%$), and implied a mark-to-market CAPE of 37.71 at the November 27 close (7,297.49). Crucially, Shiller trailing earnings $E$ surged $+25.3\%$ over nine months from 235.81 (Dec 2025) to 295.52 (Sep 2026; $+22.8\%$ 12M nominal log growth, $+19.0\%$ real log / $+20.9\%$ simple).
+  \item \textbf{Daily Market, Volatility, Breadth, Rates, and Credit Data (1927--Nov 27, 2026):} 24,845 trading days of daily S\&P 500 closes (\texttt{\^{}GSPC}) merged with \texttt{\^{}VIX}, \texttt{\^{}VVIX}, \texttt{\^{}SKEW}, CBOE S\&P 500 Dispersion (\texttt{\^{}DSPX}), \texttt{\^{}TNX}, equal-weight vs.\ cap-weight breadth (\texttt{RSP/SPY}), tech concentration (\texttt{NDX/SPX}), and 19 FRED macro/credit series. Because public FRED CSVs restrict ICE BofA High-Yield OAS (\texttt{BAMLH0A0HYM2}) to a rolling 3-year window (Nov 2023--Nov 26, 2026), long-horizon regressions use 100\%-complete Moody's \texttt{BAA--AAA} credit spreads (1919--2026) and \texttt{GS10--TB3MS} term spreads (1934--2026), while live 2024--2026 forensics track daily HY OAS directly.
+  \item \textbf{CFTC Traders in Financial Futures (TFF) Weekly Positioning (2006--Nov 17, 2026):} 1,067 consecutive weekly observations of E-mini S\&P 500 (\texttt{13874A}) and Consolidated (\texttt{13874+}, $r = 0.9895$) Asset Manager, Leveraged Money, and Dealer net positioning as a percentage of open interest via the CFTC Socrata API \citep{cftc2026}.
+  \item \textbf{Dahlquist \& Ibert (2026) Institutional Expectations Archive (1997--2024):} Public Mendeley Data v2 archive (SHA-256 verified, \citealp{dahlquist2025data}), providing 606 institution-year 10-year U.S.\ equity return expectations and 170 exact return decompositions across 29 major asset managers/consultants separating real earnings growth, income, inflation, and expected annual P/E repricing.
+  \item \textbf{Verified Wall Street Strategist Archival Panel (2008, 2019--2026):} Named institutional S\&P 500 price targets, dollar EPS estimates, and implied P/E ratios compiled from the December 2007 \emph{Barron's} survey (12 banks), matched CNBC/PSPRS institutional packets (2019--2022, 13--16 firms/wave, \citealp{psprs2019}), and 2024--2026 equity strategy research and press roundups \citep{kostin2024,fox2024,subramanian2025,campbell2025,ehsan2026,butters2026}. Zero imputation is enforced: 2024 contains $N_{\mathrm{eps}}=9$ strictly cited EPS pairs (8 excluding Morgan Stanley's horizon roll), 2026 contains $N=9$ strict target pairs ($N_{\mathrm{eps}}=0$), and 2020 reports both active ($N=13$) and LOCF ($N=16$) attrition bounds for three suspending brokerages.
+  \item \textbf{Strictly Causal Master Semiannual Panel (1952:H1--2026:H1):} Aligns every Livingston survey release strictly with contemporaneous real-time valuation, trailing return, realized volatility, rate/credit controls, and 1-quarter publication-lagged NIPA corporate profits (\texttt{CPATAX}). Forward 6-month and 12-month log total returns and exact daily peak-to-trough maximum drawdowns are computed strictly over $(t_{\mathrm{end}}, t_{\mathrm{end}}+h]$, yielding 148 complete 6M waves (through 2025:H2) and 147 complete 12M waves (through 2025:H1; incidence of $\ge 10\%$, $\ge 15\%$, and $\ge 20\%$ daily drawdowns is 58.5\%, 32.7\%, and 17.0\%).
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 4: IDENTIFICATION, DECOMPOSITION, AND CAREER CONCERNS
+% ==============================================================================
+\section{Empirical Identification: Galton's Fallacy, Valuation Decomposition, and Career Concerns}
+\label{sec:ident_careers}
+
+\subsection{Testing H1: Eliminating Galtonian Bias in Simulation and 74 Years of Data}
+\label{sec:galton_empirical}
+
+Table~\ref{tab:galton} and Figure~\ref{fig:galton_history}A establish the empirical severity of Proposition~\ref{prop:galton} and Corollary~\ref{cor:het_attrition}. In 20,000-trial Monte Carlo simulations under zero true convergence ($\sigma_y = 5\%$, Panel~A), naive initial-quartile sorting at strategist-survey dimensions ($N = 16, \rho = 0.64$) generates a $+4.34\text{ pp}$ spurious capitulation bias (analytical exact finite-sample expectation $+4.324\text{ pp}$), yields positive readings in 93.8\% of samples, and triggers a 26.1\% two-sided (39.3\% one-sided) false-positive rate at the 5\% significance level. As cross-sectional noise increases ($\rho = 0.30$) or survey breadth expands ($N = 50$), naive Type-I error explodes to 98.1\% (100.0\% positive readings). Across all nine design cells, both $t-2$ lagged-rank sorting ($BC_{\ln}^{\mathrm{IV}}$) and Empirical Bayes shrinkage ($BC_{\ln}^{\mathrm{EB}}$) drive bias to $0.00\text{ pp}$ and restore exact 4.9\%--5.2\% nominal size, with EB shrinkage strictly dominating IV on RMSE in every cell (e.g., $2.71$ vs.\ $2.98\text{ pp}$ at $N=16, \rho=0.64$).
+
+\includeautofittable{../output/tables/table1_galton_mc_and_livingston.tex}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig2_galton_and_livingston_history.pdf}
+  \caption{\textbf{Galtonian Mean-Reversion Bias and 74-Year Co-Evolution of Left-Tail Bear Dispersion and Valuations.} \emph{Panel A} contrasts naive bottom-minus-top quartile log revisions against $t-2$ lagged-rank IV and strictly causal Empirical Bayes shrinkage in calibrated Monte Carlo ($H_0$) and across 145 semiannual Livingston waves (1952--2026). \emph{Panel B} plots the 74-year trajectory of Livingston Left-Tail Spread ($LTS_t$, left axis) against Shiller CAPE (right axis) with NBER recessions shaded, highlighting the 2000 dot-com peak and late-2026 valuation stretch alongside Wall Street's compressed 2026 $LTS = 3.07\%$.}
+  \label{fig:galton_history}
+\end{figure}
+
+Panel~B of Table~\ref{tab:galton} verifies this bias in 74 years of live Livingston Survey microdata (145 clean semiannual waves, 1952:H2--2026:H1). Naive fixed-target bottom-minus-top log revisions average $+12.01\text{ pp}$ ($t_{\mathrm{HAC}} = 16.82$, 97.2\% positive), and constant-horizon 12-month naive revisions average $+9.14\text{ pp}$ ($t_{\mathrm{HAC}} = 15.46$, 93.8\% positive). Strictly causal real-time EB shrinkage eliminates the spurious mean completely: $-0.38\text{ pp}$ ($p = 0.204$, 50.3\% positive) for fixed targets and $+0.14\text{ pp}$ ($p = 0.719$, 49.7\% positive) for constant-12M targets. In forecaster-level panel regressions with wave fixed effects and two-way clustered standard errors (Panel~C, $N=2{,}786$, first-stage $F = 163.0$), instrumenting $y_{i,t-1}$ with $y_{i,t-2}$ collapses the constant-12M reversion slope by 71\% (from OLS $-0.5431$ to 2SLS $-0.1567$, $p = 0.0096$) and renders implied P/E reversion statistically insignificant ($-0.8142 \to -0.3405$, $p = 0.1224$). Meanwhile, the fixed-target 2SLS slope remains $-0.5069$ solely because horizon shrinkage from 12 months to 6 months mechanically contracts dispersion ($\mathrm{SD}_{6\mathrm{M}}/\mathrm{SD}_{12\mathrm{M}} = 0.762$). Finally, Livingston's implied valuation capitulation index confirms Corollary~\ref{cor:het_attrition}(a) directly: naive $VCI$ averages $+8.44\text{ pp}$ (85.6\% positive), heteroskedastic linear EB over-corrects slightly to $-2.81\text{ pp}$, and heteroskedasticity-immune $t-2$ IV settles near zero ($+1.48\text{ pp}$).
+
+\subsection{Testing H2: Wall Street Valuation Decomposition and the 2024 Buy-Side Schism}
+\label{sec:ws_buyside}
+
+Table~\ref{tab:ws_buyside} contrasts verified Wall Street sell-side cohorts (Panel~A) against long-horizon buy-side capital market assumptions from \citet{dahlquist2026} (Panel~B), visualized in Figure~\ref{fig:decomp_careers}A (individual named strategist decompositions appear in Appendix Table~\ref{tab:ws_cases}). First, Panel~A illustrates why H1 requires pairing EB-adjusted revisions with dispersion contraction: during the 2020 pandemic shock and 2022 rate-hike bear market, naive $BC_{\ln}^{\mathrm{naive}}$ jumped to $+7.04\text{ pp}$ and $+3.84\text{ pp}$ not from bullish convergence, but because prior bulls slashed targets while cross-sectional dispersion $\mathrm{IQR}/\mathrm{Med}$ \emph{exploded} ($4.13\% \to 9.85\%$, or $7.96\%$ under $N=16$ LOCF bounds, in 2020; $6.44\% \to 11.92\%$ in 2022). Genuine consensus compression occurred only in 2019 ($3.39\% \to 2.54\%$), 2024--early 2025 ($9.69\% \to 5.80\%$, tightening to $2.77\%$ across 11 major banks by December 2024), and 2026 ($5.33\% \to 2.51\%$).
+
+\includeautofittable{../output/tables/table2_ws_cohorts_and_buyside.tex}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig3_valuation_decomp_and_careers.pdf}
+  \caption{\textbf{Wall Street Valuation Decomposition, Buy-Side Discipline, and 74-Year Livingston Career Concerns.} \emph{Panel A} contrasts Wall Street sell-side log EPS and P/E revisions against contemporaneous buy-side institutional expected P/E repricing from \citet{dahlquist2026}: both sides compressed multiples in 2021, whereas 2024 saw aggressive sell-side multiple expansion ($+7.62\%$ cohort, $+14.18\%$ named capitulators) opposed by 90\% of buy-side institutions ($-1.33\%$/yr). \emph{Panel B} displays 74-year Livingston dispersion during High-CAPE rallies versus normal regimes for Investment Bankers (\texttt{I}) versus Tenured Academics (\texttt{A}).}
+  \label{fig:decomp_careers}
+\end{figure}
+
+Second, comparing the 2021 earnings boom against the 2024 AI-led rally provides a textbook test of H2. In 2021 ($N=14$), strategists raised log EPS by $+14.17\%$ while enforcing countercyclical valuation discipline via $-5.53\%$ multiple compression (Wilcoxon $p = 0.0029$); Morgan Stanley lifted 2021 EPS from \$175 to \$205 ($+15.82\%$) while cutting implied P/E from 22.29 to 19.51 ($-13.32\%$), widening market-wide $LTS$ from $4.84\%$ to $13.04\%$. Conversely, across the $N=9$ strictly cited 2024 EPS pairs, mean $\Delta\ln\mathrm{EPS}$ was just $+3.33\%$ (Welch $t = -5.27$, $p = 5.2\times 10^{-5}$ vs.\ 2021), whereas implied P/E surged $+7.62\%$ (Wilcoxon $p = 0.0078$; $+13.15\text{ pp}$ shift vs.\ 2021, Welch $p = 2.7\times 10^{-5}$; ultra-strict $N=8$ excluding Morgan Stanley's horizon roll yields $+6.98\%$, $p = 1.34\times 10^{-4}$). Among the five named 2024 capitulators (Morgan Stanley, Goldman Sachs, UBS, Deutsche Bank, JPMorgan; Appendix Table~\ref{tab:ws_cases}), implied P/E expanded $+14.18\%$ versus $-10.40\%$ in 2021 (exact permutation $p = 0.0179$): Goldman Sachs derived 90.4\% of its 4,700$\to$5,600 upgrade from multiple expansion ($\Delta\ln\mathrm{EPS} = +1.67\%$, $\Delta\ln\mathrm{P/E} = +15.87\%$), while JPMorgan's July 2024 departure of Street-low bear Marko Kolanovic (4,200) and November pivot to 6,500 exemplified passive turnover. Confirming Corollary~\ref{cor:het_attrition}(b), a single passive bear replacement ($m=1/16$) accounts for $+1.41\text{ pp}$ of mechanical EB drift under $H_0$ (nearly identical to 2024's cohort $BC_{\mathrm{EB}} = +1.42\text{ pp}$), demonstrating that active continuing-strategist multiple expansion ($+7.62\%$)---not raw quartile spreads alone---identifies valuation capitulation.
+
+Third, Panel~B of Table~\ref{tab:ws_buyside} uncovers a striking \emph{sell-side versus buy-side schism} directly confirming Proposition~\ref{prop:fragility}(i). Across 1997--2023 in \citet{dahlquist2026}, buy-side institutional 10-year return expectations ($r = -0.832, p < 0.0001$) and expected P/E repricing ($r = -0.892$) move powerfully against Shiller CAPE. In 2021, sell-side strategists ($-5.53\%$) and buy-side managers ($-1.76\%$/yr, 83.3\% negative) agreed on multiple compression. In 2024, however, while Wall Street sell-side strategists expanded multiples by $+7.62\%$ ($+14.18\%$ among capitulators), \textbf{90.0\% of reporting buy-side asset managers projected negative annual P/E repricing} (mean $-1.33\%$/yr, median $-1.58\%$/yr, $p = 0.0003$; Mann--Whitney one-sided $p = 0.00033$ vs.\ sell-side cases). Only career-concerned sell-side strategists---and the benchmark-tracking capital following them---abandoned valuation discipline.
+
+\subsection{74-Year Career-Concern Difference-in-Differences in the Livingston Survey}
+\label{sec:livingston_did}
+
+To test Proposition~\ref{prop:capitulation}(iii) over 74 years without small-sample brokerage limitations, Table~\ref{tab:career_did} compares Investment Banking economists (\texttt{Category I}, $\lambda_I > 0$) against Tenured Academic economists (\texttt{Category A}, $\lambda_A \approx 0$) in the Livingston Survey across all 73 matched waves (1952--2026) containing valid cross-sections of both groups.
+
+\includeautofittable{../output/tables/table3_career_concerns_did.tex}
+
+Panel~A documents a highly robust valuation-driven compression of sell-side disagreement relative to academics along continuous standardized CAPE ($z(\mathrm{CAPE}_t)$). Raw $LTS_I - LTS_A$ declines by $-1.39\text{ pp}$ per standard deviation of CAPE ($p_{\mathrm{HAC}} = 0.0113$; $-1.67\text{ pp}, p = 0.0096$ controlling for sample-size difference $\Delta N$ and linear time trend). Crucially, because smaller cell sizes ($N_{\mathrm{IB}}$ vs.\ $N_{\mathrm{ACAD}}$) could mechanically attenuate empirical $P_{10}$ order statistics, we implement three independent bias-proof checks: (i) order-statistic debiased $LTS$ gap ($-2.30\text{ pp}, p = 0.0041$; $-2.47\text{ pp}, p = 0.0061$ with controls), (ii) equal-$N$ Monte Carlo subsampled $LTS$ gap ($-1.39\text{ pp}, p = 0.0092$), and (iii) Bessel-corrected parametric standard deviation $\mathrm{SD}(\ln T)_I - \mathrm{SD}(\ln T)_A$, which is unbiased in finite $N$ ($-1.10\text{ pp}, p = 0.0255$; $-1.23\text{ pp}, p = 0.0214$ with $\Delta N$ and trend; equal-$N$ Bessel $-1.26\text{ pp}, p = 0.0170$). Within-group Bessel $\mathrm{SD}(\ln T)$ collapses by $-4.29\text{ pp}$ ($p < 0.0001$; $-5.00\text{ pp}$ post-1981) for Investment Bankers during High-CAPE rallies while staying flat for Academics ($-0.98\text{ pp}, p = 0.342$; Figure~\ref{fig:decomp_careers}B).
+
+For full econometric transparency, Table~\ref{tab:career_did} also reports two boundary conditions where statistical power weakens. First, replacing continuous $z(\mathrm{CAPE})$ with a coarse discrete High-CAPE Rally (\texttt{HCR}) dummy in the $I - A$ gap regression preserves negative point estimates ($-1.77\text{ pp}$ to $-3.84\text{ pp}$) across all five metrics but loses 5\% significance ($p = 0.158$--$0.238$). Second, in Panel~B, individual-level two-way fixed-effects (TWFE) regressions restricted to the clean post-June-1981 affiliation-tracking era are statistically weak for anonymized macroeconomists: 12-month implied P/E expansion ($+4.97\text{ pp}, p = 0.0469$ under Wave-FE; $+5.05\text{ pp}, p = 0.0427$ adding individual GDP/CPI controls) attenuates to $+3.18\text{ pp}$ ($p = 0.197$) under TWFE, and double-differenced wave-to-wave $\Delta\ln\widehat{\mathrm{P/E}}$ is null ($-0.55\text{ pp}, p = 0.608$), though fixed-target $\Delta\ln T \times z(\mathrm{CAPE})$ remains significant under TWFE ($+1.15\text{ pp}, p = 0.0366$). This contrast aligns closely with career-concern theory: unlike publicly branded Wall Street chief equity strategists whose individual targets are covered daily in financial press (Table~\ref{tab:ws_buyside}), Livingston respondents submit confidential macro forecasts anonymously, muting individual point-revision herding while preserving institutional house-view dispersion compression in Panel~A.
+
+% ==============================================================================
+% SECTION 5: LEFT-TAIL FRAGILITY, EARNINGS CLIFFS, AND OOS HORSE RACE
+% ==============================================================================
+\section{Left-Tail Fragility, Structural Earnings Cliffs, and Out-of-Sample Horse Races}
+\label{sec:tail_oos}
+
+\subsection{Strictly Causal Conditional Quantile Local Projections and Stambaugh Size Audit}
+\label{sec:qlp}
+
+To test Proposition~\ref{prop:fragility}(iii) and H3 over 70 years of strictly causal data (1955--2025, $N = 142$ complete 12-month waves), we define real-time Left-Tail Compression $LTC_t^{\mathrm{rt}} = -z_{\mathrm{rt}}(LTS_t)$ using exclusively expanding historical means and standard deviations up to date $t$ (zero full-sample constants) and estimate conditional quantile local projections \citep{jorda2005,adrian2019}:
+\begin{equation}
+  \mathcal{Q}_\tau(Y_{t \to t+12} \mid \mathcal{F}_t) = \alpha_\tau + \beta_{1,\tau} LTC_t^{\mathrm{rt}} + \beta_{2,\tau} \mathrm{HC}_{75,t} + \beta_{3,\tau}\!\left(LTC_t^{\mathrm{rt}} \cdot \mathrm{HC}_{75,t}\right) + \gamma_\tau' X_t,
+  \label{eq:qlp_empirical}
+\end{equation}
+for $\tau \in \{0.05, 0.10, 0.25, 0.50, 0.75, 0.90\}$, where $Y_{t \to t+12}$ is either cumulative 12-month log total return or 12-month peak-to-trough daily maximum drawdown, $\mathrm{HC}_{75,t} = \mathbb{I}\{\mathrm{CAPE}_t \ge P_{75}^{\mathrm{rt}}\}$ is the strictly causal expanding 75th-percentile valuation indicator, and $X_t$ controls for trailing 12M return, 63-day realized volatility, 10-year Treasury yield, 10Y--3M term spread, BAA--AAA credit spread, and 1-quarter-lagged NIPA profit growth.
+
+Before interpreting inference, Panel~B of Table~\ref{tab:qlp_main} audits overlapping-horizon \citet{stambaugh1999} size distortion via Monte Carlo simulation calibrated to exact empirical persistence ($\phi_{\mathrm{CAPE}} = 0.971$, return-innovation correlation $\rho_{\mathrm{Stamb}} = +0.967$, $N = 147$, $k = 10$) under both Gaussian and GARCH(1,1)-$t(5)$ unpredictable nulls. Standard Newey--West HAC ($L=4$) on OLS suffers severe $2.1\times$--$2.3\times$ Type-I error inflation (10.67\%--11.61\% rejection at nominal 5\%), invalidating conventional HAC inference. Conversely, \citet{hodrick1992} 1B standard errors (3.24\%--3.57\%) and stationary block-bootstrap normal-approximation $p$-values $p_N$ ($B = 2{,}000$, $L = 4$; 4.29\% at $q_{05}$) are properly sized, whereas raw empirical percentile $p_E$ is severely over-conservative (0.48\%--1.07\%) owing to finite-sample LP bootstrap skew. We therefore report Hodrick 1B for OLS returns and disclose \emph{both} $p_N$ and $p_E$ for every quantile estimate.
+
+\includeautofittable{../output/tables/table4_quantile_lp_main.tex}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig4_quantile_lp_fan.pdf}
+  \caption{\textbf{Conditional Quantile Local Projections, Placebos, and Strictly Causal Out-of-Sample Ablation.} \emph{Panel A} displays strictly causal $LTC_t^{\mathrm{rt}} \times \mathrm{HC}_{75}$ across $\tau \in [0.05, 0.90]$ for 12M log total returns ($N=142$) alongside the Total High-CAPE slope ($\hat{\beta}_1 + \hat{\beta}_3$) and Hodrick 1B OLS mean. \emph{Panel B} controls explicitly for panel-size drift ($N, 1/\sqrt{N}$) and plots 12M peak-to-trough MaxDD. \emph{Panel C} confirms null/opposite-sign results for right-tail ($-RTS$) and symmetric ($-IQR$) placebos alongside the stationary rolling-30Y CAPE boundary check. \emph{Panel D} summarizes the strictly expanding-window 1980--2025 OOS $\tau=0.05$ pinball skill horse race across all models and $LTC$ ablations.}
+  \label{fig:qlp_fan}
+\end{figure}
+
+Panel~A of Table~\ref{tab:qlp_main} and Figure~\ref{fig:qlp_fan}A--C confirm stark left-tail asymmetry. For 12-month returns, $LTC^{\mathrm{rt}} \times \mathrm{HC}_{75}$ is statistically invisible at the mean ($-3.38\text{ pp}$, Hodrick $p = 0.357$), median ($-0.20\text{ pp}$), and 90th percentile ($-1.71\text{ pp}$), yet plunges to $-14.78\text{ pp}$ at $\tau = 0.05$ ($p_N = 0.024, p_E = 0.080$) and $-13.79\text{ pp}$ at $\tau = 0.10$ ($p_N = 0.017$), with significant tail asymmetry ($q_{05} - q_{50} = -14.59\text{ pp}, p_N = 0.034$) and a highly significant \emph{total} marginal High-CAPE slope ($\hat{\beta}_1 + \hat{\beta}_3 = -12.58\text{ pp}$, passing \emph{both} $p_N = 0.008$ and $p_E = 0.032$). Because Livingston panel size declined secularly over time, controlling explicitly for $N_{12\mathrm{m}}$ and $1/\sqrt{N_{12\mathrm{m}}}$ (row 5, Figure~\ref{fig:qlp_fan}B) strengthens every test so that interaction $\tau = 0.05$ ($-15.19\text{ pp}, p_N = 0.011, p_E = 0.039$), $\tau = 0.10$ ($-14.50\text{ pp}, p_N = 0.006, p_E = 0.037$), and Total High-CAPE slope ($-13.94\text{ pp}, p_N = 0.003, p_E = 0.013$) pass 5\% significance under \emph{both} bootstrap methods; small-$N$-debiased $LTC_{\mathrm{adj}}^{\mathrm{rt}}$ similarly yields $-8.52\text{ pp}$ ($p_N = 0.048$) on 12-month MaxDD. Falsification placebos decisively isolate the left tail: right-tail compression ($-RTS^{\mathrm{rt}} \times \mathrm{HC}_{75}$) has the opposite sign ($+14.91\text{ pp}$; Total HC $+0.19\text{ pp}, p_N = 0.974$), and symmetric compression ($-IQR^{\mathrm{rt}} \times \mathrm{HC}_{75}$) is pure noise ($+0.24\text{ pp}, p_N = 0.978$).
+
+Adversarial stress testing (fully disclosed in Appendix Table~\ref{tab:qlp_robustness}) reveals important boundary conditions that prevent over-claiming from single-equation Livingston regressions alone: (i) because expanding 1881 CAPE exceeds its 75th percentile in 95.7\% of post-1990 waves, substituting stationary rolling-30-year CAPE yields a null interaction ($-2.09\text{ pp}, p_N = 0.794$), whereas testing unconditional $LTC$ directly post-1990 recovers a large $-21.27\text{ pp}$ ($p_N = 0.001$) left-tail shift; (ii) continuous $LTC^{\mathrm{rt}} \times z(\mathrm{CAPE})$ is significant at $\tau = 0.10$ ($-6.27\text{ pp}, p_N = 0.041$) though noisy at $\tau = 0.05$; (iii) adding nominal GDP and CPI dispersion (\texttt{H1}) leaves both returns ($-15.59\text{ pp}, p_N = 0.042$) and MaxDD ($-11.96\text{ pp}, p_N = 0.008$) intact, whereas saturating a post-1971 108-wave sample with 18 collinear macro/NFCI/dispersion controls (\texttt{H4}) exhausts degrees of freedom; (iv) the 1987 Black Monday wave exerts heavy single-observation leverage on the MaxDD interaction ($-10.49 \to -2.87\text{ pp}$); (v) 6-month horizons and 2-state Markov switching at 6 months are null (LR $p = 0.227$); and (vi) Investment-Bank-only $LTC_{\mathrm{IB}}$ is too noisy ($N_{\mathrm{IB}} \approx 3$--$6$/wave) to predict returns directly. These boundary conditions directly motivate our structural long-horizon validation (Section~\ref{sec:cliff_events}) and strictly causal out-of-sample horse race (Section~\ref{sec:oos_horserace}).
+
+\subsection{Ex-Post Structural Validation of Proposition 4: 145-Year Earnings Cliff and 98-Year Pullback Event Study}
+\label{sec:cliff_events}
+
+Proposition~\ref{prop:buffer} predicts that stretched valuations and depleted left-tail support do not trigger immediate crashes while realized earnings stay above $g^*$, but instead create a violent \emph{Fragility Cliff} once earnings momentum decelerates. Table~\ref{tab:earnings_cliff_events} and Figure~\ref{fig:horserace_cliff}A test this exact structural mechanism across 145 years of Shiller monthly data (1881--2026) and 98 years of daily S\&P 500 prices (1928--2025). We emphasize explicitly that both panels are \emph{ex-post structural mechanism tests} conditioning on realized forward 12-month earnings continuity rather than ex-ante trading rules.
+
+\includeautofittable{../output/tables/table5_earnings_cliff_and_event_study.tex}
+
+Panel~A conditions on months matching late-2026's earnings boom (trailing 12-month real earnings growth $\ge +15\%$). When valuations are normal ($\mathrm{CAPE} < 80\text{th}$ causal percentile, 191 months), subsequent earnings deceleration below $+5\%$ inflicts an insignificant $-8.0\text{ pp}$ slowdown ($p_{\mathrm{HAC}} = 0.133$, still $+7.7\%$ mean return). Under High CAPE ($\ge 80\text{th}$, 201 months), the identical deceleration triggers a sharp $-14.5\text{ pp}$ cliff ($p_{\mathrm{HAC}} = 0.0002$; mean return drops from $+13.4\%$ to $-3.2\%$, and $\ge 20\%$ drawdown incidence jumps from 7.4\% to 35.5\%). Most strikingly, starting from \textbf{Nov 2026's exact valuation-earnings cell} ($\mathrm{CAPE} \ge 30$ with trailing real earnings $\ge +15\%$, 36 months across 7 calendar years), real earnings decelerated below $+5\%$ within 12 months \textbf{72.2\% of the time} (55.6\% actually contracted $< 0\%$), inflicting a $-15.1\text{ pp}$ cliff ($p_{\mathrm{HAC}} = 0.0041$) where $\ge 20\%$ bear-market risk surged from \textbf{0.0\% to 46.2\%} (60.0\% on contraction).
+
+Panel~B extracts all declustered daily S\&P 500 events (1928--2025) replicating the exact October--November 2026 tape: a rapid $-10\%$ to $-18\%$ pullback from a 52-week high followed by a $\ge +4\%$ five-day bounce ($N = 30$; $N = 20$ in the modern $\mathrm{VIX} \ge 28$ era). Two striking empirical facts emerge that refute both naive bears and naive bulls simultaneously:
+\begin{enumerate}
+  \item \textbf{High Trough-Retest Base Rate:} Although 66.7\% of all bounce events (75.0\% in the VIX era) eventually reach a new 52-week high within 12 months, \textbf{73.3\% overall---and 78.6\% when $\mathrm{CAPE} \ge 90\text{th}$ percentile---first retest and undercut the initial correction trough} (making a retest of 6,910 the historical base case).
+  \item \textbf{The Trailing-versus-Forward Earnings Paradox:} Under High CAPE ($\ge 80\text{th}$), booming \emph{trailing} real earnings ($\ge +10\%$, $N=10$) actually behaved as a late-cycle trap: $-4.8\%$ mean 12M return, 90.0\% trough-break rate, and 50.0\% bear-20 rate (including Oct 1929, May 1937, Apr/Oct 2000, and Mar 2022). What cleanly separates a washout V-bottom from a second-leg bear trap is \emph{realized forward} 12-month real earnings continuity: when forward real earnings hold ($\ge +5\%$, $N=8$), markets average $+21.4\%$ (median $+23.6\%$, 100\% new highs, 12.5\% bear-20); when forward earnings roll over ($< +5\%$, $N=10$), markets average $-10.7\%$ (90\% trough-break, 60.0\% bear-20, $-24.2\%$ mean drawdown)---a \textbf{$+32.04\text{ pp}$ bifurcation} (Welch $t = 3.67, p = 0.0028$; broad $-10\%$ to $-20\%$ sample: $+32.90\text{ pp}, p = 0.0012$, Fisher bear-20 $p = 0.0244$).
+\end{enumerate}
+
+\subsection{Strictly Expanding-Window Out-of-Sample Horse Race, \texorpdfstring{$LTC$}{LTC} Ablation, and Portfolio Utility}
+\label{sec:oos_horserace}
+
+To evaluate genuine ex-ante economic value free of in-sample overfitting or look-ahead bias, Table~\ref{tab:oos_horserace} and Figures~\ref{fig:qlp_fan}D and~\ref{fig:horserace_cliff}B execute a strictly expanding-window out-of-sample (OOS) horse race from 1980:H1 through 2025:H1 ($N_{\mathrm{OOS}} = 91$), imposing a strict zero-overlap training cutoff ($s \le t-2$) and refitting all quantile regressions, ABG skewed-$t$ densities, and causal feature scalers using exclusively data available on or before date $t$. We pit eight competing specifications head-to-head, including an independent bullish macro/earnings/volatility challenger (\texttt{M2}) and explicit ablations stripping $LTC$ out of both the parametric core model (\texttt{M4a} vs.\ \texttt{M4b}) and our zero-parameter 50/50 ensemble (\texttt{M5 No-$LTC$} vs.\ \texttt{M6 With-$LTC$}).
+
+\includeautofittable{../output/tables/table6_oos_horserace_and_portfolio.tex}
+
+Three findings stand out with crisp scientific honesty:
+\begin{enumerate}
+  \item \textbf{Orthogonal Specialization of Fragility vs.\ Macro/Earnings:} Consistent with \citet{welch2008}, mean/median return prediction is uninformative across all models, and \texttt{M1} (CAPE-Only) loses OOS pinball skill on both 12M returns ($-1.8\%$) and MaxDD ($-4.1\%$). Comparing pure Fragility (\texttt{M3}) against the Macro/Earnings Challenger (\texttt{M2}) reveals clean orthogonal strengths: \texttt{M3} beats \texttt{M2} on every left-tail metric (Ret $q_{05}$ $+3.4\%$ vs.\ $-2.4\%$; MDD $q_{05}$ $+4.2\%$ vs.\ $-5.7\%$; worst-20\% crash log-density $-0.233$ vs.\ $-0.655$; portfolio MaxDD $-24.2\%$ vs.\ $-31.1\%$), whereas \texttt{M2} dominates global PIT calibration ($p = 0.831$ vs.\ $0.005$) and full-cycle portfolio utility ($+143\text{ bps/yr}$).
+  \item \textbf{Transparent $LTC$ Ablation and Ensemble Victory (\texttt{M6} vs.\ \texttt{M5}):} In the over-parameterized 6-feature single regression, \texttt{M4a} (No $LTC$) beats \texttt{M4b} (With $LTC$) on MaxDD $q_{05}$ ($+11.8\%$ vs.\ $+8.4\%$), though \texttt{M4b} dramatically rescues Return $q_{05}$ ($-0.6\%$ vs.\ $-13.7\%$, DM $p_{1\text{s}} = 0.024$) and full density LPDS ($+0.427$ vs.\ $+0.258$). Eliminating parameter-estimation noise via a zero-parameter 50/50 ensemble cleanly isolates $LTC$'s true incremental value: \textbf{\texttt{M6 (Ensemble With $LTC$)} outperforms \texttt{M5 (Ensemble Without $LTC$)} on every tail, density, and drawdown metric}: Return $q_{05}$ skill $+7.7\%$ vs.\ $+1.3\%$ (significantly beating CAPE-Only, DM $p_{1\text{s}} = 0.046$), MaxDD $q_{05}$ skill $+5.8\%$ vs.\ $-1.8\%$ (beating CAPE-Only, $p_{1\text{s}} = 0.038$; vs.\ \texttt{M5} $p_{1\text{s}} = 0.080$), full density LPDS $+0.509$ vs.\ $+0.473$ (passing PIT calibration $p = 0.084$, though historical \texttt{M0} retains the highest unconditional LPDS $+0.530$), \textbf{worst-20\% crash density $-0.381$ vs.\ $-0.473$ (statistically significant DM $t = +1.80, p_{1\text{s}} = 0.036$; beating \texttt{M2} at $p < 0.0001$)}, and the \#1 left-tail censored log score \citep{diks2011} across all eight models ($-0.2065$).
+  \item \textbf{Dynamic Risk-Managed Portfolio Backtest (1980--2025, 10 bps TC):} Translating real-time predicted $\mathrm{MaR}_{0.05}$ and $\mathrm{MaxDD}_{0.05}$ smoothly into non-overlapping 6-month equity weights (Figure~\ref{fig:horserace_cliff}B) demonstrates why \emph{convex risk management beats naive bearish timing}. \texttt{M6} delivers 11.60\% CAGR (12.75\% vol, Sharpe 0.641, Sortino 1.175, Calmar 0.425, average weight 85.2\%), slashing peak-to-trough portfolio drawdown by \textbf{12.8 pp versus Buy-and-Hold} ($-27.3\%$ vs.\ $-40.1\%$) and \textbf{6.3 pp versus \texttt{M5 No-$LTC$}} ($-33.6\%$), generating $+138\text{ bps/yr}$ CRRA ($\gamma = 5$) certainty-equivalent utility gain over Buy-and-Hold ($+112\text{ bps/yr}$ vs.\ CAPE timing; $+34\text{ bps/yr}$ above \texttt{M5}, trailing only \texttt{M2}'s $+143\text{ bps}$ which absorbs a worse $-31.1\%$ drawdown). By stark contrast, moving to cash whenever $\mathrm{CAPE}\ge P_{80}$ destroys $-132\text{ bps/yr}$ (6.96\% CAGR), and running a naive $-50\%$ high-CAPE short blows up ($3.94\%$ CAGR, Sharpe 0.052, MaxDD $-49.7\%$, $-499\text{ bps/yr}$ utility loss).
+\end{enumerate}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig6_adversarial_horserace_and_cliff.pdf}
+  \caption{\textbf{Adversarial Synthesis: 145-Year Earnings Cliff, Out-of-Sample Portfolio Curves, and Late-November 2026 Cross-Asset Forensics.} \emph{Panel A} plots the 145-year Shiller earnings-deceleration cliff across valuation states alongside the 98-year daily pullback-bounce forward-earnings bifurcation ($-32.0\text{ pp}, p = 0.0028$). \emph{Panel B} displays strictly out-of-sample dynamic portfolio cumulative wealth (1980--2025, 10 bps TC) contrasting \texttt{M6 Ensemble +LTC} against \texttt{M5 No-LTC}, Buy-and-Hold, and naive High-CAPE shorting. \emph{Panel C} maps live November 27, 2026 cross-asset signals onto historical percentiles, exposing the stark tug-of-war between tactical mid-cycle broadening and unpurged structural fragility.}
+  \label{fig:horserace_cliff}
+\end{figure}
+
+% ==============================================================================
+% SECTION 6: REAL-TIME DIAGNOSIS OF THE LATE-NOVEMBER 2026 MARKET
+% ==============================================================================
+\section{Real-Time Diagnosis of the Late-November 2026 U.S.\ Equity Market}
+\label{sec:nov2026}
+
+\subsection{Anatomy of Two Post-Capitulation Air Pockets: Early 2025 and Autumn 2026}
+\label{sec:ws_events}
+
+The 2025--2026 equity cycle provides two clean out-of-sample realizations of Proposition~\ref{prop:fragility} and Proposition~\ref{prop:buffer} (Figure~\ref{fig:nov2026_mar}C). Entering 2025 with 11-bank year-ahead dispersion compressed to $2.77\%$ ($\mathrm{SD}(\ln T) = 3.04\%$) and Shiller CAPE at 37.19, the market possessed virtually no sidelined sell-side valuation support when U.S.\ tariff announcements struck on April 2, 2025. The S\&P 500 plunged $-4.84\%$ on April 3 and $-5.97\%$ on April 4, falling $-18.90\%$ from its February 19 peak (6,144.15) to its April 8 trough (4,982.77) as VIX surged to 52.33 close (60.13 intraday), HY OAS jumped from 2.68\% to 4.57\%, and CBOE DSPX reached 46.35. Demonstrating procyclical herding rather than contrarian buffering, strategists slashed 2025 targets in April ($\Delta \ln T = -10.09\%$, $N=6$) only to chase prices upward again by $+7.03\%$ through August ($N=8$, Wilcoxon $p = 0.0312$) after a 90-day tariff pause propelled the index to close 2025 at 6,845.50 ($+16.39\%$).
+
+The exact capitulation dynamic repeated at even higher valuations in 2026. All 22 Wall Street strategists surveyed in late December 2025 projected positive 2026 returns (mean 7,600; range 7,100 at Bank of America and Ned Davis to 8,100 at Oppenheimer). As the S\&P 500 climbed to an all-time closing high of 7,818.93 on October 6, 2026---amid a peak August Shiller CAPE of 41.09 (40.12 in October, 98.52nd percentile since 1881), 10-year yields hitting 5.269\%, and NAAIM active manager exposure reaching 102.66\% on August 26---bulge-bracket desks chased targets to 7,800--8,100, compressing strict-panel $\mathrm{IQR}/\mathrm{Med}$ from 5.33\% to 2.51\% ($LTS$: $4.80\% \to 3.07\%$) while FactSet's bottom-up analyst target surged to 9,275.04 ($+20.4\%$ upside). Only Bank of America's Savita Subramanian held firm at 7,100. When elevated 5\% rates collided with cooling Q3 mega-cap tech surprises, the S\&P 500 dropped $-11.62\%$ in six weeks to 6,910.39 on Friday, November 20, 2026---breaching every single Wall Street year-end target---as VIX climbed from 15.01 (Oct 6) through 28.44 (Nov 19, SPX 7,175.83) to close at 35.89 on November 20. Crucially, unlike 2000 or 2008, rapid earnings expansion ($+25.3\%$ nine-month Shiller trailing earnings; $+16.84\%$ 1Q-lagged NIPA profits; $+33.6\%$ FactSet forward 12M EPS compressing forward P/E from 22.0$\times$ to 17.7$\times$) cushioned the selloff and sparked a $+5.60\%$ Thanksgiving-week rebound to 7,297.49 on November 27 ($\mathrm{VIX} = 23.81$, mark-to-market $\mathrm{CAPE} = 37.71$).
+
+\subsection{Scale-Harmonized Three-Layer Markets-at-Risk Nowcast and Earnings Stress Matrix}
+\label{sec:harmonized_nowcast}
+
+A critical methodological discipline enforced by our adversarial audit is \emph{zero cross-survey scale extrapolation}: because Wall Street's calendar-year $LTS = 3.07\%$ ($N=9$) reflects a shorter forecast horizon and smaller panel than 12-month Livingston $LTS$ (historical mean 9.17\%, SD 3.55\%), plugging $3.07\%$ directly into Livingston-trained coefficients would spuriously place it at the 0.68th percentile of Livingston and exaggerate tail risk. Table~\ref{tab:nov2026_harmonized} and Figure~\ref{fig:nov2026_mar} eliminate this distortion via a transparent three-layer harmonized diagnostic as of November 27, 2026:
+
+\includeautofittable{../output/tables/table7_nov2026_harmonized_verdict.tex}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig5_nov2026_markets_at_risk.pdf}
+  \caption{\textbf{Scale-Harmonized Late-November 2026 Markets-at-Risk Diagnosis and Live Cross-Asset Divergence.} \emph{Panel A} tracks the 74-year 12M 5\% Markets-at-Risk ($\mathrm{MaR}_{0.05}$) and Expected Shortfall ($\mathrm{ES}_{0.05}$) from the OOS-winning \texttt{M6 Ensemble}, juxtaposing Native Livingston 2026:H1 Debiased ($-15.9\%$) against Scale-Harmonized Wall Street $z$-Matched ($-22.4\%$, 87.9th risk percentile) on November 27, 2026. \emph{Panel B} displays ABG skewed-$t$ conditional 12M return densities across baseline and 2026--2027 earnings scenarios. \emph{Panel C} shows the 2024--Nov 27, 2026 S\&P 500 breach of the Wall Street target band alongside the smoking-gun November 25 High-Yield OAS divergence (3.77\% new wide) and \texttt{RSP/SPY} breadth rotation.}
+  \label{fig:nov2026_mar}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Layer A (Native Livingston Survey---Zero Cross-Survey Mapping):} Evaluating \texttt{M6} directly on Livingston's most recent compressed wave (\texttt{2025:H2}, $LTS = 6.30\%$, $N=13$, where Livingston implied multiples surged $+14.75\%$) yields $\mathrm{MaR}_{0.05} = -20.6\%$ (78.5th risk percentile, optimal equity weight 86.6\%). Evaluating \texttt{2026:H1} ($N=10$, small-$N$-debiased $LTS = 9.64\%$) lowers $\mathrm{MaR}_{0.05}$ to $-15.9\%$ (41.6th percentile; EG-Buffer $-11.6\%$), confirming that macroeconomist dispersion in June 2026 was far less compressed than bulge-bracket equity strategist dispersion.
+  \item \textbf{Layer B (Scale-Harmonized Sell-Side Consensus---Primary Late-Nov 2026 Diagnosis):} Mapping Wall Street's $LTS = 3.07\%$ within its own $T_1$ panel distribution ($z = +1.14 \to$ equivalent Livingston $LTS = 5.11\%$) delivers a disciplined, extrapolation-free baseline in \texttt{M6 Ensemble}: \textbf{12-month median return $+12.0\%$ ($\Pr(R>0) = 76.4\%$) paired with $\mathrm{MaR}_{0.05} = -22.4\%$, $\mathrm{ES}_{0.05} = -37.7\%$, $\mathrm{MaxDD}_{0.05} = -30.5\%$, and optimal equity weight $79.1\%$ (87.9th historical risk percentile since 1952)}---versus $-17.7\%$ (97.7\% weight, 57.7th percentile) in \texttt{M5 No-$LTC$}, isolating a $-4.7\text{ pp}$ left-tail penalty strictly from sell-side consensus compression. Alternative horizon- and small-$N$-adjusted mappings ($LTS = 4.44\%$ and $3.87\%$) tighten optimal equity exposure smoothly to $75.4\%$ and $72.3\%$ ($\mathrm{MaR}_{0.05} = -23.4\%$ to $-24.2\%$, 91.3rd--94.6th risk percentile). Note transparently that Wall Street $LTS = 3.07\%$ reflects pre-November-20 targets and warrants re-measurement once December 2026 year-ahead revisions finalize.
+  \item \textbf{Layer C (2026--2027 Earnings-Buffer Stress Matrix):} While \texttt{M6} is intentionally insensitive to earnings scenarios (omitting the triple interaction), the \texttt{EG-Buffer QLP} directly quantifies the Proposition~\ref{prop:buffer} Fragility Cliff at harmonized $LTS = 5.11\%$. If the AI earnings supercycle sustains $+25\%$ growth (Scenario~A), $\mathrm{MaR}_{0.05}$ heals to a benign $-13.3\%$ (36.9th percentile, median $+18.7\%$, 100\% optimal equity). However, if profit growth merely \emph{normalizes} to a historically healthy $+10\%$ (Scenario~B), $\mathrm{MaR}_{0.05}$ deteriorates sharply to $-26.7\%$ ($\mathrm{ES}_{0.05} = -41.2\%$, 81.2nd percentile, optimal equity cut to 62.8\%). If earnings stall at $-2\%$ under $\sim 5\%$ 10-year yields (Scenario~C), left-tail risk explodes to \textbf{$\mathrm{MaR}_{0.05} = -37.9\%$, $\mathrm{ES}_{0.05} = -56.3\%$, $\mathrm{MaxDD}_{0.05} = -48.2\%$ (96.0th historical risk percentile, optimal equity slashed to 37.4\%)}.
+\end{itemize}
+
+\subsection{High-Frequency Air-Pocket Index, Historical Crisis Precursors, and the November 2026 Purge Audit}
+\label{sec:air_pocket_index}
+
+Because major equity crashes erupt not when investors are unanimously bearish, but when unanimous bullishness exhausts sidelined marginal buying power (\emph{dry powder}), we operationalize Propositions~\ref{prop:fragility}--\ref{prop:buffer} into a real-time, zero-parameter, strictly causal \textbf{Air-Pocket Index} ($API_t \in [0, 100]$) and complementary \textbf{Dry-Powder Reserve} ($DPR_t \equiv 100 - API_t$). To eliminate data-snooping and look-ahead bias completely, every input uses strictly causal expanding or rolling percentiles ($\le t$) evaluated against uniform-frequency reference histories (daily mark-to-market Shiller CAPE and $-\mathrm{ECY}$ ranked against monthly 1881--$m(t)$ history; Livingston small-$N$-debiased $-LTS_{\mathrm{adj}}$ lagged +14 days against semiannual 1952--$w(t)$ waves; weekly CFTC Asset Manager net positioning lagged +3 days to Friday release against weekly 2006--$r(t)$ history) and aggregated with \emph{equal pillar weights} (zero fitted parameters):
+\begin{enumerate}
+  \item \textbf{Pillar 1 (Valuation \& Consensus Overhang, $P_1$, 1955--2026):} Equal-weighted mean of causal percentiles for mark-to-market CAPE, $-\mathrm{ECY}$, and $-LTS_{\mathrm{adj}}$ (forming the 70-year $API_{\mathrm{Core}}$).
+  \item \textbf{Pillar 2 (Dry-Powder Depletion \& Crowding, $P_2$, 1990--2026):} Equal-weighted mean of CFTC Asset Manager expanding crowding (post-2007), 3-year rolling mega-cap concentration (\texttt{NDX/SPX}), and inverted equal-weight breadth (\texttt{-RSP/SPY}) (pre-2007 uses \texttt{NDX/SPX} and trailing 12M equity run-up). Averaging $P_1$ and $P_2$ yields the pure pre-shock structural overhang $API_{\mathrm{PreShock}}$.
+  \item \textbf{Pillar 3 (Options Tail \& Credit Fracture, $P_3$, 1990--2026):} Equal-weighted mean of causal \texttt{\^{}SKEW}, inverted 21-day variance risk premium ($-\mathrm{VRP}_{21\mathrm{d}}$), and corporate credit spreads (\texttt{BAA10Y}, augmented live by 3-year \texttt{HY OAS}). Averaging $P_1, P_2, P_3$ yields the live composite fragility index $API_{\mathrm{Live}}$, paired daily with Proposition~\ref{prop:buffer}'s dynamic critical earnings hurdle $g^*_t(\mathrm{CAPE}_t, r_{f,t}, API_{\mathrm{Pre},t})$ and safety margin $g_t - g^*_t$.\footnote{A self-contained interactive HTML monitoring terminal (\texttt{dashboard/air\_pocket\_dashboard.html}, rebuilt via \texttt{code/13\_build\_live\_dashboard.py} and editable 2027 Wall Street target file \texttt{config/ws\_strategist\_live\_2027.json}) accompanies the replication package, providing real-time gauges, historical crisis overlays, and interactive ``what-if'' stress-test sliders.}
+\end{enumerate}
+
+\includeautofittable{../output/tables/table8_air_pocket_precursor.tex}
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/fig7_air_pocket_history_and_purge.pdf}
+  \caption{\textbf{Strictly Causal Air-Pocket Index ($API_t$), Historical Crisis Precursors, and the November 2026 Purge Audit.} \emph{Panel A} plots daily pre-shock structural overhang ($API_{\mathrm{PreShock}}$) and live 3-pillar fragility ($API_{\mathrm{Live}}$) from 1990 through November 27, 2026 (right axis: Dry-Powder Reserve $DPR_t = 100 - API_t$), highlighting every modern pre-crash peak breaching the $API \ge 80$ danger zone versus the benign 2021-06 placebo ($68.8$). \emph{Panel B} displays zero-parameter dry-powder exhaustion crash rates and 5th-percentile losses across 70-year and CFTC institutional samples. \emph{Panel C} benchmarks the October 6 $\to$ November 27, 2026 first-leg purge ($41.5\%$ harmonized / $49.3\%$ native Livingston) against historical washout bottoms and multi-leg bear traps.}
+  \label{fig:air_pocket_purge}
+\end{figure}
+
+Table~\ref{tab:air_pocket_precursor} and Figure~\ref{fig:air_pocket_purge} establish four key historical precursor and purge findings alongside strict econometric guardrails:
+\begin{enumerate}
+  \item \textbf{Dry-Powder Exhaustion Is a Statistically Significant Crash Precursor:} Across 70 years ($1955\text{--}2025$, $N=845$ months, Panel~A1), exhausted dry powder ($API_{\mathrm{Core}} \ge 80$, mean $DPR = 14.2\%$) versus abundant dry powder ($API < 40$, mean $DPR = 71.7\%$) reduces subsequent 12-month mean returns by $-10.9\text{ pp}$ (exact Hodrick 1B $p = 0.008$, block-bootstrap $p_N = 0.018$), worsens $\mathrm{MaR}_{0.05}$ by $-12.5\text{ pp}$ ($p_N = 0.037$), more than doubles $\ge 20\%$ bear-market frequency ($9.4\% \to 21.1\%$), and doubles negative return skewness ($-0.45 \to -0.86$). Once real institutional positioning enters in the CFTC era ($2007\text{--}2025$, $N=221$, Panel~A2), exhausted dry powder ($API_{\mathrm{Pre}} \ge 80$, $DPR = 14.0\%$) versus ample dry powder ($API < 70$, $DPR = 39.7\%$) collapses $\mathrm{MaR}_{0.05}$ by $-47.7\text{ pp}$ ($+0.9\% \to -46.8\%$, $p_N = 0.022$), deepens mean MaxDD by $-11.2\text{ pp}$ ($p_N = 0.018$) and 5th-percentile MaxDD by $-29.2\text{ pp}$ ($-22.0\% \to -51.2\%$, $p_N = 0.001$), and elevates $\ge 20\%$ bear incidence $6.1\times$ ($5.9\% \to 36.0\%$, $p_N = 0.088$), yielding a zero-parameter strictly causal bear-market $\mathrm{AUC} = 0.746$ ($p_{1s} = 0.007$ vs.\ $0.50$, compared with $0.557$ for CAPE-only and $0.641$ for VIX-only).
+  \item \textbf{Transparent Statistical Guardrails and False-Alarm Audit:} Three caveats prevent over-interpreting $API_t$ as a mechanical short-timing rule: (a) Panel~A2's 41 bear event-months stem from only three distinct macro bear clusters (GFC, COVID, and 2022), so the $+0.189$ AUC gain over CAPE-only is statistically noisy ($p_{1s} = 0.121$); (b) over the pre-CFTC-dominated 1990--2025 bull sample (Panel~A3), CAPE-only AUC ($0.760$) exceeds $API_{\mathrm{Pre}}$ ($0.617$) / $API_{\mathrm{Live}}$ ($0.639$), even though $API_{\mathrm{Pre}} \ge 80$ still deepens MaxDD ($-6.4\text{ pp}, p_N < 0.05$) and drives extreme skewness ($-2.09$ vs.\ $-0.41$); and (c) during the 1997--1999 dot-com melt-up, $API_{\mathrm{Pre}}$ breached 80 in 60\% of months (mean 82.3, negative mean Shiller safety margin $-6.2\text{ pp}$) while 12-month returns still averaged $+20.3\%$---confirming that $API_t$ measures \emph{conditional crash fragility and negative skewness}, not immediate short timing.
+  \item \textbf{Every Modern Pre-Crash Peak Breached $API_{\mathrm{Pre}} \ge 88$ ($DPR \le 12\%$):} Panel~B confirms that the 2000-03 dot-com peak ($88.2$), 2007-10 pre-GFC peak ($88.6$), 2020-02 pre-COVID peak ($89.0$), and 2025-02 pre-tariff peak ($91.0$) all coincided with extreme dry-powder exhaustion, whereas the 2021-06 benign earnings boom placebo stayed well below danger ($68.8$) with a $+40.1\text{ pp}$ earnings safety margin. Strikingly, \textbf{October 6, 2026 (`7,818.93`) hit a 37-year record dry-powder exhaustion of $API_{\mathrm{Pre}} = 94.5$ ($DPR = 5.5\%$)} on the apples-to-apples harmonized Wall Street scale ($87.4$ / $DPR = 12.6\%$ on native Livingston), with $g^*_t = +19.8\%$ leaving a razor-thin $+3.0\text{ pp}$ safety margin immediately before the $-11.62\%$ breach.
+  \item \textbf{How Much Air Pocket Remains Unpurged on November 27, 2026?} Measuring the exact first-leg purge of excess structural overhang ($API_{\mathrm{Pre}} > 50$) from October 6 to November 27 (Figure~\ref{fig:air_pocket_purge}C) reveals a stark three-pillar divergence: \textbf{$P_2$ (Crowding/Positioning) purged sharply} ($97.8 \to 63.9$) via mega-cap tech rotation and CFTC trimming, \textbf{$P_1$ (Valuation/Consensus) barely budged} ($91.2 \to 88.2$, reflecting $\mathrm{CAPE} = 37.71$, $\mathrm{ECY} = 1.18\%$, and pre-Nov-20 Wall Street $LTS$), and \textbf{$P_3$ (Options/Credit Fracture) worsened sharply} ($46.8 \to 68.6$). Consequently, on the 20-year expanding CFTC structural scale, $API_{\mathrm{Pre}}$ fell from $94.5$ to $76.0$ ($DPR$: $5.5\% \to 24.0\%$)---purging \textbf{41.5\%} of excess overhang and leaving \textbf{58.5\% still unpurged} ($49.3\%$ purged on native Livingston; rising to $60.1\%$ purged if CFTC is evaluated on a 3-year tactical rolling window, giving an honest \textbf{41.5\%--60.1\% purged range}). Crucially, Figure~\ref{fig:air_pocket_purge}C also proves that Leg-1 purge percentages are non-monotonic across history: March 2022 purged $73.2\%$ yet suffered a $-22.8\%$ secondary bear leg, whereas December 2018 ($17.2\%$) and April 2025 ($26.0\%$) formed V-bottoms---demonstrating that positioning relief alone never settles the verdict without forward earnings holding above today's $g^*_t = +10.6\%$ (native $+9.7\%$; current Shiller margin $+12.2\text{ pp}$, NIPA margin $+6.2\text{ pp}$).
+\end{enumerate}
+
+\subsection{Forensic Cross-Asset Divergence and Our Verdict on the Current Market}
+\label{sec:verdict}
+
+Synthesizing all theoretical, historical, out-of-sample, and live cross-asset evidence (Figure~\ref{fig:horserace_cliff}C) allows us to render a sharp, high-conviction judgment on the U.S.\ equity market as of November 28, 2026---explicitly rejecting both simplistic extremes:
+
+\paragraph{Why a Naive Immediate-Crash / Short Call Fails.}
+Four live pillars actively buffer equities against an immediate 2008-style collapse: (i) \textbf{Explosive Realized Breadth Rotation:} Between October 6 and November 27, equal-weight versus cap-weight breadth (\texttt{RSP/SPY}) surged $+10.02\%$ (0.2725 $\to$ 0.2998, 99.8th percentile of 37-day surges since 2003) as \texttt{NDX/SPX} de-concentrated $-8.29\%$, signaling healthy leadership broadening rather than systemic liquidation; (ii) \textbf{Loose Aggregate Financial Conditions:} Chicago Fed $\mathrm{NFCI} = -0.444$ (44.9th percentile), corporate BAA--AAA spreads remain contained at 0.47\%, and the Treasury curve is positively sloped ($\text{10Y--2Y} = +0.25\%$, $\text{10Y--3M} = +0.59\%$); (iii) \textbf{Realized Earnings Cushion:} Shiller trailing 9-month earnings jumped $+25.3\%$ ($+19.0\%$ 12M real log growth, 85th percentile since 1872) and NIPA profits stand at $+16.84\%$, placing November 27 squarely above $g^*$ in Regime~II (Figure~\ref{fig:structural_model}C); and (iv) \textbf{Tactical Positioning Relief:} CFTC Asset Manager net long futures unwound $-4.53\text{ pp}$ over three weeks (3-year $z = -0.45$, 27.6th percentile). Historically, shorting high-CAPE bull markets prematurely destroys $-499\text{ bps/yr}$ in CRRA utility (Table~\ref{tab:oos_horserace}).
+
+\paragraph{Why an Unhedged ``All-Clear Buy-the-Dip'' Call Fails.}
+Seven forensic fragility indicators prove that the $-11.62\%$ autumn drop and $+5.60\%$ holiday bounce (ending on thin 2.94B Thanksgiving-week volume) did \emph{not} purge structural left-tail risk: (i) \textbf{Smoking-Gun Credit Non-Confirmation:} Even as the S\&P 500 bounced $+5.60\%$ from November 20 to November 27, ICE BofA U.S.\ High-Yield OAS widened to a \emph{fresh correction high} of \textbf{3.77\%} on November 25 ($+74\text{ bps}$ vs.\ October 6; 96.7th 3-year percentile), IG OAS touched 0.99\%, and \texttt{HYG/LQD} sat flat ($+0.07\%$); (ii) \textbf{Options Tail-Risk Bid:} CBOE \texttt{SKEW} re-spiked $+7.06$ points from the November 20 trough into the rebound ($138.84 \to \mathbf{145.90}$, $+4.69$ points above October 6; 93.9th percentile since 1990) alongside $\mathrm{DSPX} = 41.35$ (92.9th percentile) and $\mathrm{VVIX} = 107.84$; (iii) \textbf{Deep Variance Risk Premium Inversion:} 21-day realized volatility ($31.65\%$) still towers above VIX ($23.81\%$), leaving $\mathrm{VRP}_{21\mathrm{d}} = -7.84$ vol points (\textbf{1.7th percentile since 1990}---a classic regime-instability signature); (iv) \textbf{Extreme Valuation and 24.6-Year-Low Equity Risk Cushion:} Mark-to-market CAPE (37.71; published 39.37) sits at the 97.5th--98.3rd percentile since 1881 while 4.936\% 10-year yields compress Excess CAPE Yield to 0.80\%--1.13\%---the \textbf{lowest ECY in 24.6 years} (0.34th percentile since April 2002; 16.4th--20.3rd percentile since 1881); (v) \textbf{Structural Positioning Overhang:} Despite tactical trimming, CFTC Asset Manager net long exposure (42.68\% of OI) remains at the \textbf{89.2nd expanding percentile since 2006}; (vi) \textbf{78.6\% Retest Base Rate:} Nearly four in five historical extreme-CAPE pullback bounces undercut their initial trough (6,910); and (vii) \textbf{72.2\% Historical Earnings-Deceleration Risk:} From $\mathrm{CAPE}\ge 30$ profit booms, real earnings decelerated below $+5\%$ within 12 months nearly three-quarters of the time historically (Table~\ref{tab:earnings_cliff_events}A).
+
+\paragraph{The Definitive Verdict and Falsifiable 2026--2027 Monitoring Dashboard.}
+We conclude with high conviction that as of November 28, 2026, the U.S.\ equity market stands in a \textbf{Knife-Edge Regime~II Equilibrium: a positively skewed 12-month median ($+12.0\%$, $\Pr(R>0) \approx 76\%$) precariously balanced atop an unpurged left-tail air pocket ($\mathrm{MaR}_{0.05} = -22.4\%$, $\mathrm{ES}_{0.05} = -37.7\%$)}, where the single decisive state variable for 2027 is whether corporate earnings growth remains above the structural cash-flow buffer $g^*$. Rather than abandoning equities or holding unhedged full beta, our out-of-sample-validated portfolio policy prescribes \textbf{75\%--82\% core equity allocation} (favoring equal-weight breadth over concentrated mega-cap multiples) paired with \textbf{explicit convex left-tail hedging} (e.g., 6-to-12-month S\&P 500 put spreads). Five concrete, falsifiable quantitative triggers govern regime transition over 2026--2027:
+\begin{enumerate}
+  \item \textbf{Earnings Cliff Trigger (Primary Regime-III Switch):} Forward 12-month real S\&P 500 EPS growth decelerating below $+5\%$ (or NIPA profit growth falling below $+8\%$) converts Regime~II into a Regime~III bear market ($\Pr(\mathrm{DD}\ge 20\%) \to 46\%$--$67\%$; cut equity toward 40\%--50\%).
+  \item \textbf{Credit Contagion Trigger:} U.S.\ HY OAS breaching $4.50\%$ (moving beyond the April 2025 stress boundary) confirms that equity air pockets are infecting corporate funding liquidity.
+  \item \textbf{Discount-Rate Duration Trigger:} 10-year Treasury yields breaking sustainably above $5.25\%$--$5.50\%$ compresses ECY toward zero and pushes $g^*$ sharply higher via Campbell--Shiller convexity (Proposition~\ref{prop:buffer}(i)).
+  \item \textbf{Technical Air-Pocket Retest Trigger:} A decisive break below the November 20 trough (6,910) with VIX re-spiking above 30 confirms the 78.6\% historical second-leg retest path.
+  \item \textbf{Bullish All-Clear Resolution Trigger:} Wall Street year-ahead 2027 strategist dispersion re-widening ($LTS > 6.5\%$) alongside HY OAS compressing back below $3.25\%$ and sustained double-digit forward EPS growth ($> +12\%$) restores sidelined valuation support and re-opens Regime~I expansion.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 7: CONCLUSION
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Conflating naive bottom-minus-top forecast revisions or static disagreement with ``bear capitulation'' obscures both severe Galtonian measurement bias and the underlying mechanics of late-cycle market fragility. By proving exact finite-sample Galtonian, heteroskedastic, and passive-attrition identification bounds, decomposing log target revisions into earnings and valuation-multiple components, and developing a two-clientele equilibrium model with career-concerned strategists, short-sales-constrained countercyclical managers, and endogenous risk-budget redemptions, we demonstrate how late-cycle multiple chasing depletes latent marginal support buyers and opens negatively skewed order-book air pockets.
+
+Across 74 years of Livingston microdata, 145 years of Shiller valuations, 98 years of daily S\&P 500 trajectories, buy-side institutional expectations, and verified Wall Street strategist cohorts, our results reconcile why benign earnings booms (2021) compress multiples and expand left-tail support, whereas valuation-chasing rallies (2024--2026) fracture sell-side targets away from buy-side discipline and elevate conditional left-tail crash risk while remaining invisible to standard mean regressions. Applied in real time to November 27, 2026, our scale-harmonized ensemble and cross-asset diagnostics identify a fragile Knife-Edge Regime~II market---buoyed for now by powerful earnings growth and broadening breadth, yet unconfirmed by high-yield credit, options skew, 5\% yields, and extreme valuation stretch---making disciplined equity exposure paired with convex left-tail protection and rigorous earnings-cliff monitoring the optimal institutional posture entering 2027.
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% ==============================================================================
+% TECHNICAL APPENDICES
+% ==============================================================================
+\clearpage
+\appendix
+
+\section{Complete Mathematical Proofs and Theoretical Extensions}
+\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:galton}}
+\begin{proof}
+Under \eqref{eq:galton_dgp}, let $\mathbf{y}_{t-1} = (y_{1,t-1}, \dots, y_{N,t-1})'$ where $y_{i,t-1} = \mu_i + \varepsilon_{i,t-1} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_y^2)$ with $\sigma_y^2 = \sigma_\mu^2 + \sigma_\varepsilon^2$. Log revisions are $\Delta \ln T_{i,t} = \Delta c_t - \kappa_{\mathrm{conv}}\mu_i + \varepsilon_{i,t} - \varepsilon_{i,t-1}$.
+
+\medskip\noindent\textbf{Part (i).} Under $H_0$ ($\kappa_{\mathrm{conv}} = 0$), joint Gaussianity and independence across $i$ give
+\begin{equation*}
+  \mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-1}, H_0]
+  = \Delta c_t - \mathbb{E}[\varepsilon_{i,t-1} \mid y_{i,t-1}]
+  = \Delta c_t - (1 - \rho) y_{i,t-1}.
+\end{equation*}
+Since $Q_1(t-1)$ and $Q_4(t-1)$ are deterministic functions of the order statistics of $\mathbf{y}_{t-1}$, taking the $Q_1 - Q_4$ difference cancels $\Delta c_t$ identically. Writing $y_{(r),t-1} = \sigma_y Z_{(r)}$ with $\mathbb{E}[Z_{(r)}] = -\mathbb{E}[Z_{(N+1-r)}]$ and applying the law of iterated expectations yields
+\begin{equation*}
+  \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{naive}} \mid H_0\right] = (1 - \rho)\,\sigma_y\,\frac{2}{k}\sum_{r=N-k+1}^{N} \mathbb{E}[Z_{(r)}] = (1 - \rho)\,\sigma_y\,\Omega_N = \frac{\sigma_\varepsilon^2}{\sqrt{\sigma_\mu^2 + \sigma_\varepsilon^2}}\,\Omega_N > 0,
+\end{equation*}
+strictly increasing in $\sigma_\varepsilon$. As $N \to \infty$ with $k/N \to q$, $\Omega_N \to 2\mathbb{E}[Z \mid Z > \Phi^{-1}(1-q)] = 2\phi(\Phi^{-1}(1-q))/q$, yielding \eqref{eq:galton_bias}. Finally, $\mathrm{Var}(\ln T_{i,t}) / \mathrm{Var}(\ln T_{i,t-1}) = 1 - \kappa_{\mathrm{conv}}(2-\kappa_{\mathrm{conv}})\rho$, which equals $1$ under $H_0$ and is strictly below $1$ for all $\kappa_{\mathrm{conv}} \in (0, 1]$.
+
+\medskip\noindent\textbf{Part (ii).} Conditioning on $\mathbf{y}_{t-2}$ with $\varepsilon_{i,t-2} \perp (\varepsilon_{i,t-1}, \varepsilon_{i,t})$ yields $\mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-2}, \kappa_{\mathrm{conv}}] = \Delta c_t - \kappa_{\mathrm{conv}}\rho\, y_{i,t-2}$, so taking $Q_1(t-2) - Q_4(t-2)$ and expectations gives $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid \kappa_{\mathrm{conv}}] = \kappa_{\mathrm{conv}}\rho\sigma_y\Omega_N$ (identically $0$ under $H_0$). For EB shrinkage, $\mathbb{E}[\Delta \ln T_{i,t}^{\mathrm{EB}}(\rho) \mid \mathbf{y}_{t-1}, \kappa_{\mathrm{conv}}] = \Delta c_t - (1-\rho)\bar{y}_{t-1} - \kappa_{\mathrm{conv}}\rho\, y_{i,t-1}$; differencing $Q_1(t-1) - Q_4(t-1)$ cancels $\Delta c_t - (1-\rho)\bar{y}_{t-1}$ and establishes \eqref{eq:iv_eb_unbiased}. Consistency $\hat{\rho}_P \xrightarrow{p} \rho$ implies $BC_{\ln,t}^{\mathrm{EB}}(\hat{\rho}_P) - BC_{\ln,t}^{\mathrm{EB}}(\rho) = (\rho - \hat{\rho}_P)(\overline{y}_{Q_4} - \overline{y}_{Q_1}) \xrightarrow{p} 0$, ensuring asymptotic unbiasedness.
+
+\medskip\noindent\textbf{Part (iii).} Follows directly from strict convexity of $x \mapsto e^x - 1$ and scale-invariance of $\ln(T_{i,t}/T_{i,t-1}) = \Delta \ln \hat{E}_{i,t} + \Delta \ln \hat{M}_{i,t}$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:het_attrition}}
+\begin{proof}
+\textbf{Part (a).} Under $H_0$ with $\mathrm{Var}(\varepsilon_{i,s} \mid \mu_i) = \sigma_\varepsilon^2(\mu_i)$ and $\mathbb{E}[\varepsilon_{i,s} \mid \mu_i] = 0$, $\mathrm{Cov}(y_{i,t}, y_{i,t-1}) = \sigma_\mu^2$ and $\mathrm{Var}(y_{i,t-1}) = \sigma_\mu^2 + \bar{\sigma}_\varepsilon^2$, giving $\rho_{\mathrm{pool}} = \sigma_\mu^2 / (\sigma_\mu^2 + \bar{\sigma}_\varepsilon^2)$. Because $\mathbb{E}[\varepsilon_{i,t} \mid \mathbf{y}_{t-1}] = 0$ and $\bar{y}_{t-1}$ cancels in $Q_1 - Q_4$,
+\begin{align*}
+  \mathbb{E}\!\left[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0\right]
+  &= \left(\mathbb{E}[-\varepsilon_{i,t-1} \mid Q_1] - (1-\rho_{\mathrm{pool}})\Delta_1\right) + \left(\mathbb{E}[\varepsilon_{i,t-1} \mid Q_4] - (1-\rho_{\mathrm{pool}})\Delta_4\right) \\
+  &= \Delta_1\big(\alpha_{Q_1} - (1 - \rho_{\mathrm{pool}})\big) + \Delta_4\big(\alpha_{Q_4} - (1 - \rho_{\mathrm{pool}})\big).
+\end{align*}
+Under $\sigma_\varepsilon^2(\mu) = \sigma_0^2 \exp(-2\gamma\mu/\sigma_\mu)$ ($\gamma > 0$), the lognormal MGF yields $\bar{\sigma}_\varepsilon^2 = \sigma_0^2 e^{2\gamma^2} > \sigma_0^2$, pushing $1 - \rho_{\mathrm{pool}}$ strictly above $\alpha_{Q_4}$ and generating $\mathbb{E}[BC_{\ln,t}^{\mathrm{EB}}(\rho_{\mathrm{pool}}) \mid H_0] < 0$. By contrast, for $t-2$ IV sorting, $\mathbb{E}[\Delta \ln T_{i,t} \mid \mathbf{y}_{t-2}, H_0] = \Delta c_t + \mathbb{E}[\mathbb{E}[\varepsilon_{i,t} - \varepsilon_{i,t-1} \mid \mu_i, \mathbf{y}_{t-2}] \mid \mathbf{y}_{t-2}] = \Delta c_t$, so $\mathbb{E}[BC_{\ln,t}^{\mathrm{IV}} \mid H_0] = 0$ identically.
+
+\medskip\noindent\textbf{Part (b).} If the $m \le k$ lowest order statistics $r \in \{1, \dots, m\} \subseteq Q_1(t-1)$ are replaced at $t$ by consensus strategists ($\mu_{(r)}^{\mathrm{new}} = 0$), their EB-adjusted revision is $\Delta c_t + \varepsilon_{(r),t} - \rho y_{(r),t-1} - (1-\rho)\bar{y}_{t-1}$. Averaging $Q_1 - Q_4$ cancels all non-replaced terms by Proposition~\ref{prop:galton}(ii), leaving $\frac{\rho}{k}\sum_{r=1}^m \mathbb{E}[-y_{(r),t-1}] = \rho\sigma_y\frac{1}{k}\sum_{r=N-m+1}^N \mathbb{E}[Z_{(r)}] > 0$. Wave-$t$ lower-tail censoring shifts the empirical 10th percentile to quantile $(m + 0.10(N-m))/N > 0.10$ and creates truncated selection $\mathbb{E}[\varepsilon_{i,t} \mid \mathrm{survive}, Q_1] > 0$. Trimming the $m$ highest revisions in $Q_1$ \citep{lee2009} or imposing LOCF ($\Delta\ln\hat{M}_{r,t}^{\mathrm{LOCF}} = 0$) bounds active capitulation conservatively from below.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:capitulation}}
+\begin{proof}
+Since $U_i(\Delta_e, \Delta_m)$ in \eqref{eq:strategist_utility} is strictly concave and coercive on $\mathbb{R}^2$, it admits a unique global maximizer with $\Delta_e^*, \Delta_m^* \ge 0$ and $\Delta_e^* + \Delta_m^* \le D_i$. Defining $\mu_i^* \equiv \frac{\lambda_i}{\sigma_m^2}(D_i - \Delta_e^* - \Delta_m^*) \ge 0$, the KKT conditions are $\frac{\Delta_m^*}{\sigma_m^2} + \frac{\kappa}{\sigma_m} \ge \mu_i^*$ and $\frac{\Delta_e^*}{\sigma_g^2} + \frac{\kappa}{\sigma_g} \ge \mu_i^*$ (with equality when strictly positive). Because $\sigma_g < \sigma_m \implies \kappa/\sigma_m < \kappa/\sigma_g$, Regime~1 ($\Delta_m^* = \Delta_e^* = 0$) holds iff $D_i \le \kappa\sigma_m/\lambda_i \equiv \Delta m^*$; Regime~2 ($\Delta_m^* > 0, \Delta_e^* = 0$) yields $\Delta_m^* = w(\lambda_i)(D_i - \Delta m^*)$ and holds iff $D_i \le \Delta m^{**}$; Regime~3 ($D_i > \Delta m^{**}$) solves both binding KKT equations with $S_{\mathrm{PE}}^{\mathrm{cap}} > \sigma_m^2/(\sigma_m^2 + \sigma_g^2) > 1/2$. Part~(ii) follows by integrating the Envelope condition $\partial U_i^*/\partial D_i = -\mu_i^*(D_i)$ over $[0, D_i]$ and setting $U_i^*(\Delta m_{\mathrm{exit}}^*) = -\bar{L}$. Part~(iii) follows because $\partial \hat{p}_{i,1}^*/\partial \theta_i \in \{z_1,\, z_1/(1+\lambda_i),\, \sigma_m^2 z_1/[\sigma_m^2 + \lambda_i(\sigma_m^2+\sigma_g^2)]\}$ is strictly positive everywhere, preserving quantile ranks identically while strictly compressing $P_{50} - P_{10}$ in $\lambda_I$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:fragility}}
+\begin{proof}
+\textbf{Part (i).} Differentiating \eqref{eq:two_clientele_clearing} via Leibniz's rule gives $-\partial X_1/\partial p_1 = M_{\mathrm{int}}(\lambda, \omega)/A > 0$, $\partial X_1/\partial \lambda = \frac{\omega}{A}\int_{\theta_{\mathrm{in}}^{\mathrm{trk}}}^{\theta_{\mathrm{cap}}^{\mathrm{trk}}} h(\theta) f(\theta)\,d\theta > 0$ (where $h(\theta) \equiv \partial(\Delta_m^*+\Delta_e^*)/\partial\lambda$ is strictly positive and strictly decreasing on $[\underline{\theta}, \theta^*)$), and $\partial X_1/\partial \omega = X(p_1;\lambda) - X(p_1;0) > 0$. The Implicit Function Theorem yields $\partial p_1/\partial \lambda > 0$ and $\partial \mathcal{A}/\partial \omega > 0$. Because $M_{\mathrm{int}} \ge \omega[F(\theta_{\mathrm{cap}}^{\mathrm{trk}}) - F(\theta_{\mathrm{in}}^{\mathrm{trk}})]$ and $h(\theta)$ decreases on $[\theta_{\mathrm{in}}^{\mathrm{trk}}, \theta^*)$, $\partial p_1/\partial \lambda < h(\theta_{\mathrm{in}}^{\mathrm{trk}})$, so $\partial \theta_{\mathrm{in}}^{\mathrm{trk}}/\partial \lambda = -[h(\theta_{\mathrm{in}}^{\mathrm{trk}}) - \partial p_1/\partial \lambda]/(\partial v_1/\partial\theta) < 0 \implies \partial S_{\mathrm{bear}}^{\mathrm{trk}}/\partial \lambda < 0$. Simultaneously, $\partial \theta_{\mathrm{in}}^{\mathrm{ctr}}/\partial \lambda = \frac{1}{z_1}\frac{\partial p_1}{\partial \lambda} > 0 \implies \partial \bar{X}^{\mathrm{ctr}}/\partial \lambda < 0$.
+
+\medskip\noindent\textbf{Parts (ii)--(iii).} Upon $\Delta r > r_{\mathrm{trig}}$, both clienteles revert to $X_2(p) = X(p; 0)$, leaving excess supply $1 - X(p_1; 0) = \Delta Q_{\mathrm{unwind}} > 0$ and price drop $\mathcal{A}(\lambda, z_1; \omega) + \Delta p_0(\Delta Q)$, yielding $\eta_-$ directly. In Regime~II ($g \gg g^*, \sigma_{g,2}\to 0$), $R_2(\Delta r)$ decreases strictly in $\Delta r$, immediately delivering \eqref{eq:quantile_lp_theory} and \eqref{eq:kelley_skew}. Letting $Z = \Delta r/\sigma_r \sim \mathcal{N}(0,1)$, $I = \mathbb{I}\{Z > c\}$, $s = \tilde{\psi}(z_1)\sigma_r > 0$, integration by parts yields $\mathbb{E}[Z^2(I-p_{\mathrm{adv}})] = c\phi(c) > 0$, $\mathbb{E}[Z(I-p_{\mathrm{adv}})^2] = (1-2p_{\mathrm{adv}})\phi(c) > 0$, and $\mathbb{E}[(I-p_{\mathrm{adv}})^3] = p_{\mathrm{adv}}(1-p_{\mathrm{adv}})(1-2p_{\mathrm{adv}}) > 0$ (since $p_{\mathrm{adv}} < 1/2$), establishing \eqref{eq:mu3_exact}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:buffer}}
+\begin{proof}
+\textbf{Part (i).} For $z_1 > z^*(\lambda)$, $\partial \Delta_m^*/\partial z_1 = w(\lambda)(1-\theta)$ decreases strictly on $[\underline{\theta}, \theta^*)$, giving $\partial \mathcal{A}/\partial z_1 > 0$, $\partial S_{\mathrm{bear}}^{\mathrm{trk}}/\partial z_1 < 0$, and $\psi'(z_1) = \psi_0\alpha_\psi \ge 0$, so $\partial g^*/\partial \ln\mathrm{CAPE}_1 > 1/\phi_g$ and $\partial g^*/\partial r_f = \psi_0 \partial g^*/\partial z_1 > \psi_0/\phi_g$. From Proposition~\ref{prop:fragility}(i), $\partial g^*/\partial \lambda > 0 \implies \partial g^*/\partial VCI_1 > 0$ and $\partial g^*/\partial LTS_1 < 0$. Differentiating \eqref{eq:g_star} with respect to $\omega$ yields $\frac{\partial g^*}{\partial \omega} = \frac{1}{\phi_g}(\frac{\partial \mathcal{A}}{\partial \omega} - \beta_L \frac{\partial S_{\mathrm{bear}}^{\mathrm{trk}}}{\partial \omega})$, proving \eqref{eq:g_star_cs}.
+
+\medskip\noindent\textbf{Parts (ii)--(iii).} Regime classification follows from monotonicity of $\Phi(\phi_g(g^* - g_2)/\sigma_Z)$ and $z_1 - g \le z^*(\lambda)$. Evaluating $\mathcal{Q}_{0.05}(g, \lambda)$ at $\Delta r_{0.95} > r_{\mathrm{trig}}$ ($\sigma_{g,2}\to 0$) and differentiating with respect to $g$ and $\lambda$ ($\tilde{\sigma}_Z \equiv \sigma_Z/\phi_g$, $\phi'(u) = -u\phi(u)$) gives
+\begin{equation*}
+  \frac{\partial^2 \mathcal{Q}_{0.05}}{\partial g \, \partial \lambda} = \left[\frac{1}{\tilde{\sigma}_Z}\frac{\partial \mathcal{C}_{\mathrm{fire}}}{\partial \lambda} + \frac{\mathcal{C}_{\mathrm{fire}}}{\tilde{\sigma}_Z^2}\frac{\partial g^*(\lambda)}{\partial \lambda}\,\frac{g - g^*(\lambda)}{\tilde{\sigma}_Z}\right]\phi\!\left(\frac{g^*(\lambda) - g}{\tilde{\sigma}_Z}\right) > 0 \qquad \forall\, g \ge g^*(\lambda).
+\end{equation*}
+Dividing by $\partial VCI_1/\partial \lambda > 0$ proves \eqref{eq:fragility_cliff}.
+\end{proof}
+
+\begin{remark}[Simultaneous Date-1 Fixed-Point Equilibrium]
+\label{rem:fixed_point}
+If $z_1$ is determined simultaneously via $z_1 = \mathcal{T}(z_1; \lambda, \omega) \equiv p_1(\lambda, \omega; z_1) - e_1 - \bar{m}(r_f) + d_1$, then $0 \le \partial v_1/\partial z_1 \le \max\{\overline{\theta}, 1 - (1-\underline{\theta})/(1+\lambda)\} \equiv \bar{\gamma} < 1$ implies $0 \le \partial p_1/\partial z_1 \le \bar{\gamma} < 1$. Thus $\mathcal{T}$ is a strict Banach contraction admitting a unique fixed point with amplified comparative static $dz_1^{\mathrm{FP}}/d\lambda = (\partial p_1/\partial \lambda)/(1 - \partial p_1/\partial z_1) > \partial p_1/\partial \lambda > 0$.
+\end{remark}
+
+\begin{remark}[Finite Short-Selling Arbitrage Capacity]
+\label{rem:arb_limit}
+If countercyclical managers ($1-\omega$) can short up to $-s_{\max} \le 0$ ($x_i^{\mathrm{ctr}} \in [-s_{\max}, \bar{x}]$), sell-side capitulation generates $\mathcal{A}(\lambda, z_1; \omega) > 0$ whenever $\omega[X(p_1(0);\lambda) - X(p_1(0);0)] > (1-\omega)\int_{\underline{\theta}}^{\theta_{\mathrm{in}}^{\mathrm{ctr}}(p_1(0))} \min(s_{\max}, (p_1(0)-v_1(\theta;0))/A) f(\theta)\,d\theta$. Under long-only mandates ($s_{\max}=0$), the right-hand side is identically zero and $\mathcal{A} > 0$ holds for every $\omega > 0$.
+\end{remark}
+
+% ==============================================================================
+% APPENDIX B: ADVERSARIAL ROBUSTNESS & NAMED STRATEGIST DECOMPOSITIONS
+% ==============================================================================
+\clearpage
+\section{Adversarial Robustness Audit and Named Strategist Decompositions}
+\label{app:robustness}
+\setcounter{table}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+
+Appendix Table~\ref{tab:qlp_robustness} reports the complete adversarial robustness and boundary-condition audit of our Livingston quantile local projections conducted in \texttt{code/09\_referee\_adversarial\_tests.py}, transparently documenting where single-equation in-sample interactions survive versus attenuate under alternative valuation definitions, high-dimensional macro-control saturation, single-wave leverage, and sub-panel noise. Appendix Table~\ref{tab:ws_cases} documents all ten named Wall Street strategist exact logarithmic decompositions ($\Delta\ln T = \Delta\ln\mathrm{EPS} + \Delta\ln\mathrm{P/E}$, verified to machine precision $2.22\times 10^{-16}$) illustrating active multiple compression in 2021 versus active and passive valuation capitulation in 2024.
+
+\includeautofittable{../output/tables/table4b_robustness_audit.tex}
+
+\begin{table}[H]
+\centering
+\caption{Named Wall Street Strategist Exact Logarithmic Target Decompositions (2019--2025)}
+\label{tab:ws_cases}
+\scriptsize
+\begin{adjustbox_wrapper}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Episode \& Window & Institution (Lead Strategist) & Target ($T_0\!\to\!T_1$) & EPS (\$ $T_0\!\to\!T_1$) & P/E ($T_0\!\to\!T_1$) & $\Delta\ln T$ & $\Delta\ln\mathrm{EPS}$ & $\Delta\ln\mathrm{P/E}$ & P/E Share \\
+\midrule
+2019 Rate-Cut (Jan--Nov) & Barclays & 2,750 $\to$ 3,000 & 171.0 $\to$ 162.0 & 16.08 $\to$ 18.52 & $+8.70\%$ & $-5.41\%$ & $+14.13\%$ & $162.1\%$ \\
+2021 Boom (Jan--Nov) & Bank of America & 3,800 $\to$ 4,250 & 165.0 $\to$ 204.0 & 23.03 $\to$ 20.83 & $+11.19\%$ & $+21.22\%$ & $-10.04\%$ & $-89.6\%$ \\
+2021 Boom (Jan--Nov) & Morgan Stanley (Wilson) & 3,900 $\to$ 4,000 & 175.0 $\to$ 205.0 & 22.29 $\to$ 19.51 & $+2.53\%$ & $+15.82\%$ & $-13.32\%$ & $-525.0\%$ \\
+2021 Boom (Jan--Nov) & Goldman Sachs (Kostin) & 4,300 $\to$ 4,700 & 175.0 $\to$ 207.0 & 24.57 $\to$ 22.71 & $+8.89\%$ & $+16.79\%$ & $-7.87\%$ & $-88.8\%$ \\
+2022 Bear (Jan--Nov) & Goldman Sachs (Kostin) & 5,100 $\to$ 3,600 & 226.0 $\to$ 226.0 & 22.57 $\to$ 15.93 & $-34.83\%$ & $0.00\%$ & $-34.84\%$ & $100.0\%$ \\
+\midrule
+2024 Capitulation (Nov 23--May 24) & Morgan Stanley (Wilson)$^*$ & 4,500 $\to$ 5,400 & 229.0 $\to$ 242.0 & 19.65 $\to$ 22.31 & $+18.23\%$ & $+5.52\%$ & $+12.70\%$ & $69.7\%$ \\
+2024 Chasing (Nov 23--Jun 24) & Goldman Sachs (Kostin) & 4,700 $\to$ 5,600 & 237.0 $\to$ 241.0 & 19.83 $\to$ 23.24 & $+17.52\%$ & $+1.67\%$ & $+15.87\%$ & $90.4\%$ \\
+2024 Chasing (Nov 23--Jul 24) & UBS (Golub et al.) & 4,600 $\to$ 5,600 & 228.0 $\to$ 245.0 & 20.18 $\to$ 22.86 & $+19.67\%$ & $+7.19\%$ & $+12.48\%$ & $63.4\%$ \\
+2024 Chasing (Nov 23--May 24) & Deutsche Bank (Chadha) & 5,100 $\to$ 5,500 & 250.0 $\to$ 258.0 & 20.40 $\to$ 21.32 & $+7.55\%$ & $+3.15\%$ & $+4.40\%$ & $58.3\%$ \\
+2024--25 Exit (Nov 23--Nov 24) & JPMorgan (Kolanovic $\to$ Lakos-Bujas) & 4,200 $\to$ 6,500 & 225.0 $\to$ 270.0 & 18.67 $\to$ 24.07 & $+43.67\%$ & $+18.23\%$ & $+25.40\%$ & $58.3\%$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox_wrapper}
+\begin{minipage}{0.96\linewidth}\footnotesize\vspace{4pt}
+\textit{Notes:} Verified archival case decompositions from PSPRS/CNBC packets and institutional strategy reports. $^*$Morgan Stanley's May 20, 2024 note rolled its 5,400 target forward 12 months at $19.0\times$ June 2026 forward EPS (\$283), benchmarked above against Bloomberg consensus 2024E EPS (\$242); excluding Morgan Stanley preserves an ultra-strict $N=8$ zero-conversion 2024 subsample ($\overline{\Delta\ln\mathrm{P/E}} = +6.98\%$, Welch $p = 1.34\times 10^{-4}$ vs.\ 2021). Exact permutation test comparing the five 2024 capitulators ($\overline{\Delta\ln\mathrm{P/E}} = +14.18\%$) against the three 2021 boom cases ($-10.40\%$) yields $+24.58\text{ pp}$ ($p = 0.0179$).
+\end{minipage}
+\end{table}
+
+\end{document}
